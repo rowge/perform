@@ -1,0 +1,5 @@
+# current time has a step under it. Piece 4 rejects this.
+
+current time
+  run a command
+    "date"

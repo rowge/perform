@@ -1,0 +1,5 @@
+# An append line that says the results stays the letters.
+
+append
+  "compiler/checks/at-once-hand-append.txt"
+  the results

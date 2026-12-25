@@ -1,0 +1,8 @@
+# A line that starts with # is a row.
+
+read a table
+  "compiler/checks/table-row-walk-hash.csv"
+repeat
+  last
+  hand back a result
+    this item

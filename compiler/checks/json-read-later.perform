@@ -1,0 +1,14 @@
+# A step after these four stays quiet.
+
+read JSON
+  "/tmp/json-473-later-state.json"
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '{\n  \"probe\": \"a b\"\n}\n'; touch /tmp/json-473-later-ran"
+read JSON
+read JSON
+  lines
+  "/tmp/json-473-later-lines.json"
+hand back a result
+  "should-show"

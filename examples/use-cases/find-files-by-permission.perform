@@ -1,0 +1,8 @@
+# Files others can write, and files the owner can read, in the fixed folder.
+
+find files by permission
+  "compiler/checks/fixed-find"
+  others can write
+find files by permission
+  "compiler/checks/fixed-find"
+  owner can read

@@ -1,0 +1,5 @@
+# get one field has two lines. Piece 5 rejects this.
+
+get one field
+  "delete"
+  "the default"

@@ -1,0 +1,9 @@
+# A repeat of the rows stays the table walk, so this lines page stays quiet.
+
+read JSON
+  lines
+  "/tmp/json-474-table.json"
+repeat
+  the rows
+  get one field
+    "delete"

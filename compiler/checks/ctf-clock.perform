@@ -1,0 +1,8 @@
+# A format after a change whose time is current time. This still writes nothing.
+
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%Y"

@@ -1,0 +1,4 @@
+# Empty lines are not a column row.
+
+read a table
+  "compiler/checks/table-place/only-blank.csv"

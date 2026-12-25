@@ -1,0 +1,8 @@
+# A fail under a GET route answers 500 and keeps listening.
+
+listen for HTTP
+  "18080"
+  GET
+  "/health"
+  fail with a short message
+    "no"

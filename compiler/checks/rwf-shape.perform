@@ -1,0 +1,9 @@
+# A quote pair around the written line is not the shape in C102.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

@@ -1,0 +1,9 @@
+# A name after another step does not reach back to the join.
+
+split and join lines
+  "alpha"
+  "beta"
+hand back a result
+  "no"
+name a value
+  current

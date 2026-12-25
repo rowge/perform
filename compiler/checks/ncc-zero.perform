@@ -1,0 +1,9 @@
+# A span of zero on the outer change is rejected.
+
+change a time
+  change a time
+    current time
+    add
+    "1 second"
+  add
+  "0 days"

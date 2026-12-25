@@ -1,0 +1,4 @@
+# Spaces around the number are not part of the number.
+
+wait
+  " 0.2 "

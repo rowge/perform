@@ -1,0 +1,9 @@
+# A fourth pair stays the letters on the page.
+
+match a pattern
+  search
+  "([0-9]+)-([0-9]+)-([0-9]+)-([0-9]+)"
+  "2020-01-02-03"
+hand back a result
+  last.3
+  "the fourth part"

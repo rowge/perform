@@ -1,0 +1,13 @@
+# A missing command stops before the count.
+
+repeat
+  "one"
+  run a command
+    "gone-count-tool"
+  count
+    "count of Inst lines"
+  name a value
+    pending
+    "host: N packages waiting"
+hand back a result
+  "pending"

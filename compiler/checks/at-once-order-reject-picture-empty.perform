@@ -1,0 +1,23 @@
+# An empty original stays unperformed.
+
+name a value
+  source_path
+  ""
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      resize an image
+        source_path
+        "compiler/checks/at-once-order-reject-picture-empty-new.png"
+        "40"
+        "40"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-picture-empty-mark"
+hand back a result
+  last

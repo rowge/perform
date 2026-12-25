@@ -1,0 +1,11 @@
+# Two finds by size, then a hand back. This page writes nothing.
+
+find files by size
+  "."
+  larger than
+  "10 bytes"
+find files by size
+  smaller than
+  "100 bytes"
+hand back a result
+  "later"

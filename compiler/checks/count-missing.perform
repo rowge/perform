@@ -1,0 +1,6 @@
+# A command that cannot start does not count.
+
+run a command
+  "compiler/checks/no-such-count-command"
+count
+  "count of Inst lines"

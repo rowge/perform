@@ -1,0 +1,6 @@
+# The command cannot start, so the search does not run.
+
+run a command
+  "perform-no-such-command"
+search text
+  "FAIL"

@@ -1,0 +1,10 @@
+# Two change a time steps. This still writes nothing.
+
+change a time
+  current time
+  add
+  "1 day"
+change a time
+  current time
+  subtract
+  "1 second"

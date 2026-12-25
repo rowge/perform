@@ -1,0 +1,8 @@
+# A bad stop line, then a later stop that is not reached.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+stop a running command
+  "sleep"
+stop a running command

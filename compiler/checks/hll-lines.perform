@@ -1,0 +1,11 @@
+# The last lines of the command are the whole output. No count is written.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'one\ntwo\n'"
+append
+  "compiler/checks/hll-log"
+  "----- head -----"
+  last
+  "----- end -----"

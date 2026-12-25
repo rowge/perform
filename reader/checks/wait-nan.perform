@@ -1,0 +1,4 @@
+# wait rejects nan. D304.
+
+wait
+  "nan"

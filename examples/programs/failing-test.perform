@@ -1,0 +1,34 @@
+# 2. Fixing a bug or a failing test
+# Run the tests, keep the failing lines, read the file they name, and put in the fix.
+# The fix is already written here. Retry runs the tests once more.
+# Another guess would be a new program. This one cannot invent a second fix.
+# Pass hands back "0". Still failing is a short message and the lines.
+
+run a command
+  "the test command"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "the broken check"
+  ---
+  "the check that matches the result the test is guarding"
+retry a step as cmd_out
+  run a command
+    "the test command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

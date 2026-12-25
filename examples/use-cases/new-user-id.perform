@@ -1,0 +1,9 @@
+# Make a Matrix username from a first and last name.
+
+name a value
+  the_taken_names
+  ""
+new user id
+  "Jane"
+  "Doe"
+  the_taken_names

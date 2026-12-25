@@ -1,0 +1,4 @@
+# A group permission stays out.
+
+find files by permission
+  "group can read"

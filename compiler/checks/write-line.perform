@@ -1,0 +1,5 @@
+# Writes one line into a file. The path is quoted.
+
+write a file
+  "compiler/checks/write-line.txt"
+  "kept line"

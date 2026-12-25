@@ -1,0 +1,16 @@
+# A command with a step under it still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-dir"
+    run a command
+      "/bin/true"
+      environment
+        HOME

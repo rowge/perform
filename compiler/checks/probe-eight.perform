@@ -1,0 +1,10 @@
+# With no video arguments the command stays unrun.
+
+program arguments as videos
+do several at once
+  "8"
+  repeat
+    videos
+    run a command
+      "/usr/bin/touch"
+      "probe-eight-mark"

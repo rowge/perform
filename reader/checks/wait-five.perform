@@ -1,0 +1,4 @@
+# wait rejects a word. D304.
+
+wait
+  "five"

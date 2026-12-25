@@ -1,0 +1,20 @@
+# One member reads a PDF and the quoted phrase is the kept line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-pdf-write-quoted-file && true || { test -e compiler/checks/at-once-order-reject-pdf-write-quoted-file && rm -f compiler/checks/at-once-order-reject-pdf-write-quoted-file && mkdir compiler/checks/at-once-order-reject-pdf-write-quoted-file || /bin/cp compiler/checks/hello.pdf compiler/checks/at-once-order-reject-pdf-write-quoted-file; }"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-write-quoted-file"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-pdf-write-quoted.txt"
+  "the results"

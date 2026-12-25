@@ -1,0 +1,14 @@
+# Two of these pairs. This still writes nothing.
+
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%Y"
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%Y"

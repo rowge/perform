@@ -1,0 +1,11 @@
+# A step after the search is not this tree.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "kept-mark"
+hand back a result
+  "later"

@@ -1,0 +1,8 @@
+# A different line does not name the command.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo $$ > compiler/checks/stop-place/other.pid; exec sleep 30"
+stop a running command
+  "sleep"

@@ -1,0 +1,7 @@
+# Copy one file while it sits under how long something took.
+
+how long something took
+  move, copy, or delete
+    copy
+    "compiler/checks/timed-place/song.txt"
+    "compiler/checks/timed-place/song-copy.txt"

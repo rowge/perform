@@ -1,0 +1,8 @@
+# The span uses a unit the checker cannot read.
+
+change a time
+  "1577836800"
+  add
+  "1 week"
+format a time
+  "%Y-%m-%d"

@@ -1,0 +1,8 @@
+# Writes the line held under problems. The name is not written.
+
+name a value
+  problems
+  "disk failed"
+write a file
+  "compiler/checks/hand-write-out.txt"
+  problems

@@ -1,0 +1,12 @@
+# Write the state value back, and write the delete rows as one value per line.
+
+read JSON
+  "the state file"
+write JSON
+  "the state file"
+read JSON
+  lines
+  "the delete list"
+write JSON
+  lines
+  "the delete list"

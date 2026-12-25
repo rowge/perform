@@ -1,0 +1,12 @@
+# A file that is not one JSON value stays, and the lines pair does not run.
+
+read JSON
+  "/tmp/json-472-bad-state.json"
+write JSON
+  "/tmp/json-472-bad-state.json"
+read JSON
+  lines
+  "/tmp/json-472-bad-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-bad-lines.json"

@@ -1,0 +1,7 @@
+# One row.
+
+write a table
+  "compiler/checks/write-place/rows.csv"
+  "hammer"
+  "Season 01"
+  "mkv"

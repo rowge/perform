@@ -1,0 +1,9 @@
+# Take the delete path from each row in the delete list.
+
+read JSON
+  lines
+  "the delete list"
+repeat
+  last
+  get one field
+    "delete"

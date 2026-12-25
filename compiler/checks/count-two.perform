@@ -1,0 +1,11 @@
+# Distinct lines, then the distinct third column.
+
+read a file
+  "compiler/checks/count-two-names.txt"
+count each group
+read a file
+  "compiler/checks/count-two-columns.txt"
+take a field
+  ","
+  "3"
+count each group

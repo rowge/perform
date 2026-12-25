@@ -1,0 +1,7 @@
+# The zone does not change the number of seconds.
+
+math
+  current time
+    "UTC"
+  "0"
+  subtract

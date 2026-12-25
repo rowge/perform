@@ -1,0 +1,6 @@
+# A compare with an odd test word. Phase 3 does not reject this.
+
+compare
+  "left"
+  "right"
+  "not-a-real-test"

@@ -1,0 +1,15 @@
+# Each member keeps its own line order.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/printf"
+      "%s\n"
+      "one"
+      "two"
+write a file
+  "compiler/checks/at-once-write-lines.txt"
+  last

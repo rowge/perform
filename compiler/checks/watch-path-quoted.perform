@@ -1,0 +1,8 @@
+# A quote pair around the path is not part of it.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-no-such-quoted"
+  write a file
+    "compiler/checks/watch-path-mark"
+    "changed"

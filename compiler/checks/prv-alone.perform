@@ -1,0 +1,13 @@
+# The read writes nothing when nothing hands the lines back.
+
+choose
+  read a file
+    "state.txt"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    previous
+    ""

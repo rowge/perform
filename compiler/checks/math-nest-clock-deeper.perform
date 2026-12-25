@@ -1,0 +1,15 @@
+# A third nesting around the clock stays later.
+
+math
+  math
+    math
+      math
+        current time
+        "0"
+        subtract
+      "1"
+      subtract
+    "1"
+    subtract
+  "1"
+  subtract

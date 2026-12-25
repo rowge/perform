@@ -1,0 +1,10 @@
+# A step after the find is not this tree.
+
+name a value
+  kind
+  "*.py"
+find files by name
+  "compiler/checks/find-place"
+  kind
+hand back a result
+  "no"

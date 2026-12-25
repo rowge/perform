@@ -1,0 +1,8 @@
+# The file name letters are not a stored name.
+
+name a value
+  kind
+  "beta.txt"
+find files by name
+  "compiler/checks/find-place"
+  "*.py"

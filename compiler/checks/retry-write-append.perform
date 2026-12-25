@@ -1,0 +1,6 @@
+# A retry around append is not this tree.
+
+retry a step
+  append
+    "compiler/checks/retry-write-append-out.txt"
+    "kept line"

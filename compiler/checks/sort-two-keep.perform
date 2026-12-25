@@ -1,0 +1,11 @@
+# A keep on the same page writes nothing.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "names.txt"
+keep lines
+  first
+  "1"

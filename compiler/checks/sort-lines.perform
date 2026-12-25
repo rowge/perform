@@ -1,0 +1,6 @@
+# Sorts the lines of one file from a to z.
+
+read a file
+  "compiler/checks/sort-letters.txt"
+sort lines
+  a to z

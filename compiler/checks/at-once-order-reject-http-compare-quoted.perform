@@ -1,0 +1,30 @@
+# Quotes around the results are not part of that line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "if [ -f compiler/checks/at-once-order-reject-http-compare-quoted-mark ]; then pid=$(cat compiler/checks/at-once-order-reject-http-pid); kill \"$pid\" 2>/dev/null || true; n=0; while (echo >/dev/tcp/127.0.0.1/18767) >/dev/null 2>&1; do n=$((n+1)); [ \"$n\" -ge 100 ] && break; sleep 0.05; done; rm -f compiler/checks/at-once-order-reject-http-compare-quoted-mark; else touch compiler/checks/at-once-order-reject-http-compare-quoted-mark; fi"
+      HTTP request
+        GET
+        "http://127.0.0.1:18767/ok"
+        "1"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    "the results"
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

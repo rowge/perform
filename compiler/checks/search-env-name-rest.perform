@@ -1,0 +1,11 @@
+# The named line is HOME. The mark was not named.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    HOME
+search text
+  "kept-mark"
+  name a value
+    the_failure

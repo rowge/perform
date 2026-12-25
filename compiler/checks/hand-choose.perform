@@ -1,0 +1,16 @@
+# Compares a held name with the stored line. The hold path hands back yes.
+
+name a value
+  problems
+  "disk failed"
+choose
+  compare
+    problems
+    "disk failed"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

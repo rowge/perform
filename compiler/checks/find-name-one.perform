@@ -1,0 +1,7 @@
+# One line after the stores is not this tree.
+
+name a value
+  kind
+  "*.py"
+find files by name
+  kind

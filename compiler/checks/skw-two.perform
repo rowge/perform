@@ -1,0 +1,12 @@
+# skw-two
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  search text
+    "red"
+    "blue"

@@ -1,0 +1,8 @@
+# Listing the name again writes the stored line again.
+
+name a value
+  problems
+  "disk"
+split and join lines
+  problems
+  problems

@@ -1,0 +1,10 @@
+# Blank lines are not a column row.
+
+read a table
+  "/tmp/power-471-blank.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

@@ -1,0 +1,16 @@
+# The text is on the left. Ten minus three is on the right.
+
+choose
+  compare
+    "7"
+    math
+      "10"
+      "3"
+      subtract
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

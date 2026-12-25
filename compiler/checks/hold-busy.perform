@@ -1,0 +1,18 @@
+# A hidden name that is already there stops before the move.
+
+watch a path
+  "1"
+  "/tmp/hold-busy-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-busy-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'new\n' > \"$1\""
+      "sh"
+      "the finished file"

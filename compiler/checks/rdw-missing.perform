@@ -1,0 +1,9 @@
+# rdw-missing
+
+find files by name
+  "compiler/checks/rdw-no-such"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item

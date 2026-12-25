@@ -1,0 +1,23 @@
+# A two-line name is not printed. The label is not printed on its own.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'bad disk\n'"
+search text as matches
+  "bad"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    count
+      from matches
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

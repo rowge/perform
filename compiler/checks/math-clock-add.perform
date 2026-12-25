@@ -1,0 +1,6 @@
+# The clock plus one.
+
+math
+  current time
+  "1"
+  add

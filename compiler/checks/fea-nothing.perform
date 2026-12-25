@@ -1,0 +1,31 @@
+# The nothing path writes nothing further.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/fea-place/nothing-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  nothing

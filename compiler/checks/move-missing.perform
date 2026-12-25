@@ -1,0 +1,6 @@
+# Move a path that is not there.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/no-such"
+  "compiler/checks/move-place/no-dest"

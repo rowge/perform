@@ -1,0 +1,28 @@
+# Either side may be the phrase.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-json-compare-sides-file && rm -f compiler/checks/at-once-order-reject-json-compare-sides-file || printf '%s' '{\"ok\":true}' > compiler/checks/at-once-order-reject-json-compare-sides-file"
+      read JSON
+        "compiler/checks/at-once-order-reject-json-compare-sides-file"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    last
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

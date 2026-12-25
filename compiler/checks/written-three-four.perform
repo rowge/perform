@@ -1,0 +1,10 @@
+# Four written times. The page stays quiet.
+
+read a written time
+  "2020-01-01"
+read a written time
+  "2020-01-01 15:04"
+read a written time
+  "2020-01-01 15:04:05"
+read a written time
+  "2020-01-02"

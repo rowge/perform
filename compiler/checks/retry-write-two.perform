@@ -1,0 +1,8 @@
+# Two lines are written once.
+
+retry a step
+  "3"
+  write a file
+    "compiler/checks/retry-write-two.txt"
+    "one"
+    "two"

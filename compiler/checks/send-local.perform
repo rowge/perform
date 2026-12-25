@@ -1,0 +1,14 @@
+# Send one local message.
+
+read a file
+  "compiler/checks/mail-secret.txt"
+name a value
+  mailpass
+send mail
+  "127.0.0.1:18768"
+  "sender@example.com"
+  "recipient@example.com"
+  "Hello"
+  mailpass
+  ---
+  "The body"

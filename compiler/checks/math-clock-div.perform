@@ -1,0 +1,6 @@
+# The clock divided by one is the number of seconds.
+
+math
+  current time
+  "1"
+  divide

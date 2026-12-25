@@ -1,0 +1,22 @@
+# A missing folder stops the write.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-missing-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-missing-place"
+  write a file
+    "missing/note"
+    "hello"

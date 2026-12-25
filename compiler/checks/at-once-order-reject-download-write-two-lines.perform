@@ -1,0 +1,21 @@
+# Two outer text lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      download to a file
+        "http://127.0.0.1:1/no"
+        "compiler/checks/at-once-order-reject-download-write-two-lines-down.txt"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-download-write-two-lines-mark"
+write a file
+  "compiler/checks/at-once-order-reject-download-write-two-lines-out.txt"
+  last
+  "again"

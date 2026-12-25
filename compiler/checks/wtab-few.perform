@@ -1,0 +1,5 @@
+# Too few cells.
+
+write a table
+  "compiler/checks/write-place/rows.csv"
+  "only"

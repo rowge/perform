@@ -1,0 +1,5 @@
+# Quotes around a line are not part of the joined text.
+
+split and join lines
+  "alpha"
+  "beta"

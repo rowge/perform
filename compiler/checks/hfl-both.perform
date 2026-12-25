@@ -1,0 +1,36 @@
+# The other line stays, and the phrase is the command output.
+
+find files by name
+  "compiler/checks/hfl-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/sh"
+  "-c"
+  "printf 'broke\n'; exit 1"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    "tests still failing"
+    cmd_out

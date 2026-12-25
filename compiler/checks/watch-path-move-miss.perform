@@ -1,0 +1,11 @@
+# A missing path is still the watch failure.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-move-miss"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-move-dst"

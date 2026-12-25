@@ -1,0 +1,10 @@
+# The rest of the environment stays.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/ena-place/rest-mark.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/ena-place/rest.pid; exec sleep 30"
+  environment
+    HOME
+hand back a result
+  "left-alone"

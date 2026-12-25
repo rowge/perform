@@ -1,0 +1,17 @@
+# A quote pair is not part of matching lines.
+
+run a command
+  "/bin/true"
+search text
+  "FAIL"
+choose
+  compare
+    "matching lines"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

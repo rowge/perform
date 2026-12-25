@@ -1,0 +1,7 @@
+# One second after 2020-01-01 15:04:05 UTC.
+
+change a time
+  read a written time
+    "2020-01-01 15:04:05"
+  add
+  "1 second"

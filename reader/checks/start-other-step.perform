@@ -1,0 +1,6 @@
+# start a command is followed by a step other than environment. Piece 5 rejects this.
+
+start a command and leave it running
+  "journalctl"
+  fail with a short message
+    "the command failed"

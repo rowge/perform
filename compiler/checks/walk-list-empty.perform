@@ -1,0 +1,8 @@
+# An empty directory writes no hand-back lines.
+
+list a directory
+  "compiler/checks/walk-empty"
+repeat
+  last
+  hand back a result
+    this item

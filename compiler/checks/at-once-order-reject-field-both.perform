@@ -1,0 +1,21 @@
+# Both members stop and the hand back reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "printf '%s' '{}' > compiler/checks/at-once-order-reject-field-both"
+      read JSON
+        "compiler/checks/at-once-order-reject-field-both"
+      get one field
+        "library"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-field-both-mark"
+hand back a result
+  last

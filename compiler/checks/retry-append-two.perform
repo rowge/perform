@@ -1,0 +1,8 @@
+# Two lines are added once.
+
+retry a step
+  "3"
+  append
+    "compiler/checks/retry-append-two.txt"
+    "one"
+    "two"

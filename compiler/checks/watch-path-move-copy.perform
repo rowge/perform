@@ -1,0 +1,11 @@
+# A copy under the repeat still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    move, copy, or delete
+      copy
+      this item
+      "compiler/checks/watch-move-dst"

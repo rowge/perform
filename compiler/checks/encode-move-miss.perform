@@ -1,0 +1,28 @@
+# A missing temp file writes the delete reason and skips the fail lines.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/false"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    move, copy, or delete
+      delete
+      "encode-miss-temp"
+    fail with a short message
+      "ffmpeg failed"
+      "the file"
+  move, copy, or delete
+    move
+    "encode-miss-source"
+    "encode-miss-backup"
+  move, copy, or delete
+    move
+    "encode-miss-temp"
+    "encode-miss-source"

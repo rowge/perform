@@ -1,0 +1,7 @@
+# The quotes are not part of the zone.
+
+change a time
+  current time
+    "UTC"
+  add
+  "1 second"

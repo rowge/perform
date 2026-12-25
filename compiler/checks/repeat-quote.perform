@@ -1,0 +1,7 @@
+# A quote pair around the name is not part of the line.
+
+repeat
+  "alpha"
+  "beta"
+  hand back a result
+    "the file"

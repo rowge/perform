@@ -1,0 +1,8 @@
+# An existing file is replaced once, even when the count is 3.
+
+retry a step
+  "3"
+  download to a file
+    "http://127.0.0.1:18765/ok"
+    "compiler/checks/retry-download-count-out.txt"
+    "60"

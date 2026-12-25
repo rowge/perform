@@ -1,0 +1,10 @@
+# Two age steps. This still writes nothing.
+
+find files by age
+  "compiler/checks/age-no-such"
+  older than
+  "1 days"
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "0 seconds"

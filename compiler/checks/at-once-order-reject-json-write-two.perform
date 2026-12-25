@@ -1,0 +1,18 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        "compiler/checks/at-once-order-reject-json-write-two"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-json-write-two-mark"
+write a file
+  "compiler/checks/at-once-order-reject-json-write-two-out.txt"
+  last

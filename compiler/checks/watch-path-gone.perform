@@ -1,0 +1,8 @@
+# A folder that becomes unlistable cannot be watched.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-gone"
+  write a file
+    "compiler/checks/watch-ready-mark"
+    "changed"

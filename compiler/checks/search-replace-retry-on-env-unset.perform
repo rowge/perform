@@ -1,0 +1,20 @@
+# An unset name is not given a value. The file is still replaced.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "kept-mark"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_NO_SUCH_ENV"
+    environment
+      PERFORM_NO_SUCH_ENV

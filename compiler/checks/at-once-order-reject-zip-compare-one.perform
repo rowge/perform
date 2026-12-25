@@ -1,0 +1,27 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-compare-one-folder"
+        "compiler/checks/at-once-order-reject-zip-compare-one-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-compare-one-mark"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

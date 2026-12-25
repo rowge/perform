@@ -1,0 +1,8 @@
+# change a row has the pick and no new value. Piece 5 rejects this.
+
+change a row
+  "the invite database"
+  "invites"
+  "code"
+  "the code"
+  "status"

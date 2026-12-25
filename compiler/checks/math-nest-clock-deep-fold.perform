@@ -1,0 +1,15 @@
+# The clock minus zero, then minus one, then minus four.
+
+math
+  math
+    math
+      current time
+      "0"
+      subtract
+    "1"
+    subtract
+  math
+    "2"
+    "2"
+    add
+  subtract

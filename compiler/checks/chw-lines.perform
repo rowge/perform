@@ -1,0 +1,21 @@
+# Two group lines still write nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  "another line"
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

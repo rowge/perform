@@ -1,0 +1,16 @@
+# A count of zero is equal to 0. The hold path runs.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

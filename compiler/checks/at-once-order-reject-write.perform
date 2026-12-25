@@ -1,0 +1,21 @@
+# One member writes the file and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-write-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-write-place"
+      write a file
+        "compiler/checks/at-once-order-reject-write-place/note"
+        "ok"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-write.txt"
+  last

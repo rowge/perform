@@ -1,0 +1,6 @@
+# read JSON has the word lines and two files. Piece 5 rejects this.
+
+read JSON
+  lines
+  "the delete list"
+  "the keep list"

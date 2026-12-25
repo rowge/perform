@@ -1,0 +1,18 @@
+# Four nested clock changes, then a format, in UTC.
+
+change a time
+  change a time
+    change a time
+      change a time
+        current time
+          "UTC"
+        add
+        "1 day"
+      add
+      "2 days"
+    subtract
+    "1 day"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

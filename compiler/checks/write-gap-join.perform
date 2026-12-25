@@ -1,0 +1,11 @@
+# A join with no one-line name before the write is not this tree.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  problems
+  "tail"
+write a file
+  "compiler/checks/write-gap-out.txt"
+  problems

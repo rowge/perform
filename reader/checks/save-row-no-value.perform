@@ -1,0 +1,6 @@
+# save a row has a column name without its value. Piece 5 rejects this.
+
+save a row
+  "the invite database"
+  "invites"
+  "first_name"

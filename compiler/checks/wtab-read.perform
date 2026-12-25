@@ -1,0 +1,4 @@
+# Read the rows back.
+
+read a table
+  "compiler/checks/write-place/rows.csv"

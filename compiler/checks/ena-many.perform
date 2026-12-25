@@ -1,0 +1,11 @@
+# Two other steps still write nothing.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"

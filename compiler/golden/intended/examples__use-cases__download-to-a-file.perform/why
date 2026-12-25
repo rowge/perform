@@ -1,0 +1,1 @@
+D376. This environment has no curl, so the download writes the missing-curl line. When curl is present, the saved data line stays.

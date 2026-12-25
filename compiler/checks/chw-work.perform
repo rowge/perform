@@ -1,0 +1,9 @@
+# A different work step still writes nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  fail with a short message
+    "nope"

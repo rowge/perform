@@ -1,0 +1,5 @@
+# The path is a folder.
+
+append
+  "compiler/checks"
+  "no"

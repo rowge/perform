@@ -1,0 +1,5 @@
+# Read one JSON file.
+
+read JSON
+  lines
+  "compiler/checks/json-place/lines-crlf.json"

@@ -1,0 +1,7 @@
+# Takes one field from each line.
+
+read a file
+  "compiler/checks/take-columns.txt"
+take a field
+  ","
+  "2"

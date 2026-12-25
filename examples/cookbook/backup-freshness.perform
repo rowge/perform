@@ -1,0 +1,16 @@
+repeat as stale
+  "backups/east"
+  "backups/west"
+  find files by age
+    this item
+    older than
+    "7 days"
+    strict walk
+choose
+  stale
+  ---
+  hand back a result
+    stale
+  ---
+  hand back a result
+    "No stale backups"

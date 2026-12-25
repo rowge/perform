@@ -1,0 +1,9 @@
+# Hand back each ready bare name from the repeat.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    hand back a result
+      this item

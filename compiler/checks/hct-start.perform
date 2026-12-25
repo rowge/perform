@@ -1,0 +1,7 @@
+# A command that cannot start does not append.
+
+run a command
+  "perform-no-such-hct"
+append
+  "compiler/checks/hct-start-log"
+  last

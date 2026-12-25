@@ -1,0 +1,10 @@
+# The append adds the held line at the end of the file.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+append
+  "compiler/checks/append-held-out.txt"
+  stamp

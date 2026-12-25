@@ -1,0 +1,4 @@
+# Runs a command that finishes with a bad status.
+
+run a command
+  "/bin/false"

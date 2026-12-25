@@ -1,0 +1,11 @@
+# A path that is some other file stays that file.
+
+run a command
+  "/bin/echo"
+  "see FAIL"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/fln-place/real.txt"

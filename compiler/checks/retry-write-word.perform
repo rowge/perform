@@ -1,0 +1,7 @@
+# A word is not a count. The step does not run.
+
+retry a step
+  "times"
+  write a file
+    "compiler/checks/retry-write-word-out.txt"
+    "kept line"

@@ -1,0 +1,11 @@
+# skw-changed
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  the paths that changed
+  read a file
+    this item
+  search text
+    "red"

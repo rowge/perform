@@ -1,0 +1,15 @@
+# Move each ready file, then run one command.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "echo ran >> compiler/checks/watch-command-log"

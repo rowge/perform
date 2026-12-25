@@ -1,0 +1,9 @@
+# A repeat line that is not the phrase still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    "the files"
+    hand back a result
+      this item

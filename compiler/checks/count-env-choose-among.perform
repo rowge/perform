@@ -1,0 +1,21 @@
+# This choose among other steps still writes nothing.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+choose
+  compare
+    count
+      "count of kept lines"
+    "1"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"
+hand back a result
+  "later"

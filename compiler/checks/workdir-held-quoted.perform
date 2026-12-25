@@ -1,0 +1,7 @@
+# A quote pair around the name and the directory is not part of them.
+
+name a value
+  place
+  "compiler/checks"
+working directory
+  "place"

@@ -1,0 +1,8 @@
+# A count tries an unreachable address three times.
+
+retry a step
+  "3"
+  download to a file
+    "http://127.0.0.1:1/no"
+    "compiler/checks/retry-download-count-down-out.txt"
+    "1"

@@ -1,0 +1,6 @@
+# Reads one JSON file, then writes that value to another file.
+
+read JSON
+  "compiler/checks/json-place/one.json"
+write JSON
+  "compiler/checks/json-place/out.json"

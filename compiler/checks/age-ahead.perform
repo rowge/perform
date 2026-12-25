@@ -1,0 +1,6 @@
+# Files newer than zero seconds.
+
+find files by age
+  "compiler/checks/age-place"
+  newer than
+  "0 seconds"

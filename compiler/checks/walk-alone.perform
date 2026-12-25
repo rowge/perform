@@ -1,0 +1,6 @@
+# One group line with no step before it writes nothing.
+
+repeat
+  each file that was found
+  hand back a result
+    this item

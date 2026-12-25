@@ -1,0 +1,16 @@
+# Letters use character order.
+
+name a value
+  word
+  "b"
+choose
+  compare
+    word
+    "a"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

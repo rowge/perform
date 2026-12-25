@@ -1,0 +1,8 @@
+# A file with no column row is rejected.
+
+read a table
+  "compiler/checks/table-row-walk-empty.csv"
+repeat
+  last
+  hand back a result
+    this item

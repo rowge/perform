@@ -1,0 +1,14 @@
+# A folder that cannot be listed uses the watch sentence.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-cmd-gone"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-dir"
+    run a command
+      "/bin/true"

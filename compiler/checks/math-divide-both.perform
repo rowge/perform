@@ -1,0 +1,6 @@
+# Two negatives divide toward zero.
+
+math
+  "-7"
+  "-2"
+  divide

@@ -1,0 +1,17 @@
+# A holding path that is not one replace still writes nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    hand back a result
+      "ok"
+    ---
+    nothing

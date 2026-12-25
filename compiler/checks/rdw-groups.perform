@@ -1,0 +1,9 @@
+# rdw-groups
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.txt"
+repeat
+  the groups
+  read a file
+    this item

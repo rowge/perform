@@ -1,0 +1,6 @@
+# Copy keeps the file's permissions.
+
+move, copy, or delete
+  copy
+  "compiler/checks/move-place/mode.txt"
+  "compiler/checks/move-place/mode-copy.txt"

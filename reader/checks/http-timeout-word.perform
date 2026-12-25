@@ -1,0 +1,6 @@
+# HTTP request rejects a timeout that is not digits. D304.
+
+HTTP request
+  GET
+  "the server"
+  "five"

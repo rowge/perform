@@ -1,0 +1,5 @@
+# Quotes are not part of the path.
+
+find files by permission
+  "compiler/checks/perm-place"
+  others can read

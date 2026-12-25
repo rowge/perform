@@ -1,0 +1,8 @@
+# A step after one new user id stays quiet.
+
+new user id
+  "Jane"
+  "Doe"
+  "the taken names"
+hand back a result
+  "should-show"

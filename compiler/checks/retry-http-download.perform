@@ -1,0 +1,7 @@
+# A retry around download is not this tree.
+
+retry a step
+  download to a file
+    "http://127.0.0.1:1/no"
+    "compiler/checks/retry-http-download-out.txt"
+    "1"

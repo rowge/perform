@@ -1,0 +1,12 @@
+# Two lines match. The name holds both.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "FAIL one"
+  "ok"
+  "FAIL two"
+search text
+  "FAIL"
+  name a value
+    the_failure

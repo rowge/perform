@@ -1,0 +1,11 @@
+# A format after a nested change a time. This still writes nothing.
+
+change a time
+  change a time
+    "1577836800"
+    add
+    "1 day"
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d"

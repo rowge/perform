@@ -1,0 +1,4 @@
+# Count alone writes nothing.
+
+count
+  "count of Inst lines"

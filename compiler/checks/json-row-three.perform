@@ -1,0 +1,10 @@
+# A third field stays quiet.
+
+read JSON
+  "/tmp/json-474-three.json"
+get one field
+  "library"
+get one field
+  "name"
+get one field
+  "extra"

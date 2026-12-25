@@ -1,0 +1,13 @@
+# Quotes around the results are not part of that line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/echo"
+      "ok"
+write a file
+  "compiler/checks/at-once-write-quoted.txt"
+  "the results"

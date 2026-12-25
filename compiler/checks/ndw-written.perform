@@ -1,0 +1,13 @@
+# The innermost time is read a written time. This form still writes nothing.
+
+change a time
+  change a time
+    change a time
+      read a written time
+        "2020-01-01"
+      add
+      "1 day"
+    subtract
+    "1 second"
+  add
+  "1 second"

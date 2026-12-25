@@ -1,0 +1,30 @@
+# A second write with two text lines stays unperformed.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-second-more-tries'; open(p,'a').write('try\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "/perform/compiler/checks/retry-order-write-second-more-place"
+    write a file
+      "note"
+      "hello"
+      "there"
+    write a file
+      "missing/src"
+      "start"
+      "more"

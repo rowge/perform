@@ -1,0 +1,6 @@
+# An empty line stays a blank line in the block.
+
+split and join lines
+  "alpha"
+  ""
+  "beta"

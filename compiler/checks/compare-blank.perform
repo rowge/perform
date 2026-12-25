@@ -1,0 +1,16 @@
+# One empty held line is a side with no bytes.
+
+name a value
+  problems
+  ""
+choose
+  compare
+    problems
+    problems
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

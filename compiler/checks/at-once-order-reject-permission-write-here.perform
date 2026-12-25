@@ -1,0 +1,18 @@
+# One line under the search stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by permission
+        others can read
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-permission-write-here-mark"
+write a file
+  "compiler/checks/at-once-order-reject-permission-write-here-out.txt"
+  last

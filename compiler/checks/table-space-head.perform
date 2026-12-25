@@ -1,0 +1,4 @@
+# Spaces name the columns.
+
+read a table
+  "compiler/checks/table-place/space-head.csv"

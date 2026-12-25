@@ -1,0 +1,6 @@
+# retry a step has the count after the step. Piece 4 rejects this.
+
+retry a step
+  run a command
+    "the test command"
+  "3"

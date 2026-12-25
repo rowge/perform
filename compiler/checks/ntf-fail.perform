@@ -1,0 +1,12 @@
+# A status other than 0 takes the hold path.
+
+run a command
+  "notify-send"
+  "House check needs you"
+choose
+  "the notification command failed"
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing

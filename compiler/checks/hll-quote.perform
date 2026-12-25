@@ -1,0 +1,9 @@
+# A quoted line is the same phrase.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'quoted\n'"
+append
+  "compiler/checks/hll-quote-log"
+  "the last lines of the command"

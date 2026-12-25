@@ -1,0 +1,1 @@
+The last failed try writes the status line. The choose takes nothing. The retry is not the last step, so the process exits 0.

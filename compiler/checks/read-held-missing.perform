@@ -1,0 +1,7 @@
+# A missing file stays missing.
+
+name a value
+  place
+  "compiler/checks/read-no-such-held.txt"
+read a file
+  place

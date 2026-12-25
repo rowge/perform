@@ -1,0 +1,8 @@
+# A second root step is not this tree.
+
+retry a step
+  write a file
+    "compiler/checks/retry-write-after-out.txt"
+    "kept line"
+hand back a result
+  "hello"

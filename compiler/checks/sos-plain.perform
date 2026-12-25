@@ -1,0 +1,7 @@
+# A start with no environment, then one other step, still writes nothing.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+hand back a result
+  "left-alone"

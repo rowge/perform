@@ -1,0 +1,15 @@
+# A step after these two stays quiet.
+
+write a table
+  columns
+  "/tmp/table-470-later.csv"
+  "library"
+  "path"
+  "ext"
+write a table
+  "/tmp/table-470-later.csv"
+  "the library"
+  "the path"
+  "the ext"
+hand back a result
+  "should-show"

@@ -1,0 +1,9 @@
+# The work is not hand back, so the program writes nothing.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  last
+  fail with a short message
+    "no"

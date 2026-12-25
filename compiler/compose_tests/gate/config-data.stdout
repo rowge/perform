@@ -1,0 +1,11 @@
+setting,value
+service,billing
+port,8443
+owner,"platform, billing"
+region,eu-west-1
+label,nightly build
+timeout_ms,30000
+paid_orders,4
+customer,acme
+customer,globex
+customer,umbrella

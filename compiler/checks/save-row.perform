@@ -1,0 +1,9 @@
+# Save one row and write its id.
+
+save a row
+  "compiler/checks/save-rows.db"
+  "invites"
+  "name"
+  "Ada"
+  "note"
+  "hello"

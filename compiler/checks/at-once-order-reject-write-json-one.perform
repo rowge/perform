@@ -1,0 +1,18 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-one"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-one-out"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-one-mark"
+hand back a result
+  last

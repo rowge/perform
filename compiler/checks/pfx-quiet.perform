@@ -1,0 +1,17 @@
+# A command and then a choose stay quiet.
+
+repeat
+  "one"
+  run a command
+    "gone-quiet-tool"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    name a value
+      problems
+      "host: apt update failed"
+    ---
+    nothing

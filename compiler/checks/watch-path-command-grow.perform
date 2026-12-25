@@ -1,0 +1,15 @@
+# A size change starts the three looks over before the command.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-grow-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "echo ran >> compiler/checks/watch-command-grow-log"

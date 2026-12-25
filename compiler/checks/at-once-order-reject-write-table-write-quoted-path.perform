@@ -1,0 +1,22 @@
+# One member writes a table and the path is quoted.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-write-table-write-quoted-path-file && true || { test -e compiler/checks/at-once-order-reject-write-table-write-quoted-path-file && rm -f compiler/checks/at-once-order-reject-write-table-write-quoted-path-file && mkdir compiler/checks/at-once-order-reject-write-table-write-quoted-path-file || true; }"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-write-quoted-path-file"
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-write-table-write-quoted-path.txt"
+  last

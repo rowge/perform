@@ -1,0 +1,10 @@
+# Named values, then stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    PERFORM_START_MARK
+    HOME
+    PERFORM_START_MISSING
+stop a running command

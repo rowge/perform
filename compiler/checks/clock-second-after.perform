@@ -1,0 +1,8 @@
+# A step after the clock does not run.
+
+clock
+  every 1 second
+  hand back a result
+    "morning"
+hand back a result
+  "later"

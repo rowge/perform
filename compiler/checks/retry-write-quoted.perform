@@ -1,0 +1,6 @@
+# A quote pair around the path is not part of the path.
+
+retry a step
+  write a file
+    "compiler/checks/retry-write-quoted-out.txt"
+    "kept line"

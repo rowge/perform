@@ -1,0 +1,17 @@
+# A third step does nothing.
+
+choose
+  read a file
+    "gone-state"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    previous
+    ""
+hand back a result
+  previous
+hand back a result
+  "later"

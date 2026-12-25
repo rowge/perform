@@ -1,0 +1,18 @@
+# A known list name stays outside this page.
+
+repeat
+  the rows
+  choose
+    compare
+      "files handled this run"
+      "the max"
+      greater than or equal
+    ---
+    stop
+    ---
+    run a command
+      "/usr/bin/touch"
+      "stop-rows-encode"
+run a command
+  "/usr/bin/touch"
+  "stop-rows-summary"

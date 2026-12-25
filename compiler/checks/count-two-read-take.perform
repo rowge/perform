@@ -1,0 +1,8 @@
+# A read, a take, and a count write nothing.
+
+read a file
+  "compiler/checks/count-two-columns.txt"
+take a field
+  ","
+  "3"
+count each group

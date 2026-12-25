@@ -1,0 +1,6 @@
+# find files by name has three lines. Piece 3 rejects this.
+
+find files by name
+  "/tmp"
+  "*.log"
+  "extra"

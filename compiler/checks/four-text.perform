@@ -1,0 +1,26 @@
+# Four text changes, each followed by a format.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "2 days"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  subtract
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

@@ -1,0 +1,18 @@
+# Four nested written changes, then a format.
+
+change a time
+  change a time
+    change a time
+      change a time
+        read a written time
+          "2020-01-01"
+        add
+        "1 day"
+      add
+      "2 days"
+    subtract
+    "1 day"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

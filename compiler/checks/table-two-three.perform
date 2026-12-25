@@ -1,0 +1,18 @@
+# Three writes stay quiet.
+
+write a table
+  columns
+  "/tmp/table-470-three.csv"
+  "library"
+  "path"
+  "ext"
+write a table
+  "/tmp/table-470-three.csv"
+  "the library"
+  "the path"
+  "the ext"
+write a table
+  "/tmp/table-470-three.csv"
+  "more"
+  "more"
+  "more"

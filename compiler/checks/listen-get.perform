@@ -1,0 +1,8 @@
+# One GET route answers 200 and keeps listening.
+
+listen for HTTP
+  "18080"
+  GET
+  "/health"
+  hand back a result
+    "morning"

@@ -1,0 +1,5 @@
+# hash has two lines. Piece 5 rejects this.
+
+hash
+  "the photo"
+  "sha256"

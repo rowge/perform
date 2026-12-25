@@ -1,0 +1,17 @@
+# A quote pair around a written name is not part of the name.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  "warnings"
+  "problems"
+  "tail"
+name a value
+  current
+write a file
+  "compiler/checks/write-quoted-out.txt"
+  "current"

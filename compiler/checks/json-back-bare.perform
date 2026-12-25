@@ -1,0 +1,12 @@
+# A number, then one lines value with no final line break.
+
+read JSON
+  "/tmp/json-472-bare-state.json"
+write JSON
+  "/tmp/json-472-bare-state.json"
+read JSON
+  lines
+  "/tmp/json-472-bare-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-bare-lines.json"

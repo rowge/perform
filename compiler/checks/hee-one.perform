@@ -1,0 +1,11 @@
+# One matching line is added once.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'alpha\nErr: one\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-one-log"
+  "the Err and E lines"

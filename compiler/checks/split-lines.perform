@@ -1,0 +1,7 @@
+# A line break between block lines stays inside a piece.
+
+split and join lines
+  "red,blue"
+  "green"
+  ---
+  ","

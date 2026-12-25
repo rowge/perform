@@ -1,0 +1,7 @@
+# HTTP request has a header name without its value. Piece 5 rejects this.
+
+HTTP request
+  POST
+  "the server/Users/New"
+  "60"
+  "X-Emby-Token"

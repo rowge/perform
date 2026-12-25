@@ -1,0 +1,9 @@
+# skw-work
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  last
+  fail with a short message
+    "nope"

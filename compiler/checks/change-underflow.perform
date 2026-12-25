@@ -1,0 +1,6 @@
+# One second before the smallest whole number of seconds.
+
+change a time
+  "-9223372036854775808"
+  subtract
+  "1 second"

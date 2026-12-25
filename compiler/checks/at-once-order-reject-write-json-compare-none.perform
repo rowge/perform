@@ -1,0 +1,27 @@
+# Zero lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-none"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-compare-none-mark"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

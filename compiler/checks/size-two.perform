@@ -1,0 +1,9 @@
+# Two finds by size.
+
+find files by size
+  "."
+  larger than
+  "10 bytes"
+find files by size
+  smaller than
+  "100 bytes"

@@ -1,0 +1,21 @@
+# One member takes a field and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-field-file && printf '%s' '{}' > compiler/checks/at-once-order-reject-field-file || printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-field-file"
+      read JSON
+        "compiler/checks/at-once-order-reject-field-file"
+      get one field
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

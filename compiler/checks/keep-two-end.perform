@@ -1,0 +1,12 @@
+# The last 2 lines, then the first line.
+
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  last
+  "2"
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  first
+  "1"

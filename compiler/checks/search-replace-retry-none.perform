@@ -1,0 +1,18 @@
+# No matching line. The file is replaced, then the command runs once.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "nope"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+retry a step
+  run a command
+    "/bin/echo"
+    "again"

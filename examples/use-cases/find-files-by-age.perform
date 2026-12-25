@@ -1,0 +1,14 @@
+# Files in the fixed folder: older than seven days, newer than 36 hours, and older than zero days.
+
+find files by age
+  "compiler/checks/fixed-find"
+  older than
+  "7 days"
+find files by age
+  "compiler/checks/fixed-find"
+  newer than
+  "36 hours"
+find files by age
+  "compiler/checks/fixed-find"
+  older than
+  "0 days"

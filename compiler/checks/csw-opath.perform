@@ -1,0 +1,36 @@
+# A path step other than hand back or fail is not this tree.
+
+find files by name
+  "compiler/checks/csw-quiet"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/echo"
+  "RAN"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  replace text
+    "red"
+    ---
+    "blue"
+  ---
+  hand back a result
+    "no"

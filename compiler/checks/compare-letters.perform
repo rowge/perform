@@ -1,0 +1,16 @@
+# A compare line that was never stored stays the letters.
+
+name a value
+  problems
+  "disk failed"
+choose
+  compare
+    "tail"
+    "tail"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

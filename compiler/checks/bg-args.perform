@@ -1,0 +1,5 @@
+# A space stays inside the argument.
+
+start a command and leave it running
+  "compiler/checks/bg space/args"
+  "hello world"

@@ -1,0 +1,8 @@
+# Change a time and then another step. This still writes nothing.
+
+change a time
+  "0"
+  add
+  "1 second"
+hand back a result
+  "kept"

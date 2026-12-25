@@ -1,0 +1,22 @@
+# Both members stop and the file keeps no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-write-json-write-both-src && mkdir -p compiler/checks/at-once-order-reject-write-json-write-both"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-write-both-src"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-write-both"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-json-write-both.txt"
+  last

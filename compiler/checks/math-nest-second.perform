@@ -1,0 +1,9 @@
+# The right value is not a whole number.
+
+math
+  math
+    "2"
+    "2"
+    add
+  "hello"
+  add

@@ -1,0 +1,8 @@
+# The format letters are not the stored name.
+
+name a value
+  place
+  "%Y"
+current time
+format a time
+  "%Y"

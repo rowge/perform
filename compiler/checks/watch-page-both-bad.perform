@@ -1,0 +1,10 @@
+# An address that cannot be read stops the two-step watch.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18768/missing"
+  write a file
+    "compiler/checks/watch-page-both-bad-mark"
+    "changed"
+  hand back a result
+    "the new text"

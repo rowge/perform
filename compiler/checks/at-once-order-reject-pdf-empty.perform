@@ -1,0 +1,20 @@
+# An empty path stays unperformed.
+
+name a value
+  source_path
+  ""
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a PDF
+        source_path
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pdf-empty-mark"
+hand back a result
+  last

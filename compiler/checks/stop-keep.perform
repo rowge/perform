@@ -1,0 +1,6 @@
+# A start by itself still leaves the command running.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo $$ > compiler/checks/stop-place/keep.pid; exec sleep 30"

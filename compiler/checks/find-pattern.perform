@@ -1,0 +1,8 @@
+# The file name is the one line held under kind.
+
+name a value
+  kind
+  "*.py"
+find files by name
+  "compiler/checks/find-place"
+  kind

@@ -1,0 +1,13 @@
+# not equal holds.
+
+choose
+  compare
+    "2"
+    "3"
+    not equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

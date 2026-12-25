@@ -1,0 +1,28 @@
+# The inner letters are not the kept status.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+  name a value
+    problems
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "same"
+    ---
+    hand back a result
+      "letters"
+  ---
+  nothing

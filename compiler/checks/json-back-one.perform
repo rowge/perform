@@ -1,0 +1,6 @@
+# One value on the same path still replaces that file with one line.
+
+read JSON
+  "/tmp/json-472-one.json"
+write JSON
+  "/tmp/json-472-one.json"

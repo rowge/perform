@@ -1,0 +1,4 @@
+# An empty file has no column row.
+
+read a table
+  "compiler/checks/table-place/empty.csv"

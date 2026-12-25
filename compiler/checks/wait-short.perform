@@ -1,0 +1,4 @@
+# Pause for a fraction of a second. The program writes nothing.
+
+wait
+  "0.2"

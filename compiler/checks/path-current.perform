@@ -1,0 +1,20 @@
+# The path is the line held under place. The text is held under current.
+
+name a value
+  place
+  "compiler/checks/path-current-out.txt"
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+write a file
+  place
+  current

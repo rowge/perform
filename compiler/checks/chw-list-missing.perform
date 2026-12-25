@@ -1,0 +1,19 @@
+# A missing directory is still the list rejection.
+
+list a directory
+  "compiler/checks/chw-no-list"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

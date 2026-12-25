@@ -1,0 +1,8 @@
+# The path is the one line held under that name.
+
+name a value
+  write_path_out_txt
+  "disk failed"
+write a file
+  write_path_out_txt
+  "tail"

@@ -1,0 +1,9 @@
+# An empty lines file runs the work zero times.
+
+read JSON
+  lines
+  "/tmp/json-474-empty.json"
+repeat
+  last
+  get one field
+    "delete"

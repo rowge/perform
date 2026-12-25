@@ -1,0 +1,1 @@
+The command leaves no Inst line, so the count is 0 and the inner compare writes yes.

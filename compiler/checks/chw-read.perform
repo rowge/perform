@@ -1,0 +1,9 @@
+# A read of the current member, with no choose after it, still reads.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item

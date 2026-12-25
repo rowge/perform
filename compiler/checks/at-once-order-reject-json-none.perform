@@ -1,0 +1,16 @@
+# Zero lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-json-none-mark"
+hand back a result
+  last

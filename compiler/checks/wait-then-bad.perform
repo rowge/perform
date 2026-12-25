@@ -1,0 +1,8 @@
+# A word cannot pause. The command does not run.
+
+wait
+  "later"
+run a command
+  "/bin/sh"
+  "-c"
+  "echo visible; touch /tmp/wait-469-bad"

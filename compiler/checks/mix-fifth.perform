@@ -1,0 +1,34 @@
+# Five pairs of mixed kinds. This still writes nothing.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  current time
+    "UTC"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  current time
+    "UTC"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

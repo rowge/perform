@@ -1,0 +1,12 @@
+# Thirty-six hours earlier, one day later, then one second earlier.
+
+change a time
+  change a time
+    change a time
+      "1577836800"
+      subtract
+      "36 hours"
+    add
+    "1 day"
+  subtract
+  "1 second"

@@ -1,0 +1,6 @@
+# Two reads. This still writes nothing.
+
+read a table
+  "compiler/checks/table-place/rows.csv"
+read a table
+  "compiler/checks/table-no-such"

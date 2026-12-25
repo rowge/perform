@@ -1,0 +1,5 @@
+# Reads an empty JSON lines file.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-empty.json"

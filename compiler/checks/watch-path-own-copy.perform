@@ -1,0 +1,7 @@
+# A copy with the folder lines is still rejected.
+
+move, copy, or delete
+  copy
+  the path
+  the folder
+  "compiler/checks/watch-own-dir"

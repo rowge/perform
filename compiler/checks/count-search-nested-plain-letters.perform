@@ -1,0 +1,19 @@
+# The letters command status are not a kept status.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+choose
+  compare
+    count
+      "count of ran lines"
+    command status
+    equal
+  ---
+  hand back a result
+    "inner"
+  ---
+  hand back a result
+    "letters"

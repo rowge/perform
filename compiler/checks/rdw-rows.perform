@@ -1,0 +1,9 @@
+# rdw-rows
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.txt"
+repeat
+  the rows
+  read a file
+    this item

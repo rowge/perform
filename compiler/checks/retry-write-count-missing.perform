@@ -1,0 +1,7 @@
+# A missing directory is tried up to the count. The reason is written once.
+
+retry a step
+  "3"
+  write a file
+    "compiler/checks/retry-write-absent/out.txt"
+    "kept line"

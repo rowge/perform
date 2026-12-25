@@ -1,0 +1,22 @@
+# One member packs a folder and the quoted phrase is the kept line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "if test -d compiler/checks/at-once-order-reject-zip-write-quoted-folder; then rm -rf compiler/checks/at-once-order-reject-zip-write-quoted-folder && echo packed > compiler/checks/at-once-order-reject-zip-write-quoted-folder; else mkdir compiler/checks/at-once-order-reject-zip-write-quoted-folder && echo packed > compiler/checks/at-once-order-reject-zip-write-quoted-folder/note; fi"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-write-quoted-folder"
+        "compiler/checks/at-once-order-reject-zip-write-quoted-archive.tgz"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-zip-write-quoted.txt"
+  "the results"

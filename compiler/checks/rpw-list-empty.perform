@@ -1,0 +1,13 @@
+# rpw-list-empty
+
+list a directory
+  "."
+repeat
+  last
+  read a file
+    this item
+  replace text
+    in place
+    "old"
+    ---
+    "new"

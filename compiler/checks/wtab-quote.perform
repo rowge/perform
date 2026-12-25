@@ -1,0 +1,6 @@
+# A cell with a quote.
+
+write a table
+  "compiler/checks/write-place/quote.csv"
+  "say \"hi\""
+  "1"

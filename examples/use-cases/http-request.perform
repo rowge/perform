@@ -1,0 +1,14 @@
+# Read the public server info, and create a user with a token and a JSON body.
+
+HTTP request
+  GET
+  "the server/System/Info/Public"
+  "60"
+HTTP request
+  POST
+  "the server/Users/New"
+  "60"
+  "X-Emby-Token"
+  "the access token"
+  read JSON
+    "the new user"

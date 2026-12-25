@@ -1,0 +1,11 @@
+# The zone is the letters America/Los_Angeles.
+
+current time
+  "America/Los_Angeles"
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  stamp

@@ -1,0 +1,9 @@
+# A span of days that does not fit in a count of seconds.
+
+name a value
+  span
+  "9223372036854775807 days"
+change a time
+  "0"
+  add
+  span

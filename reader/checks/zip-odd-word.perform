@@ -1,0 +1,6 @@
+# zip and unzip has a word other than zip or unzip. Piece 5 rejects this.
+
+zip and unzip
+  "pack"
+  "the boot folder"
+  "the archive"

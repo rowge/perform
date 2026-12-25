@@ -1,0 +1,8 @@
+# A quote pair around a whole line is not part of the name.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  "problems"
+  "tail"

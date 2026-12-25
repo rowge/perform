@@ -1,0 +1,22 @@
+# The name holds the matching line and is not printed.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "kept-mark"
+  name a value
+    the_failure
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

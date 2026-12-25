@@ -1,0 +1,16 @@
+# A clean finish with no side file leaves the hidden file.
+
+watch a path
+  "1"
+  "/tmp/hold-none-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-none-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "exit 0"

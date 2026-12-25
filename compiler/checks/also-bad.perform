@@ -1,0 +1,13 @@
+# A rejected stop does not clear the name.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+stop a running command
+  "sleep"
+start a command and leave it running
+  "/bin/sleep"
+  "40"
+start a command and leave it running
+  "/bin/sleep"
+  "50"

@@ -1,0 +1,27 @@
+# Quotes around a wrong name are not part of the reason. The start is sleep.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running
+        "/bin/sleep"
+        "90"
+      stop a running command
+        "other"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-stop-compare-quoted-miss-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,12 @@
+# The middle value divides by zero.
+
+math
+  math
+    math
+      current time
+      "0"
+      subtract
+    "0"
+    divide
+  "1"
+  subtract

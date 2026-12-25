@@ -1,0 +1,16 @@
+# A name under the search stays outside this rule.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "HOUSECHECK_UPDATE_EXIT 0"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+    name a value
+      problems
+  ---
+  hand back a result
+    "hit"
+  ---
+  nothing

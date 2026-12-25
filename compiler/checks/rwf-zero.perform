@@ -1,0 +1,9 @@
+# The span is zero.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "0 days"
+format a time
+  "%Y"

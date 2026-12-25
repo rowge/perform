@@ -1,0 +1,12 @@
+# A missing state file stops before the command.
+
+read JSON
+  "/tmp/json-473-gone-state.json"
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '{\n  \"probe\": \"a b\"\n}\n'; touch /tmp/json-473-gone-ran"
+read JSON
+read JSON
+  lines
+  "/tmp/json-473-gone-lines.json"

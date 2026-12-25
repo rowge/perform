@@ -1,0 +1,11 @@
+# A name holding the count line stays unread.
+
+name a value
+  place
+  "count of Inst lines"
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+count
+  "count of place"

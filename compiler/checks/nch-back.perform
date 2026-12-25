@@ -1,0 +1,9 @@
+# One second after one second before zero.
+
+change a time
+  change a time
+    "0"
+    subtract
+    "1 second"
+  add
+  "1 second"

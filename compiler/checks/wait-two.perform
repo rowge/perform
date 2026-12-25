@@ -1,0 +1,5 @@
+# Two lines are rejected. No binary is written.
+
+wait
+  "1"
+  "2"

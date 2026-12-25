@@ -1,0 +1,58 @@
+# The disk section hands back the lines stored under problems.
+
+working directory
+  "."
+name a value
+  problems
+name a value
+  warnings
+name a value
+  pending
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+run a command as cmd_out
+  "scripts/check-nas-disks.sh"
+search text as matches
+  "BAD"
+  "WARN"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  choose
+    compare
+      count
+        from matches
+      "0"
+      equal
+    ---
+    name a value
+      problems
+      "angelwatch: disk check failed"
+    ---
+    nothing
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  append
+    "discovery/morning-check.log"
+    "----- angelwatch disk check -----"
+    cmd_out
+    "----- end disk check -----"
+hand back a result
+  problems

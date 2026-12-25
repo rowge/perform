@@ -1,0 +1,1 @@
+D318 and D383. The download still reports and returns, and the later hand back no longer clears the unhandled rejection.

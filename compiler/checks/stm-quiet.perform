@@ -1,0 +1,37 @@
+# A different command line does nothing.
+
+repeat
+  "one"
+  run a command
+    "echo"
+    "the stamp command"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    choose
+      read a written time as stamp_time
+        last
+      --- on success
+      choose
+        compare
+          math
+            current time
+            stamp_time
+            subtract
+          93600
+          greater than
+        ---
+        hand back a result
+          "stale"
+        ---
+        hand back a result
+          "fresh"
+      --- on error
+      hand back a result
+        "bad"
+    ---
+    hand back a result
+      "miss"

@@ -1,0 +1,20 @@
+# The phrase on the right is the same count.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'alpha\nbeta FAIL\n'"
+search text as matches
+  "FAIL"
+choose
+  compare
+    "1"
+    count
+      from matches
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

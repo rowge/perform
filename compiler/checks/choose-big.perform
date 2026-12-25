@@ -1,0 +1,13 @@
+# A number past 64 bits is ordered as characters.
+
+choose
+  compare
+    "9223372036854775808"
+    "93"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

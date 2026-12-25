@@ -1,0 +1,25 @@
+# Two outer text lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read a file
+        "compiler/checks/at-once-order-reject-replace-write-two-lines"
+      run a command
+        "/bin/true"
+      replace text
+        "old"
+        ---
+        "new"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-replace-write-two-lines-mark"
+write a file
+  "compiler/checks/at-once-order-reject-replace-write-two-lines.txt"
+  last
+  "again"

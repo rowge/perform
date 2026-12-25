@@ -1,0 +1,16 @@
+# A nearby hand-back line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running
+        "/bin/true"
+      stop a running command
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-stop-near-mark"
+hand back a result
+  "see the results"

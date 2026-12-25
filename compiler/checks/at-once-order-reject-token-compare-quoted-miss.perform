@@ -1,0 +1,27 @@
+# Quotes around a word are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      random token
+        "later"
+        "ab"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-token-compare-quoted-miss-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

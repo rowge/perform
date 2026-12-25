@@ -1,0 +1,9 @@
+# A missing lines file stops before the repeat.
+
+read JSON
+  lines
+  "/tmp/json-474-gone.json"
+repeat
+  last
+  get one field
+    "delete"

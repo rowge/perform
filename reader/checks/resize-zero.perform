@@ -1,0 +1,7 @@
+# resize an image has a height of zero. Piece 5 rejects this.
+
+resize an image
+  "the photo"
+  "the small photo"
+  "800"
+  "0"

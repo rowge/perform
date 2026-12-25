@@ -1,0 +1,12 @@
+# A folder move with no command still writes the clean name.
+
+watch a path
+  "1"
+  "/tmp/drop-plain-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/drop-plain-lib"

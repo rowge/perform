@@ -1,0 +1,8 @@
+# Quotes around the time and the format are not part of either line.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

@@ -1,0 +1,8 @@
+# One day after seven seconds past the epoch, in UTC.
+
+change a time
+  "007"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d %H:%M:%S"

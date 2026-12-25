@@ -1,0 +1,8 @@
+# Quotes around the port, the path, and the message are not part of them.
+
+listen for HTTP
+  "18082"
+  GET
+  "/health"
+  fail with a short message
+    "no"

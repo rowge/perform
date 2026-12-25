@@ -1,0 +1,12 @@
+# A missing state file stops before the lines pair.
+
+read JSON
+  "/tmp/json-472-gone-state.json"
+write JSON
+  "/tmp/json-472-gone-state.json"
+read JSON
+  lines
+  "/tmp/json-472-gone-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-gone-lines.json"

@@ -1,0 +1,29 @@
+# The writing-tests page, then one more step.
+
+write a file
+  "the new test file"
+  "the case that passes"
+  "the case at the edge"
+read a file
+  "the old test file"
+replace text
+  in place
+  "the old check"
+  ---
+  "the check that matches the change"
+run a command
+  "the test command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    last
+run a command
+  "should-not"

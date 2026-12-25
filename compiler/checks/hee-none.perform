@@ -1,0 +1,13 @@
+# No match adds nothing.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'ok\nfine\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-none-log"
+  "----- head -----"
+  "the Err and E lines"
+  "----- end -----"

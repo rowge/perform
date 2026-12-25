@@ -1,0 +1,6 @@
+# The file is not there.
+
+write a table
+  "compiler/checks/write-no-such.csv"
+  "a"
+  "b"

@@ -1,0 +1,20 @@
+# Two matching lines equal 2.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'FAIL one\nFAIL two\n'"
+search text as matches
+  "FAIL"
+choose
+  compare
+    count
+      from matches
+    "2"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

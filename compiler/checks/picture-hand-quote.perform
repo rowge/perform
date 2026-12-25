@@ -1,0 +1,9 @@
+# A quoted picture line is the new file's path.
+
+resize an image
+  "compiler/checks/wide.png"
+  "compiler/checks/picture-hand-quote.png"
+  "40"
+  "40"
+hand back a result
+  "the picture"

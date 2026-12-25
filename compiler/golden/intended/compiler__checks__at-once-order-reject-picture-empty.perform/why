@@ -1,0 +1,1 @@
+no-op became real work: resize an image has no file, and the later write still runs

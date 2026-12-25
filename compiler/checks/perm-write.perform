@@ -1,0 +1,5 @@
+# The owner can write.
+
+find files by permission
+  "compiler/checks/perm-place"
+  owner can write

@@ -1,0 +1,27 @@
+# A second start while one command is running writes the reason.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      start a command and leave it running
+        "/bin/sleep"
+        "90"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,17 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        "0.05"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-wait-two-mark"
+hand back a result
+  last

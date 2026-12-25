@@ -1,0 +1,5 @@
+# The file alone is rejected.
+
+retry a step
+  append
+    "compiler/checks/retry-append-only-out.txt"

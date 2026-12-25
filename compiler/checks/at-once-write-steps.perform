@@ -1,0 +1,15 @@
+# Two steps under the repeat stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-write-steps-mark"
+    run a command
+      "/bin/true"
+write a file
+  "compiler/checks/at-once-write-steps.txt"
+  last

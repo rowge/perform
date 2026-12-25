@@ -1,0 +1,11 @@
+# A short line is an empty group.
+
+read a file
+  "compiler/checks/count-two-names.txt"
+count each group
+read a file
+  "compiler/checks/count-two-short.txt"
+take a field
+  ","
+  "3"
+count each group

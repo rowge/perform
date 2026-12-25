@@ -1,0 +1,6 @@
+# An empty line is not a whole number.
+
+math
+  ""
+  "1"
+  add

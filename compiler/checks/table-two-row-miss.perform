@@ -1,0 +1,11 @@
+# The names are saved. The row file is not there.
+
+write a table
+  columns
+  "/tmp/table-470-kept.csv"
+  "a"
+  "b"
+write a table
+  "/tmp/table-470-missing-row.csv"
+  "x"
+  "y"

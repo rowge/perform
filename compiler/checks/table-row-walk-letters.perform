@@ -1,0 +1,8 @@
+# A hand-back line that is not the row stays its letters.
+
+read a table
+  "compiler/checks/table-row-walk.csv"
+repeat
+  last
+  hand back a result
+    "kept"

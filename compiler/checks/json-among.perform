@@ -1,0 +1,6 @@
+# Two reads. This still writes nothing.
+
+read JSON
+  "compiler/checks/json-place/one.json"
+read JSON
+  "compiler/checks/json-place/two.json"

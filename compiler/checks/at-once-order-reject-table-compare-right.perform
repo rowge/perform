@@ -1,0 +1,28 @@
+# The phrase on the right is still the one kept line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-table-compare-right-file && rm -f compiler/checks/at-once-order-reject-table-compare-right-file || printf 'name\nada\n' > compiler/checks/at-once-order-reject-table-compare-right-file"
+      read a table
+        "compiler/checks/at-once-order-reject-table-compare-right-file"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    "ok"
+    last
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

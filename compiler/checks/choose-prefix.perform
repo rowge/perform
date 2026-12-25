@@ -1,0 +1,13 @@
+# a is less than ab as characters.
+
+choose
+  compare
+    "a"
+    "ab"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

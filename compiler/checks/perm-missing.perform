@@ -1,0 +1,5 @@
+# The directory is not there.
+
+find files by permission
+  "compiler/checks/perm-no-such"
+  others can read

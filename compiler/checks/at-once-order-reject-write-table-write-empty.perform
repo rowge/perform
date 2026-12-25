@@ -1,0 +1,20 @@
+# An empty name stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-write-empty-file"
+        ""
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-table-write-empty-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-table-write-empty.txt"
+  last

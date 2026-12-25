@@ -1,0 +1,10 @@
+# The file is not one JSON value. The request is not sent.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18766/bad"
+  "5"
+  "X-Emby-Token"
+  "secret"
+  read JSON
+    "compiler/checks/http-header-bad.json"

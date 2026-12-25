@@ -1,0 +1,6 @@
+# clock has a schedule it cannot read.
+
+clock
+  every day at 7:00
+  hand back a result
+    "morning"

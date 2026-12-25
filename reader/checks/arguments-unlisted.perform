@@ -1,0 +1,11 @@
+# No switch declares the name x.
+
+program arguments
+  "-c --color"
+  value as color
+  "-d --dance"
+  yes or no as dance
+compare
+  x
+  "yes"
+  equal

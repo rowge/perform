@@ -1,0 +1,6 @@
+# download to a file has a wait of zero. Piece 5 rejects this.
+
+download to a file
+  "the installer address"
+  "the installer file"
+  "0"

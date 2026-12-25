@@ -1,0 +1,16 @@
+# Listing the name on both sides uses the same lines twice.
+
+name a value
+  problems
+  "disk failed"
+choose
+  compare
+    problems
+    problems
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

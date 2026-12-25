@@ -1,0 +1,8 @@
+# A quote pair around the name and the format is not part of them.
+
+name a value
+  place
+  "%Y"
+current time
+format a time
+  "place"

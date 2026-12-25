@@ -1,0 +1,8 @@
+# A hand back of the command text is the command output.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'one\ntwo\n'"
+hand back a result
+  last

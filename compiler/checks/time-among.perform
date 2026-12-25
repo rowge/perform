@@ -1,0 +1,6 @@
+# A clock followed by another step is not this tree.
+
+current time
+  "Not/AZone"
+hand back a result
+  "no"

@@ -1,0 +1,13 @@
+# No lines takes the fail path.
+
+choose
+  compare
+    "problems"
+    "empty"
+    equal
+  ---
+  fail with a short message
+    "yes"
+  ---
+  hand back a result
+    "no"

@@ -1,0 +1,6 @@
+# (?:x) is not an extended regular expression. C139.
+
+match a pattern
+  search
+  "(?:x)"
+  "the file"

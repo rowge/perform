@@ -1,0 +1,16 @@
+# A quote pair around the folder move and the command is not part of them.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    "the paths that changed"
+    move, copy, or delete
+      "move"
+      "the path"
+      "the folder"
+      "compiler/checks/watch-own-cmd-quoted-dir"
+    run a command
+      "/bin/sh"
+      "-c"
+      "echo ran >> compiler/checks/watch-own-cmd-quoted-log"

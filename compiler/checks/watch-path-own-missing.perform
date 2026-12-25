@@ -1,0 +1,12 @@
+# A missing path uses the watch sentence.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-missing"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-dir"

@@ -1,0 +1,8 @@
+# The repeat walks the rows and hands back the row.
+
+read a table
+  "compiler/checks/table-row-walk.csv"
+repeat
+  last
+  hand back a result
+    this item

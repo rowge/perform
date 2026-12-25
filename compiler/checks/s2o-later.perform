@@ -1,0 +1,8 @@
+# Environment under the start that follows the stop still writes nothing.
+
+stop a running command
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME

@@ -1,0 +1,7 @@
+# Hands back the value a config read kept.
+
+read a config file
+  "compiler/checks/config-port.yaml"
+  "port"
+hand back a result
+  last

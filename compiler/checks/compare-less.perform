@@ -1,0 +1,16 @@
+# Two whole numbers use numeric order.
+
+name a value
+  v_count
+  "2"
+choose
+  compare
+    v_count
+    "10"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

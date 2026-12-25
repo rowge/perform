@@ -1,0 +1,11 @@
+# A store before the pair is not this tree.
+
+name a value
+  place
+  "UTC"
+current time
+  place
+format a time
+  "%Y"
+name a value
+  stamp

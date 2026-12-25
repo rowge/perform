@@ -1,0 +1,7 @@
+# Quotes around the path.
+
+write a table
+  columns
+  "compiler/checks/write space/rows.csv"
+  "a"
+  "b"

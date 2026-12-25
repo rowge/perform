@@ -1,0 +1,5 @@
+# Writes the year from the machine clock.
+
+current time
+format a time
+  "%Y"

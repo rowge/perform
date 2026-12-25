@@ -1,0 +1,9 @@
+# The inner time is not a count of seconds.
+
+change a time
+  change a time
+    "later"
+    add
+    "1 day"
+  subtract
+  "1 second"

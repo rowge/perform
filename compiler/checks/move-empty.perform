@@ -1,0 +1,6 @@
+# Move an empty file.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/empty.txt"
+  "compiler/checks/move-place/empty-moved.txt"

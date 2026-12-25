@@ -1,0 +1,15 @@
+# host: in the middle stays, and N packages still changes.
+
+repeat
+  "one"
+  run a command
+    "/bin/sh"
+    "-c"
+    "printf '%s\n' 'Inst one' 'Inst two' plain"
+  count
+    "count of Inst lines"
+  name a value
+    pending
+    "see host: N packages waiting"
+hand back a result
+  "pending"

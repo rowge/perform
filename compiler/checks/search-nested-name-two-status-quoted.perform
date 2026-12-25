@@ -1,0 +1,20 @@
+# Quotes around the label are not part of the label.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

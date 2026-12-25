@@ -1,0 +1,8 @@
+# The format is a percent sign.
+
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%%"

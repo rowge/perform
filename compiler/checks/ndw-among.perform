@@ -1,0 +1,15 @@
+# A three-deep written change and then another step. This still writes nothing.
+
+change a time
+  change a time
+    change a time
+      read a written time
+        "2020-01-01"
+      add
+      "1 day"
+    subtract
+    "1 second"
+  add
+  "1 second"
+hand back a result
+  "kept"

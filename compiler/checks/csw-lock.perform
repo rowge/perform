@@ -1,0 +1,34 @@
+# A save failure does not run the command.
+
+find files by name
+  "compiler/checks/csw-lock"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "old"
+    ---
+    replace text
+      in place
+      "old"
+      ---
+      "new"
+    ---
+    nothing
+run a command
+  "/bin/echo"
+  "RAN"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

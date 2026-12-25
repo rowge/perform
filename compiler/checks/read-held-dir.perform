@@ -1,0 +1,7 @@
+# A directory is not a file to read.
+
+name a value
+  place
+  "compiler/checks"
+read a file
+  place

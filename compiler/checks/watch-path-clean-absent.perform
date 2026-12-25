@@ -1,0 +1,12 @@
+# A missing destination folder is not created. The source name stays original.
+
+watch a path
+  "1"
+  "compiler/checks/watch-clean-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-clean-absent"

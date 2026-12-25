@@ -1,0 +1,6 @@
+# delete a row has three lines. Piece 5 rejects this.
+
+delete a row
+  "the invite database"
+  "invites"
+  "id"

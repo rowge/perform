@@ -1,0 +1,14 @@
+# A name after a split does not hold the pieces.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  "disk,fan"
+  ---
+  ","
+name a value
+  current
+find files by name
+  "compiler/checks/find-place"
+  current

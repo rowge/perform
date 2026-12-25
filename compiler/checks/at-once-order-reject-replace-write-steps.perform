@@ -1,0 +1,23 @@
+# Four steps stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read a file
+        "compiler/checks/at-once-order-reject-replace-write-steps"
+      replace text
+        in place
+        "old"
+        ---
+        "new"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-replace-write-steps-mark"
+write a file
+  "compiler/checks/at-once-order-reject-replace-write-steps.txt"
+  last

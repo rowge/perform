@@ -1,0 +1,28 @@
+# The same path stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-same"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-same"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-compare-same-mark"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

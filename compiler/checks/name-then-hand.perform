@@ -1,0 +1,8 @@
+# Hands back the named PDF text.
+
+read the text of a PDF
+  "compiler/checks/hello.pdf"
+name a value
+  words
+hand back a result
+  words

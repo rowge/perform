@@ -1,0 +1,14 @@
+# A missing command ends after the move.
+
+watch a path
+  "1"
+  "/tmp/box-gone-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/box-gone-lib"
+    run a command
+      "/no/such/box-tool"

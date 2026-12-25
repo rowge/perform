@@ -1,0 +1,8 @@
+# A pattern the C language rejects does not hand back.
+
+match a pattern
+  search
+  "(?P<year>[0-9]+)"
+  "year"
+hand back a result
+  last.3

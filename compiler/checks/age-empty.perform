@@ -1,0 +1,6 @@
+# An empty directory.
+
+find files by age
+  "compiler/checks/age-empty"
+  older than
+  "0 seconds"

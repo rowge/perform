@@ -1,0 +1,6 @@
+# Copy a link and leave the original link.
+
+move, copy, or delete
+  copy
+  "compiler/checks/move-place/link-copy.txt"
+  "compiler/checks/move-place/link-copied.txt"

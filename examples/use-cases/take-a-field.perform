@@ -1,0 +1,12 @@
+# The third comma field, and the first field split on spaces.
+
+read a file
+  "report.csv"
+take a field
+  ","
+  "3"
+read a file
+  "report.txt"
+take a field
+  spaces
+  "1"

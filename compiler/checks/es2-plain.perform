@@ -1,0 +1,12 @@
+# Environment under a start, two other steps, then a stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+stop a running command

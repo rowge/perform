@@ -1,0 +1,5 @@
+# Hands back two lines. The first is the text 2.
+
+hand back a result
+  "2"
+  "ok"

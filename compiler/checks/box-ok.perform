@@ -1,0 +1,18 @@
+# A finished command replaces the clean file with the side file.
+
+watch a path
+  "1"
+  "/tmp/box-ok-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/box-ok-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'new\n' > \"$1\""
+      "sh"
+      "the finished file"

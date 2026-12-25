@@ -1,0 +1,9 @@
+# No output adds nothing. No count is written.
+
+run a command
+  "/bin/true"
+append
+  "compiler/checks/hll-empty-log"
+  "----- head -----"
+  last
+  "----- end -----"

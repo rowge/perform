@@ -1,0 +1,16 @@
+# Two nested changes. This still writes nothing.
+
+change a time
+  change a time
+    "1577836800"
+    add
+    "1 day"
+  subtract
+  "1 second"
+change a time
+  change a time
+    "0"
+    add
+    "1 second"
+  subtract
+  "1 second"

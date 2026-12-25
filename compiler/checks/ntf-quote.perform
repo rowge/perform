@@ -1,0 +1,14 @@
+# The quoted test is literal even when the notification succeeds.
+
+run a command
+  "notify-send"
+choose
+  compare
+    "the notification command failed"
+    "yes"
+    equal
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing

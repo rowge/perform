@@ -1,0 +1,20 @@
+# One member divides by zero and the write stores nothing.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      math
+        "1"
+        "0"
+        divide
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-math-write-bad-mark"
+write a file
+  "compiler/checks/at-once-order-reject-math-write-bad.txt"
+  last

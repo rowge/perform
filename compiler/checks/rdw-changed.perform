@@ -1,0 +1,9 @@
+# rdw-changed
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.txt"
+repeat
+  the paths that changed
+  read a file
+    this item

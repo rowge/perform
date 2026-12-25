@@ -1,0 +1,8 @@
+# A line of only spaces is a row.
+
+read a table
+  "compiler/checks/table-row-walk-spaces.csv"
+repeat
+  last
+  hand back a result
+    this item

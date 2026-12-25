@@ -1,0 +1,25 @@
+# Two lines under the name keep this tree from running.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "kept-mark"
+  name a value
+    the_failure
+    "extra"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_SEARCH_MARK"
+    environment
+      PERFORM_SEARCH_MARK

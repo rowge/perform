@@ -1,0 +1,23 @@
+# One member resizes a picture and the quoted phrase is the kept line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-picture-write-quoted-file && true || { test -e compiler/checks/at-once-order-reject-picture-write-quoted-file && rm -f compiler/checks/at-once-order-reject-picture-write-quoted-file && mkdir compiler/checks/at-once-order-reject-picture-write-quoted-file || /bin/cp compiler/checks/wide.png compiler/checks/at-once-order-reject-picture-write-quoted-file; }"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-write-quoted-file"
+        "compiler/checks/at-once-order-reject-picture-write-quoted-new.png"
+        "40"
+        "40"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-picture-write-quoted.txt"
+  "the results"

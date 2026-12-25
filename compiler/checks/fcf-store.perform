@@ -1,0 +1,11 @@
+# A stored name, then this pair. This still writes nothing.
+
+name a value
+  problems
+  "disk failed"
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  problems

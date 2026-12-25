@@ -1,0 +1,7 @@
+# A stall is one failed try.
+
+retry a step
+  download to a file
+    "http://127.0.0.1:18765/stall"
+    "compiler/checks/retry-download-stall-out.txt"
+    "1"

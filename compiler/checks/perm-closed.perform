@@ -1,0 +1,5 @@
+# The start cannot be opened.
+
+find files by permission
+  "compiler/checks/perm-closed"
+  owner can read

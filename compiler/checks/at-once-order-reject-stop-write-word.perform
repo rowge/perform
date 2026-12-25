@@ -1,0 +1,18 @@
+# A word count stays unperformed.
+
+do several at once
+  "one"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running as running_cmd
+        "/bin/true"
+      stop a running command
+        running_cmd
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-stop-write-word-mark"
+write a file
+  "compiler/checks/at-once-order-reject-stop-write-word.txt"
+  last

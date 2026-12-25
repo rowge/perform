@@ -1,0 +1,7 @@
+# A readable zone counts even seconds in that zone.
+
+clock
+  every 2 seconds
+  "America/New_York"
+  hand back a result
+    "morning"

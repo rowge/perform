@@ -1,0 +1,19 @@
+# Six is less than ten. The order is numeric.
+
+choose
+  compare
+    math
+      math
+        "10"
+        "3"
+        subtract
+      "1"
+      subtract
+    "10"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

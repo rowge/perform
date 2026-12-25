@@ -1,0 +1,14 @@
+# A missing command ends after the move to the hidden name.
+
+watch a path
+  "1"
+  "/tmp/hold-gone-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-gone-lib"
+    run a command
+      "/no/such/hold-tool"

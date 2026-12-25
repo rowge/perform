@@ -1,0 +1,8 @@
+# Answer the invite service health check.
+
+listen for HTTP
+  "8080"
+  GET
+  "/health"
+  hand back a result
+    "{\"ok\": true}"

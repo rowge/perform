@@ -1,0 +1,15 @@
+# A quote pair around a line is not part of the line.
+
+choose
+  read a file
+    "state.txt"
+  --- on success
+  name a value
+    val_previous
+    "the text that was read"
+  --- on missing
+  name a value
+    val_previous
+    ""
+hand back a result
+  "previous"

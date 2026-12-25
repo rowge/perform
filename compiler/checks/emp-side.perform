@@ -1,0 +1,13 @@
+# The word empty may be on the left.
+
+choose
+  compare
+    "empty"
+    "problems"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

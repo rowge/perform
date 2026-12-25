@@ -1,0 +1,41 @@
+# A fail line that is not exactly the command text stays the letters on the page.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-setup-command-text-near-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-setup-command-text-near-place"
+  write a file
+    "note"
+    "one"
+    "two"
+  write a file
+    "src"
+    "start"
+  do several in order and stop at the first failure
+    run a command
+      "/bin/false"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "0"
+    ---
+    fail with a short message
+      "the setup failed"
+      "see the command text now"

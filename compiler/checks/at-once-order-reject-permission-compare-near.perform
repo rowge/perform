@@ -1,0 +1,27 @@
+# A nearby line is folded before the members run.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-compare-near"
+        others can read
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-permission-compare-near-mark"
+choose
+  compare
+    "see the results"
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

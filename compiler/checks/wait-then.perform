@@ -1,0 +1,8 @@
+# Pause, then create a small file. The command's own words stay off the screen.
+
+wait
+  "0.3"
+run a command
+  "/bin/sh"
+  "-c"
+  "echo visible; touch /tmp/wait-469-mark"

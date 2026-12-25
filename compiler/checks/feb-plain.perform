@@ -1,0 +1,32 @@
+# Two ordinary lines are not this choose.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/feb-place/quiet.txt"
+  environment
+    HOME
+search text
+  "FAIL"
+read a file
+  "compiler/checks/feb-place/quiet.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/true"
+    environment
+      PERFORM_SEARCH_MARK
+choose
+  compare
+    "0"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

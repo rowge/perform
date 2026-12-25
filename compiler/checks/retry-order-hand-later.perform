@@ -1,0 +1,39 @@
+# A hand back stops the later command.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-hand-later-tries','a').write('one\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-hand-later-tries','a').write('two\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      hand back a result
+        "0"
+      ---
+      fail with a short message
+        "stop"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/retry-order-hand-later-mark"

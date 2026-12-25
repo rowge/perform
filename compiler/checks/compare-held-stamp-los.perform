@@ -1,0 +1,19 @@
+# The zone is the letters America/Los_Angeles.
+
+current time
+  "America/Los_Angeles"
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+choose
+  compare
+    stamp
+    "2026-10-16 14:44 PDT"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

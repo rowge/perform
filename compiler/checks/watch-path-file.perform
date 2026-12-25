@@ -1,0 +1,8 @@
+# A file cannot be watched.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-as-file"
+  write a file
+    "compiler/checks/watch-path-mark"
+    "changed"

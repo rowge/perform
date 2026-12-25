@@ -1,0 +1,6 @@
+# Each argument is given to pkexec.
+
+raise privileges
+  "/bin/true"
+  "later"
+  "more"

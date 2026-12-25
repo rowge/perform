@@ -1,0 +1,8 @@
+# One POST route answers with the request body.
+
+listen for HTTP
+  "18081"
+  POST
+  "/health"
+  hand back a result
+    last

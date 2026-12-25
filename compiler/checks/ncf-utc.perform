@@ -1,0 +1,12 @@
+# The same nested clock, in UTC.
+
+change a time
+  change a time
+    current time
+      "UTC"
+    add
+    "1 second"
+  subtract
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

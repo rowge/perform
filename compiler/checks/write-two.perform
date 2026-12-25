@@ -1,0 +1,6 @@
+# Writes two lines into a file.
+
+write a file
+  "compiler/checks/write-two.txt"
+  "one"
+  "two"

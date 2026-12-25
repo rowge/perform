@@ -1,0 +1,13 @@
+# Compare of the results with no at once step stays the letters.
+
+choose
+  compare
+    the results
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

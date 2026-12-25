@@ -1,0 +1,10 @@
+# The first wait runs out. The later request does not run.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18767/slow"
+  "1"
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

@@ -1,0 +1,84 @@
+# Inventory: keep a small stock table in SQLite, adjust it, check it, and report.
+
+working directory
+  "inventory"
+run a command
+  "/bin/rm"
+  "-f"
+  "stock.db"
+save a row
+  "stock.db"
+  "items"
+  "sku"
+  "A-100"
+  "name"
+  "widget"
+  "qty"
+  "40"
+save a row
+  "stock.db"
+  "items"
+  "sku"
+  "B-200"
+  "name"
+  "gadget"
+  "qty"
+  "15"
+save a row
+  "stock.db"
+  "items"
+  "sku"
+  "C-300"
+  "name"
+  "gizmo"
+  "qty"
+  "0"
+change a row
+  "stock.db"
+  "items"
+  "sku"
+  "B-200"
+  "qty"
+  "12"
+delete a row
+  "stock.db"
+  "items"
+  "sku"
+  "C-300"
+find a row
+  "stock.db"
+  "items"
+  "sku"
+  "C-300"
+choose
+  last
+  ---
+  hand back a result
+    "C-300 still present"
+  ---
+  hand back a result
+    "C-300 removed"
+find a row
+  "stock.db"
+  "items"
+  "sku"
+  "B-200"
+hand back a result
+  "Gadget row:"
+  last
+name a value
+  site
+  "depot-north"
+run a command
+  "/bin/sh"
+  "-c"
+  "echo store $STORE; [ -n \"$HOME\" ] && echo home is set"
+  environment
+    HOME
+    STORE=site
+hand back a result
+  last
+run a command
+  "/usr/bin/sqlite3"
+  "stock.db"
+  "SELECT sku, name, qty FROM items ORDER BY sku;"

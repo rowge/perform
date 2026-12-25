@@ -1,0 +1,12 @@
+# The third comma field, then the first field split on spaces.
+
+read a file
+  "compiler/checks/take-two-comma.txt"
+take a field
+  ","
+  "3"
+read a file
+  "compiler/checks/take-two-spaces.txt"
+take a field
+  spaces
+  "1"

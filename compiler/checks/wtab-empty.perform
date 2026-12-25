@@ -1,0 +1,5 @@
+# An empty file has no column row.
+
+write a table
+  "compiler/checks/write-place/empty.csv"
+  "a"

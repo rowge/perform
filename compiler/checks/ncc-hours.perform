@@ -1,0 +1,9 @@
+# Thirty-six hours earlier, then one day later.
+
+change a time
+  change a time
+    current time
+    subtract
+    "36 hours"
+  add
+  "1 day"

@@ -1,0 +1,13 @@
+# A step after one send mail stays quiet.
+
+send mail
+  "the mail server"
+  "the sender"
+  "the recipient"
+  "the subject"
+  "the password"
+  ---
+  "The account is ready."
+  "The invite is in this message."
+hand back a result
+  "should-show"

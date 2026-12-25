@@ -1,0 +1,13 @@
+# A command that cannot start exits after the move.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-start-dst"
+    run a command
+      "/no/such/perform-cmd"

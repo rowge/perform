@@ -1,0 +1,6 @@
+# A quoted command-text line is that phrase.
+
+raise privileges
+  "/bin/true"
+fail with a short message
+  "the command text"

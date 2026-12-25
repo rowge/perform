@@ -1,0 +1,5 @@
+# Fails with two lines. The second is the text 2.
+
+fail with a short message
+  "tests still failing"
+  "2"

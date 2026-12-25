@@ -1,0 +1,7 @@
+# A missing command still fails to start.
+
+retry a step
+  run a command
+    "perform-no-such-command"
+    environment
+      HOME

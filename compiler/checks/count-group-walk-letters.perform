@@ -1,0 +1,9 @@
+# A hand-back line that is not the group or the count stays its letters.
+
+read a file
+  "compiler/checks/count-copies.txt"
+count each group
+repeat
+  last
+  hand back a result
+    "kept"

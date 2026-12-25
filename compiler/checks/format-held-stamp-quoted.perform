@@ -1,0 +1,9 @@
+# A quote pair around the name and the second format line is not part of them.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+format a time
+  "stamp"

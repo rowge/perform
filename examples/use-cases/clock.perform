@@ -1,0 +1,24 @@
+# Every five minutes in UTC, Monday at 07:00, daily at 07:00, and each hour.
+
+clock
+  every 5 minutes
+  "UTC"
+  hand back a result
+    "morning"
+clock
+  every Monday at 07:00
+  hand back a result
+    "morning"
+clock
+  every day at 07:00
+  hand back a result
+    "morning"
+clock
+  every 1 hour
+  hand back a result
+    "morning"
+clock
+  every 1 second
+  "UTC"
+  hand back a result
+    "morning"

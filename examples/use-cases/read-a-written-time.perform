@@ -1,0 +1,8 @@
+# A date, a date and a minute, and a date and a second, read as a time.
+
+read a written time
+  "2020-01-01"
+read a written time
+  "2020-01-01 15:04"
+read a written time
+  "2020-01-01 15:04:05"

@@ -1,0 +1,14 @@
+# Two lines under code stay the letters.
+
+name a value
+  code
+  "0"
+name a value
+  code
+  "1"
+name a value
+  current
+  "one"
+hand back a result
+  "the code"
+  "the lines"

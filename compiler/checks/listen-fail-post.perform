@@ -1,0 +1,8 @@
+# A POST fail stays unperformed.
+
+listen for HTTP
+  "18082"
+  POST
+  "/health"
+  fail with a short message
+    "no"

@@ -1,0 +1,8 @@
+# The held folder is not there.
+
+name a value
+  place
+  "compiler/checks/find-no-such-held"
+find files by name
+  place
+  "*.py"

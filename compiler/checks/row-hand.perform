@@ -1,0 +1,9 @@
+# Hands back the row a find kept.
+
+find a row
+  "compiler/checks/find-rows.db"
+  "invites"
+  "note"
+  "hello"
+hand back a result
+  last

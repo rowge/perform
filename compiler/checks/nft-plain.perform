@@ -1,0 +1,14 @@
+# The hold path is not the age compare, so this tree stays quiet.
+
+find files by name
+  "lists"
+  "*.txt"
+choose
+  find files by name
+    "a newest file"
+  ---
+  hand back a result
+    "stale"
+  ---
+  hand back a result
+    "none"

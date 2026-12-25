@@ -1,0 +1,4 @@
+# A negative limit is rejected. No binary is written.
+
+random number
+  "-3"

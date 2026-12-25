@@ -1,0 +1,5 @@
+# An empty directory.
+
+find files by permission
+  "compiler/checks/perm-empty"
+  owner can read

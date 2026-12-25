@@ -1,0 +1,8 @@
+# List the names, then hand each one back.
+
+list a directory
+  "compiler/checks/walk-place"
+repeat
+  last
+  hand back a result
+    this item

@@ -1,0 +1,13 @@
+# A later step stays quiet.
+
+run a command
+  "notify-send"
+choose
+  "the notification command failed"
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing
+hand back a result
+  "later"

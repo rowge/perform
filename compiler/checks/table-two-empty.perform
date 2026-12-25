@@ -1,0 +1,13 @@
+# An empty cell.
+
+write a table
+  columns
+  "/tmp/table-470-empty.csv"
+  "a"
+  "b"
+  "c"
+write a table
+  "/tmp/table-470-empty.csv"
+  "x"
+  ""
+  "z"

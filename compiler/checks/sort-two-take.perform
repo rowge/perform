@@ -1,0 +1,11 @@
+# A take on the same page writes nothing.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "names.txt"
+take a field
+  ","
+  "1"

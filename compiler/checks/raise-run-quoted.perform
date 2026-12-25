@@ -1,0 +1,5 @@
+# A quoted command asks pkexec.
+
+raise privileges
+  "/bin/true"
+  "later"

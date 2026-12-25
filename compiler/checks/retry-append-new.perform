@@ -1,0 +1,7 @@
+# A missing file is created once.
+
+retry a step
+  "3"
+  append
+    "compiler/checks/retry-append-new-out.txt"
+    "kept line"

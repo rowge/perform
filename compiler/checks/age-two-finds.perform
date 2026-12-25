@@ -1,0 +1,9 @@
+# Two finds by age. This page writes nothing.
+
+find files by age
+  "."
+  older than
+  "7 days"
+find files by age
+  newer than
+  "36 hours"

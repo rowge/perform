@@ -1,0 +1,6 @@
+# The command's own words stay off the screen.
+
+start a command and leave it running
+  "/bin/echo"
+  "should-not-show"
+stop a running command

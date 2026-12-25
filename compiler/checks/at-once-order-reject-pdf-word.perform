@@ -1,0 +1,17 @@
+# A word stays unperformed.
+
+do several at once
+  "one"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-word-file"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pdf-word-mark"
+hand back a result
+  last

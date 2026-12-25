@@ -1,0 +1,4 @@
+# Read through a link.
+
+read JSON
+  "compiler/checks/json-place/link.json"

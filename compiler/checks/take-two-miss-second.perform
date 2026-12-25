@@ -1,0 +1,12 @@
+# The first take writes. A missing second file stops the later take.
+
+read a file
+  "compiler/checks/take-two-comma.txt"
+take a field
+  ","
+  "3"
+read a file
+  "compiler/checks/take-two-missing-second.txt"
+take a field
+  spaces
+  "1"

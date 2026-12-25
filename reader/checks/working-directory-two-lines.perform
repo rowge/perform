@@ -1,0 +1,5 @@
+# working directory has two lines. Piece 4 rejects this.
+
+working directory
+  "."
+  "/tmp"

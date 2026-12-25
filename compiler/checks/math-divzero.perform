@@ -1,0 +1,6 @@
+# Division by zero is rejected.
+
+math
+  "1"
+  "0"
+  divide

@@ -1,0 +1,9 @@
+# Zero minus the clock is the negative number of seconds.
+
+math
+  "0"
+  math
+    current time
+    "0"
+    subtract
+  subtract

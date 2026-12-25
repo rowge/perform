@@ -1,0 +1,30 @@
+# Both members stop and the compare reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-write-json-compare-both-src && mkdir -p compiler/checks/at-once-order-reject-write-json-compare-both"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-both-src"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-both"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-compare-both-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

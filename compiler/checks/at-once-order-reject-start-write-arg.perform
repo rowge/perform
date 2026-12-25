@@ -1,0 +1,19 @@
+# An argument stays out of the file and off the screen.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      start a command and leave it running
+        "/bin/true"
+        "still"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-start-write-arg.txt"
+  last

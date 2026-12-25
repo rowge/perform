@@ -1,0 +1,8 @@
+# Two steps of lines on the same path stay quiet.
+
+read JSON
+  lines
+  "/tmp/json-472-same.json"
+write JSON
+  lines
+  "/tmp/json-472-same.json"

@@ -1,0 +1,9 @@
+# Choose's test is two lines. Piece 2 rejects this.
+
+choose
+  "one"
+  "two"
+  ---
+  "nothing"
+  ---
+  "nothing"

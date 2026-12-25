@@ -1,0 +1,18 @@
+# An empty count line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      random token
+        ""
+        "ab"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-token-empty-mark"
+hand back a result
+  last

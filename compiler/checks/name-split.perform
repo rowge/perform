@@ -1,0 +1,9 @@
+# A name stored before a split is not this tree.
+
+name a value
+  problems
+  "disk"
+split and join lines
+  "disk,fan"
+  ---
+  ","

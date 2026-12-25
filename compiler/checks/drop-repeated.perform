@@ -1,0 +1,5 @@
+# Drops a later copy of each line.
+
+read a file
+  "compiler/checks/drop-copies.txt"
+drop repeated lines

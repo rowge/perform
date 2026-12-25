@@ -1,0 +1,6 @@
+# A negative span is rejected.
+
+change a time
+  "0"
+  add
+  "-1 days"

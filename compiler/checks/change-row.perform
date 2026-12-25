@@ -1,0 +1,9 @@
+# Change one row.
+
+change a row
+  "compiler/checks/change-rows.db"
+  "invites"
+  "note"
+  "hello"
+  "note"
+  "changed"

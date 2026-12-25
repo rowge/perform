@@ -1,0 +1,19 @@
+# A printing command after one choose stays off the screen.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  run a command
+    "/bin/echo"
+    "heard"

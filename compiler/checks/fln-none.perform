@@ -1,0 +1,11 @@
+# Zero kept lines stay the letters on the page.
+
+run a command
+  "/bin/echo"
+  "nope"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

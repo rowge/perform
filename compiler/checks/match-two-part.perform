@@ -1,0 +1,10 @@
+# A whole match of part of the text is a miss.
+
+match a pattern
+  search
+  "[Ss]([0-9]+)[Ee]([0-9]+)"
+  "Show S01E02 extra"
+match a pattern
+  whole
+  "[Ss]([0-9]+)[Ee]([0-9]+)"
+  "Show S01E02 extra"

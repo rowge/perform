@@ -1,0 +1,6 @@
+# Reads one JSON file, then writes that same file as one line.
+
+read JSON
+  "compiler/checks/json-same.json"
+write JSON
+  "compiler/checks/json-same.json"

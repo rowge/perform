@@ -1,0 +1,9 @@
+# rdw-work
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.txt"
+repeat
+  last
+  fail with a short message
+    "nope"

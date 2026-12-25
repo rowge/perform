@@ -1,0 +1,16 @@
+# Choose that reads the clock stays later.
+
+choose
+  compare
+    math
+      current time
+      "0"
+      subtract
+    "0"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

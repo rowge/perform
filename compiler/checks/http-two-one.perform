@@ -1,0 +1,6 @@
+# One three-line request stays the program already built.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

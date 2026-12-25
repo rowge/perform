@@ -1,0 +1,12 @@
+# One value written back, then an empty lines file written back.
+
+read JSON
+  "/tmp/json-472-empty-state.json"
+write JSON
+  "/tmp/json-472-empty-state.json"
+read JSON
+  lines
+  "/tmp/json-472-empty-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-empty-lines.json"

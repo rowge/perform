@@ -1,0 +1,6 @@
+# Delete with two paths.
+
+move, copy, or delete
+  delete
+  "compiler/checks/move-place/plain.txt"
+  "compiler/checks/move-place/other.txt"

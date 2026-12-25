@@ -1,0 +1,7 @@
+# A line after environment.
+
+start a command and leave it running
+  "/bin/true"
+  environment
+    HOME
+  "extra"

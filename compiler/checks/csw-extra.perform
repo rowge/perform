@@ -1,0 +1,34 @@
+# Extra words are not the status name.
+
+find files by name
+  "compiler/checks/csw-quiet"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/echo"
+  "RAN"
+choose
+  compare
+    "command status now"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

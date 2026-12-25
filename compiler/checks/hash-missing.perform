@@ -1,0 +1,4 @@
+# A missing file is rejected when the program runs.
+
+hash
+  "compiler/checks/hash-no-such"

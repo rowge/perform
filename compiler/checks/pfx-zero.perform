@@ -1,0 +1,15 @@
+# A count of zero is the digit 0.
+
+repeat
+  "one"
+  run a command
+    "/bin/sh"
+    "-c"
+    "printf '%s\n' plain"
+  count
+    "count of Inst lines"
+  name a value
+    pending
+    "host: N packages waiting"
+hand back a result
+  "pending"

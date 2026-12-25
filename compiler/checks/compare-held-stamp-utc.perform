@@ -1,0 +1,19 @@
+# The zone is the letters UTC.
+
+current time
+  "UTC"
+format a time
+  "%Y"
+name a value
+  stamp
+choose
+  compare
+    stamp
+    "2026"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

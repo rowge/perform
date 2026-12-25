@@ -1,0 +1,6 @@
+# The clock minus zero is the number of seconds.
+
+math
+  current time
+  "0"
+  subtract

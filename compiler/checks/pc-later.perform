@@ -1,0 +1,196 @@
+# The step after this PC writes nothing.
+
+working directory
+  "."
+name a value
+  problems
+name a value
+  warnings
+name a value
+  pending
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+run a command as cmd_out
+  "scripts/check-nas-disks.sh"
+search text as matches
+  "BAD"
+  "WARN"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  choose
+    compare
+      count
+        from matches
+      "0"
+      equal
+    ---
+    name a value
+      problems
+      "angelwatch: disk check failed"
+    ---
+    nothing
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  append
+    "discovery/morning-check.log"
+    "----- angelwatch disk check -----"
+    cmd_out
+    "----- end disk check -----"
+repeat
+  "hammerite sudo -n"
+  "viktoria"
+  "gateway sudo -n"
+  run a command
+    "ssh -F ssh/config"
+    "apt-get update"
+    "apt-get -s upgrade"
+  choose
+    search text
+      "HOUSECHECK_UPDATE_EXIT"
+    ---
+    choose
+      compare
+        "update exit"
+        "0"
+        equal
+      ---
+      choose
+        compare
+          count
+            "count of Inst lines"
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        name a value
+          pending
+          "host: N packages waiting"
+      ---
+      choose
+        compare
+          count
+            "count of Hit, Get, and Ign"
+          "0"
+          equal
+        ---
+        name a value
+          problems
+          "host: apt update failed"
+        append
+          "discovery/morning-check.log"
+          "the Err and E lines"
+        ---
+        search text
+          "Err:"
+          "E: Failed to fetch"
+        name a value
+          warnings
+          "host: those repositories failed"
+        append
+          "discovery/morning-check.log"
+          "the Err and E lines"
+        choose
+          compare
+            count
+              "count of Inst lines"
+            "0"
+            equal
+          ---
+          nothing
+          ---
+          name a value
+            pending
+            "host: N packages waiting"
+    ---
+    name a value
+      problems
+      "host: apt update failed"
+    append
+      "discovery/morning-check.log"
+      last
+run a command
+  "apt-get -s upgrade"
+find files by name
+  "/var/lib/apt/lists"
+  "*InRelease"
+repeat
+  last
+  run a command
+    "stat"
+    "-c"
+    "%Y"
+    "--"
+    this item
+  choose
+    command status
+    ---
+    math
+      last
+      0
+      add
+    ---
+    nothing
+sort lines
+  largest first
+keep lines as newest
+  first
+  1
+choose
+  compare
+    count
+      from newest
+    0
+    greater than
+  ---
+  choose
+    compare
+      math
+        current time
+        newest
+        subtract
+      129600
+      greater than
+    ---
+    name a value
+      warnings
+      "soulforge: package lists are older than 36h, so the count may be stale"
+    ---
+    nothing
+  ---
+  name a value
+    warnings
+    "soulforge: package lists are older than 36h, so the count may be stale"
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  name a value
+    pending
+    "soulforge: N packages waiting (you install these)"
+run a command
+  "touch"
+  "should-not"

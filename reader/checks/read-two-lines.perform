@@ -1,0 +1,5 @@
+# read a file has two lines. Piece 3 rejects this.
+
+read a file
+  "one file"
+  "another file"

@@ -1,0 +1,22 @@
+# A clean status writes the file in that directory.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-place"
+  write a file
+    "note"
+    "hello"

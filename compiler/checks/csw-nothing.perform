@@ -1,0 +1,32 @@
+# The other path can be the bare line nothing.
+
+find files by name
+  "compiler/checks/csw-nothing-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

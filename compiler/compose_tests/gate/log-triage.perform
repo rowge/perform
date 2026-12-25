@@ -1,0 +1,44 @@
+# Log triage: which components are failing, how often, and what failed last.
+
+read a file
+  "log-triage/app.log"
+search text
+  "ERROR"
+keep lines
+  last
+  "1"
+name a value
+  latest
+read a file
+  "log-triage/app.log"
+search text
+  "ERROR"
+take a field
+  spaces
+  "4"
+count each group
+sort lines
+  z to a
+name a value
+  summary
+read a file
+  "log-triage/app.log"
+count
+  "count of ERROR lines"
+name a value
+  errors
+read a file
+  "log-triage/app.log"
+count
+  "count of WARN lines"
+name a value
+  warnings
+hand back a result
+  "Errors by component:"
+  summary
+  "Total errors:"
+  errors
+  "Total warnings:"
+  warnings
+  "Most recent error:"
+  latest

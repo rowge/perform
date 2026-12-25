@@ -1,0 +1,5 @@
+# Delete one file.
+
+move, copy, or delete
+  delete
+  "compiler/checks/move-place/extra.txt"

@@ -1,0 +1,21 @@
+# Two outer text lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-write-two-lines-folder"
+        "compiler/checks/at-once-order-reject-zip-write-two-lines-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-write-two-lines-mark"
+write a file
+  "compiler/checks/at-once-order-reject-zip-write-two-lines.txt"
+  last
+  "again"

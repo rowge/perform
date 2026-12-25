@@ -1,0 +1,8 @@
+# The format has no bytes.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  ""

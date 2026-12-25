@@ -1,0 +1,6 @@
+# An environment with no lines is rejected.
+
+run a command
+  "/bin/echo"
+  "hi"
+  environment

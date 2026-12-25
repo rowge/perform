@@ -1,0 +1,6 @@
+# A step under it.
+
+write a table
+  columns
+  "compiler/checks/write-place/out.csv"
+  current time

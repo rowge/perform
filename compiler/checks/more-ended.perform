@@ -1,0 +1,10 @@
+# A finished command leaves the name clear for the next start.
+
+start a command and leave it running
+  "/bin/true"
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

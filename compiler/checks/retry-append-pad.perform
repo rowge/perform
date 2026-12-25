@@ -1,0 +1,7 @@
+# A count of 03 is 3. The line is added once.
+
+retry a step
+  "03"
+  append
+    "compiler/checks/retry-append-pad-out.txt"
+    "kept line"

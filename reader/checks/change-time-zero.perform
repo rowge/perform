@@ -1,0 +1,6 @@
+# change a time adds a span of zero.
+
+change a time
+  current time
+  add
+  "0 days"

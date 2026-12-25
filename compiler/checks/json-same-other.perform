@@ -1,0 +1,6 @@
+# Reads one pretty JSON file, then writes a different file as the raw bytes.
+
+read JSON
+  "compiler/checks/json-same-pretty.json"
+write JSON
+  "compiler/checks/json-same-other.json"

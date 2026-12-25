@@ -1,0 +1,7 @@
+# Hand back the new page when a watched page changes.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  hand back a result
+    "the new text"

@@ -1,0 +1,17 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      working directory
+        "compiler/checks/at-once-order-reject-dir-write-one"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-dir-write-one-mark"
+write a file
+  "compiler/checks/at-once-order-reject-dir-write-one-out.txt"
+  last

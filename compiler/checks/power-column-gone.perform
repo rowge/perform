@@ -1,0 +1,10 @@
+# The file is not there.
+
+read a table
+  "/tmp/power-471-no-such.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

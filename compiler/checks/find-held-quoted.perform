@@ -1,0 +1,8 @@
+# A quote pair around the name and the folder is not part of them.
+
+name a value
+  place
+  "compiler/checks/find-place"
+find files by name
+  "place"
+  "*.py"

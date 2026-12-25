@@ -1,0 +1,5 @@
+# The quotes are the spelling.
+
+find files by name
+  "compiler/checks/find-place"
+  "*.py"

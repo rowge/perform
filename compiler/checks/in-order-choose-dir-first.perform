@@ -1,0 +1,22 @@
+# A working directory before the first command stays unperformed.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    working directory
+      "compiler/checks"
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-dir-first-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  run a command
+    "/usr/bin/touch"
+    "mark"

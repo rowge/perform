@@ -1,0 +1,16 @@
+# An append adds the code and the lines.
+
+name a value
+  code
+  "0"
+name a value
+  current
+  "one"
+name a value
+  current
+  "two"
+append
+  "log.txt"
+  "mark"
+  "the code"
+  "the lines"

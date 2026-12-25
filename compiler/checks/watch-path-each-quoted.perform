@@ -1,0 +1,9 @@
+# A quote pair around either line is not part of it.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    "the paths that changed"
+    hand back a result
+      "the path"

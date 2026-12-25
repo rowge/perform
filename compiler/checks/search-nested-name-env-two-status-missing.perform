@@ -1,0 +1,21 @@
+# A command that cannot start does not search.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

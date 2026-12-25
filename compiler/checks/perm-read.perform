@@ -1,0 +1,5 @@
+# The owner can read.
+
+find files by permission
+  "compiler/checks/perm-place"
+  owner can read

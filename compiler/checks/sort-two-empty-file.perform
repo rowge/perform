@@ -1,0 +1,10 @@
+# An empty file writes nothing for that sort.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "empty.txt"
+sort lines
+  z to a

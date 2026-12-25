@@ -1,0 +1,12 @@
+# A quote pair around the folder lines is not part of them.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    "the paths that changed"
+    move, copy, or delete
+      "move"
+      "the path"
+      "the folder"
+      "compiler/checks/watch-own-quoted-dir"

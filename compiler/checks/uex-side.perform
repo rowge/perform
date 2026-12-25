@@ -1,0 +1,24 @@
+# The phrase may sit on the right.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "HOUSECHECK_UPDATE_EXIT 0"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  choose
+    compare
+      "0"
+      "update exit"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "bad"
+  ---
+  hand back a result
+    "miss"

@@ -1,0 +1,12 @@
+# Environment under the start, then a step that is not a stop.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/ena-place/mark.txt; printf '%s' \"$HOME\" > /home/rowge/grok/perform/compiler/checks/ena-place/home.txt; if [ -z \"${PERFORM_START_MISSING+x}\" ]; then printf '%s' unset; else printf '%s' set; fi > /home/rowge/grok/perform/compiler/checks/ena-place/missing.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/ena-place/pid; exec sleep 30"
+  environment
+    PERFORM_START_MARK
+    HOME
+    PERFORM_START_MISSING
+hand back a result
+  "left-alone"

@@ -1,0 +1,7 @@
+# Fit a picture inside a box.
+
+resize an image
+  "compiler/checks/wide.png"
+  "compiler/checks/small.png"
+  "40"
+  "40"

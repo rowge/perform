@@ -1,0 +1,7 @@
+# The command can see HOME.
+
+run a command
+  "/usr/bin/printenv"
+  "HOME"
+  environment
+    HOME

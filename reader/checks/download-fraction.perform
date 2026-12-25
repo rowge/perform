@@ -1,0 +1,6 @@
+# download to a file rejects a fractional wait. D304.
+
+download to a file
+  "the address"
+  "the file"
+  "1.5"

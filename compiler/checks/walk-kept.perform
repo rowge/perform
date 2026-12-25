@@ -1,0 +1,9 @@
+# The hand-back line stays the letters on the page.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    "kept"

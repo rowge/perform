@@ -1,0 +1,20 @@
+# Three write lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      random token
+        "1"
+        "ab"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-token-write-three-mark"
+write a file
+  "compiler/checks/at-once-order-reject-token-write-three.txt"
+  "ok"
+  last

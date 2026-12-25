@@ -1,0 +1,11 @@
+# Two ready names move the earlier one, then the destination is taken.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-move-order-dst"

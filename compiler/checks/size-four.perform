@@ -1,0 +1,7 @@
+# Four lines.
+
+find files by size
+  "compiler/checks/size-place"
+  larger than
+  "1 KB"
+  "extra"

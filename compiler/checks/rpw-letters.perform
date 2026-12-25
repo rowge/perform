@@ -1,0 +1,14 @@
+# rpw-letters
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "compiler/checks/rpw-place/a.txt"
+  replace text
+    in place
+    "old"
+    ---
+    "new"

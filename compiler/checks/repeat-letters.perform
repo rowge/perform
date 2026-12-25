@@ -1,0 +1,7 @@
+# A line that is not a name stays its letters.
+
+repeat
+  "alpha"
+  "beta"
+  hand back a result
+    "kept"

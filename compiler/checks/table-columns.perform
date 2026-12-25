@@ -1,0 +1,13 @@
+# Column names, then one row.
+
+write a table
+  columns
+  "/tmp/table-470-main.csv"
+  "library"
+  "path"
+  "ext"
+write a table
+  "/tmp/table-470-main.csv"
+  "the library"
+  "the path"
+  "the ext"

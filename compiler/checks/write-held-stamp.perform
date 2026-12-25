@@ -1,0 +1,10 @@
+# The write puts the held line in the file.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  stamp

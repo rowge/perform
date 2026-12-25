@@ -1,0 +1,10 @@
+# A missing command rejects before the read.
+
+run a command
+  "gone-zfl-tool"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

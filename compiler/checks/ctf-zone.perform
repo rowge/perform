@@ -1,0 +1,8 @@
+# One day later, with the zone name.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

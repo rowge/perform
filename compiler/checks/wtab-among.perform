@@ -1,0 +1,9 @@
+# Two writes. This still writes nothing.
+
+write a table
+  columns
+  "compiler/checks/write-place/not-written.csv"
+  "library"
+write a table
+  "compiler/checks/write-place/not-written.csv"
+  "hammer"

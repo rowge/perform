@@ -1,0 +1,13 @@
+# The hold path can append the failure note.
+
+run a command
+  "notify-send"
+choose
+  "the notification command failed"
+  ---
+  append
+    "note.log"
+    "no desktop bus; notification not shown"
+    "notify-send failed"
+  ---
+  nothing

@@ -1,0 +1,13 @@
+# Two lines under hand back stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-hand-both-mark"
+hand back a result
+  last
+  "more"

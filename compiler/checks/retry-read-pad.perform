@@ -1,0 +1,6 @@
+# A leading zero on the count is still that count.
+
+retry a step
+  "03"
+  read a file
+    "compiler/checks/read-file.txt"

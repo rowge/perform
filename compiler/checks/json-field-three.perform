@@ -1,0 +1,10 @@
+# Reads one JSON file, then three fields. The third field stays later.
+
+read JSON
+  "compiler/checks/json-field-two.json"
+get one field
+  "library"
+get one field
+  "name"
+get one field
+  "extra"

@@ -1,0 +1,6 @@
+# A mark that does not sit in the block leaves that one piece.
+
+split and join lines
+  "hello"
+  ---
+  ","

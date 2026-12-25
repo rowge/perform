@@ -1,0 +1,7 @@
+# No output adds nothing for the command text.
+
+run a command
+  "/bin/true"
+append
+  "compiler/checks/hct-empty-log"
+  last

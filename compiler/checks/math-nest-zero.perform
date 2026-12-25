@@ -1,0 +1,9 @@
+# Dividing by zero inside the value is rejected.
+
+math
+  math
+    "7"
+    "0"
+    divide
+  "1"
+  add

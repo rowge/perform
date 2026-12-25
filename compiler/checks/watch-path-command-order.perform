@@ -1,0 +1,15 @@
+# The first file in byte order moves, then its command runs.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-order-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "echo ran >> compiler/checks/watch-command-order-log"

@@ -1,0 +1,18 @@
+# A nearby text line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      start a command and leave it running
+        "/bin/true"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-start-write-near-mark"
+write a file
+  "compiler/checks/at-once-order-reject-start-write-near.txt"
+  "see the results"

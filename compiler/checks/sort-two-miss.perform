@@ -1,0 +1,10 @@
+# A missing file writes the names already sorted, then stops.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "missing-names.txt"
+sort lines
+  z to a

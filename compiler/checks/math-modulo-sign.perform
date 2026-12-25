@@ -1,0 +1,6 @@
+# Seven modulo negative two keeps the first sign.
+
+math
+  "7"
+  "-2"
+  modulo

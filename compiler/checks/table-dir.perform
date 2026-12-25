@@ -1,0 +1,4 @@
+# A directory is not a table.
+
+read a table
+  "compiler/checks/table-place"

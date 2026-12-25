@@ -1,0 +1,8 @@
+# A choose with two parts.
+
+choose
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

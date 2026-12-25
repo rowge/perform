@@ -1,0 +1,33 @@
+# A finished status of 0 hands back 0.
+
+find files by name
+  "compiler/checks/hfl-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

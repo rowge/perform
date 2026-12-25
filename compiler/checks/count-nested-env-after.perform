@@ -1,0 +1,28 @@
+# A third root step. This still writes nothing.
+
+run a command
+  "/bin/true"
+  environment
+    HOME
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    equal
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "no"
+  ---
+  nothing
+hand back a result
+  "kept"

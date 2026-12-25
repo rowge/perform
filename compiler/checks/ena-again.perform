@@ -1,0 +1,12 @@
+# A later start is rejected while that command is running.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

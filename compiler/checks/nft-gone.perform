@@ -1,0 +1,51 @@
+# A missing folder is still the find's own rejection.
+
+find files by name
+  "gone-lists"
+  "*.txt"
+repeat
+  last
+  run a command
+    "stat"
+    "-c"
+    "%Y"
+    "--"
+    this item
+  choose
+    command status
+    ---
+    math
+      last
+      0
+      add
+    ---
+    nothing
+sort lines
+  largest first
+keep lines as newest
+  first
+  1
+choose
+  compare
+    count
+      from newest
+    0
+    greater than
+  ---
+  choose
+    compare
+      math
+        current time
+        newest
+        subtract
+      129600
+      greater than
+    ---
+    hand back a result
+      "stale"
+    ---
+    hand back a result
+      "fresh"
+  ---
+  hand back a result
+    "none"

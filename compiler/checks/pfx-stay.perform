@@ -1,0 +1,9 @@
+# No count leaves N as the letter N.
+
+repeat
+  "one"
+  name a value
+    pending
+    "host: N packages waiting"
+hand back a result
+  "pending"

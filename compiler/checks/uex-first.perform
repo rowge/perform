@@ -1,0 +1,25 @@
+# The first matching line is the one that counts.
+
+run a command
+  "/bin/printf"
+  "%s\n%s\n"
+  "HOUSECHECK_UPDATE_EXIT 0"
+  "HOUSECHECK_UPDATE_EXIT 1"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  choose
+    compare
+      "update exit"
+      "0"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "bad"
+  ---
+  hand back a result
+    "miss"

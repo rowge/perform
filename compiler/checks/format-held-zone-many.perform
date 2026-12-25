@@ -1,0 +1,12 @@
+# Two held lines stay the letters of the name.
+
+name a value
+  place
+  "UTC"
+name a value
+  place
+  "America/Los_Angeles"
+current time
+  place
+format a time
+  "%Y"

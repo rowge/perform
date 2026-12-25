@@ -1,0 +1,14 @@
+# rpw-gone
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "compiler/checks/rpw-no-file"
+  replace text
+    in place
+    "old"
+    ---
+    "new"

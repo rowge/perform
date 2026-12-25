@@ -1,0 +1,11 @@
+# skw-groups
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  the groups
+  read a file
+    this item
+  search text
+    "red"

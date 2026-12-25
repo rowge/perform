@@ -1,0 +1,6 @@
+# Negative three plus negative two.
+
+math
+  "-3"
+  "-2"
+  add

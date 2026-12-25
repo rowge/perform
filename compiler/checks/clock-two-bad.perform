@@ -1,0 +1,7 @@
+# A zone that cannot be read ends with the clock sentence.
+
+clock
+  every 2 seconds
+  "Not/AZone"
+  hand back a result
+    "morning"

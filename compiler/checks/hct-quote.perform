@@ -1,0 +1,8 @@
+# A quote pair is not part of the command text.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'quoted\n'"
+hand back a result
+  "the command text"

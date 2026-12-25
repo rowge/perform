@@ -1,0 +1,9 @@
+# A last run of bytes with no line break is still one line.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'tail'"
+append
+  "compiler/checks/hll-tail-log"
+  last

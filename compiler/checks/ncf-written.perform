@@ -1,0 +1,12 @@
+# A format after a nested change whose time is a written date.
+
+change a time
+  change a time
+    read a written time
+      "2020-01-01"
+    add
+    "1 day"
+  subtract
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

@@ -1,0 +1,9 @@
+# Replaces a name inside a line, both copies.
+
+read a file
+  "compiler/checks/replace-name.txt"
+replace text
+  in place
+  "OldService"
+  ---
+  "NewService"

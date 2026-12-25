@@ -1,0 +1,10 @@
+# Math with this change as one value. This still writes nothing.
+
+math
+  change a time
+    read a written time
+      "2020-01-01"
+    add
+    "1 day"
+  "0"
+  add

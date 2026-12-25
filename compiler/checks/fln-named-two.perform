@@ -1,0 +1,12 @@
+# Two lines under the name are not this tree.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/pre-FAIL-post.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+    "extra"
+read a file
+  the_failure

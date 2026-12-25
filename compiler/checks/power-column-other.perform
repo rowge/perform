@@ -1,0 +1,8 @@
+# The work is not the column read.
+
+read a table
+  "/tmp/power-471-other.csv"
+repeat
+  last
+  read a table
+    "/tmp/power-471-missing-other.csv"

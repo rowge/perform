@@ -1,0 +1,8 @@
+# The command's own words are not written.
+
+start a command and leave it running
+  "/bin/echo"
+  "hello"
+  environment
+    HOME
+stop a running command

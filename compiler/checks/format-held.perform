@@ -1,0 +1,8 @@
+# The format is the one line held under place.
+
+name a value
+  place
+  "%Y"
+current time
+format a time
+  place

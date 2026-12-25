@@ -1,0 +1,8 @@
+# A change whose time is current time, then hand back a result. This still writes nothing.
+
+change a time
+  current time
+  add
+  "1 second"
+hand back a result
+  "kept"

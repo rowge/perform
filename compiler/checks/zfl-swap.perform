@@ -1,0 +1,16 @@
+# A replace after one kept line changes that file.
+
+run a command
+  "/bin/echo"
+  "/tmp/zfl-place/swap-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"

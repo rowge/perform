@@ -1,0 +1,54 @@
+# The last failed try writes the command text once.
+
+retry a step
+  "3"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-text-heard-tries','a').write('one\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "the build failed"
+        last
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-text-heard-tries','a').write('two\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "the lint failed"
+        last
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import sys; open('compiler/checks/retry-order-text-heard-tries','a').write('three\n'); sys.stdout.write('heard\n'); raise SystemExit(1)"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      hand back a result
+        "0"
+      ---
+      fail with a short message
+        "the tests failed"
+        last

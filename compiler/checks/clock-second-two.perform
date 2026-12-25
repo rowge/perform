@@ -1,0 +1,8 @@
+# Two steps under the clock stay unperformed.
+
+clock
+  every 1 second
+  hand back a result
+    "morning"
+  hand back a result
+    "later"

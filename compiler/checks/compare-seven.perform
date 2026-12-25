@@ -1,0 +1,16 @@
+# Leading zeros do not change the whole number.
+
+name a value
+  v_count
+  "007"
+choose
+  compare
+    v_count
+    "7"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

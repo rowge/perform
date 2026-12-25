@@ -1,0 +1,4 @@
+# format a time has no step before it. Piece 6 rejects this.
+
+format a time
+  "%Y-%m-%d %H:%M %Z"

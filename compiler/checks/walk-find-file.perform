@@ -1,0 +1,9 @@
+# A file is not a folder. Hand back does not run.
+
+find files by name
+  "compiler/checks/walk-not-dir.txt"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item

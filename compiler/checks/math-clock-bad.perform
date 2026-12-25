@@ -1,0 +1,7 @@
+# A missing zone still fails in current time.
+
+math
+  current time
+    "Not/AZone"
+  "0"
+  subtract

@@ -1,0 +1,17 @@
+# Leave the video walk once this run has handled the max. The summary still runs.
+
+program arguments as videos
+repeat
+  videos
+  choose
+    compare
+      "files handled this run"
+      "the max"
+      greater than or equal
+    ---
+    stop
+    ---
+    run a command
+      "encode this file"
+run a command
+  "write the summary"

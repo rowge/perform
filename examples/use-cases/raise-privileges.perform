@@ -1,0 +1,4 @@
+# Raise privileges and run the offsite drive setup.
+
+raise privileges
+  "the setup command"

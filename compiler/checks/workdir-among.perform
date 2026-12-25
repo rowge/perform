@@ -1,0 +1,6 @@
+# A working directory followed by another step is not this tree.
+
+working directory
+  "compiler/checks/workdir-no-such"
+hand back a result
+  "no"

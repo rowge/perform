@@ -1,0 +1,4 @@
+# Reads an empty file.
+
+read a file
+  "compiler/checks/read-empty.txt"

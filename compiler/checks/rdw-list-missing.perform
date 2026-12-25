@@ -1,0 +1,8 @@
+# rdw-list-missing
+
+list a directory
+  "compiler/checks/rdw-no-list"
+repeat
+  last
+  read a file
+    this item

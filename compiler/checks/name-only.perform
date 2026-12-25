@@ -1,0 +1,5 @@
+# A stored line with no join is not written.
+
+name a value
+  problems
+  "disk"

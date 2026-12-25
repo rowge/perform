@@ -1,0 +1,9 @@
+# host: after other letters stays those letters.
+
+repeat
+  "one"
+  name a value
+    problems
+    "see host: later"
+hand back a result
+  "problems"

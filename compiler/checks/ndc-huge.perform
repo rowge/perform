@@ -1,0 +1,12 @@
+# The innermost span of days does not fit.
+
+change a time
+  change a time
+    change a time
+      current time
+      add
+      "9223372036854775807 days"
+    add
+    "1 second"
+  add
+  "1 second"

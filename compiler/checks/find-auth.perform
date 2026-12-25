@@ -1,0 +1,5 @@
+# Finds names that contain auth.
+
+find files by name
+  "compiler/checks/find-place"
+  "*auth*"

@@ -1,0 +1,20 @@
+# A name that cannot be folded leaves an empty file.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      new user id
+        "Ann"
+        "!"
+        "people"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-user-write-bad-mark"
+write a file
+  "compiler/checks/at-once-order-reject-user-write-bad.txt"
+  last

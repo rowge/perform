@@ -1,0 +1,7 @@
+# A nearby hand-back line stays unperformed.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  hand back a result
+    "see the new text"

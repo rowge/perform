@@ -1,0 +1,20 @@
+# Watch the inbox. Move each new file, then write a distinct MP4 beside the moved file.
+
+watch a path
+  "1"
+  "the inbox"
+  repeat
+    last
+    move, copy, or delete as moved
+      move
+      this item
+      the folder
+      "the library"
+    repeat
+      moved
+      run a command
+        "/bin/sh"
+        "-c"
+        "in=$1; out=${in}.transcoded.mp4; if [ \"$in\" = \"$out\" ]; then exit 1; fi; if [ -e \"$out\" ]; then exit 1; fi; exec ffmpeg -hide_banner -loglevel error -nostdin -i \"$in\" -c:v libx264 -crf 20 -preset veryfast -c:a aac \"$out\""
+        "watch-transcode"
+        this item

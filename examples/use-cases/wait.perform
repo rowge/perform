@@ -1,0 +1,6 @@
+# Wait 2 seconds after a dish error. The next step runs after the pause.
+
+wait
+  "2"
+run a command
+  "reconnect the dish"

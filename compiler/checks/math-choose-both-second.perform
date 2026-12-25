@@ -1,0 +1,19 @@
+# The second math value is not a whole number.
+
+choose
+  compare
+    math
+      "2"
+      "2"
+      add
+    math
+      "hello"
+      "1"
+      add
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

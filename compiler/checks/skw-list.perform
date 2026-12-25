@@ -1,0 +1,10 @@
+# skw-list
+
+list a directory
+  "."
+repeat
+  last
+  read a file
+    this item
+  search text
+    "red"

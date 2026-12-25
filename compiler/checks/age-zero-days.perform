@@ -1,0 +1,6 @@
+# Files older than zero days.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "0 days"

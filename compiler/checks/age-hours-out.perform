@@ -1,0 +1,6 @@
+# Files older than four hours.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "4 hours"

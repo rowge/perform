@@ -1,0 +1,22 @@
+# Five steps with a name and a retried setting still replace.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fen-place/five-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/fen-place/five-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/echo"
+    "again"
+    environment
+      PERFORM_SEARCH_MARK

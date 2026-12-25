@@ -1,0 +1,8 @@
+# A last run of bytes with no line break is still one line.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf plain"
+hand back a result
+  last

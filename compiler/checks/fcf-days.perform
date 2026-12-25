@@ -1,0 +1,8 @@
+# The clock plus one day, written as 1 days.
+
+change a time
+  current time
+  add
+  "1 days"
+format a time
+  "%Y-%m-%d %H:%M:%S"

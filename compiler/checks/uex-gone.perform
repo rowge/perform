@@ -1,0 +1,12 @@
+# A missing command rejects before the choose.
+
+run a command
+  "gone-uex-tool"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  hand back a result
+    "hit"
+  ---
+  nothing

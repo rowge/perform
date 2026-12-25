@@ -1,0 +1,33 @@
+# A file that does not contain the old text stays, and the command runs.
+
+find files by name
+  "compiler/checks/csw-absent-place"
+  "keep.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "keep"
+    ---
+    replace text
+      in place
+      "missing"
+      ---
+      "other"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

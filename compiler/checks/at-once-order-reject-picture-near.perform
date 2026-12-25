@@ -1,0 +1,20 @@
+# A nearby hand back stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-skip-file"
+        "compiler/checks/at-once-order-reject-picture-skip-new.png"
+        "40"
+        "40"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-picture-near-mark"
+hand back a result
+  "see the results"

@@ -1,0 +1,20 @@
+# The join still holds when a later hand back follows.
+
+name a value
+  code
+  "2"
+name a value
+  problems
+  "disk"
+name a value
+  warnings
+  "apt"
+split and join lines
+  problems
+  warnings
+  "tail"
+name a value
+  current
+hand back a result
+  "the code"
+  last

@@ -1,0 +1,25 @@
+# A second line makes the kept text longer than ok.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,9 @@
+# A step that is not a hand back, an append, or a command stays quiet.
+
+name a value
+  current
+  "one"
+hand back a result
+  "the lines"
+fail with a short message
+  "later"

@@ -1,0 +1,8 @@
+# The folder letters are not a stored name.
+
+name a value
+  problems
+  "disk failed"
+find files by name
+  "compiler/checks/find-place"
+  "*.py"

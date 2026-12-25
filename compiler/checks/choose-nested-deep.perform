@@ -1,0 +1,31 @@
+# A choose inside the inner choose. This still writes nothing.
+
+choose
+  compare
+    "2"
+    "3"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    choose
+      compare
+        "1"
+        "1"
+        equal
+      ---
+      hand back a result
+        "deep"
+      ---
+      fail with a short message
+        "no"
+    ---
+    fail with a short message
+      "no"

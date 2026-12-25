@@ -1,0 +1,14 @@
+# A finished command with a bad status keeps the watch going.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-cmd-false-dir"
+    run a command
+      "/bin/false"

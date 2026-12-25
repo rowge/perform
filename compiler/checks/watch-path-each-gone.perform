@@ -1,0 +1,9 @@
+# A folder that disappears after the first look still fails.
+
+watch a path
+  "1"
+  "compiler/checks/watch-each-gone"
+  repeat
+    last
+    hand back a result
+      this item

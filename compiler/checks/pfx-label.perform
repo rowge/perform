@@ -1,0 +1,9 @@
+# A member with a space replaces label: at the start.
+
+repeat
+  "one two"
+  name a value
+    problems
+    "label: missing"
+hand back a result
+  "problems"

@@ -1,0 +1,5 @@
+# new user id has two lines. Piece 5 rejects this.
+
+new user id
+  "Jane"
+  "Doe"

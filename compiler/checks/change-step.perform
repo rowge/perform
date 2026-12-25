@@ -1,0 +1,6 @@
+# The time is a step. This form still writes nothing.
+
+change a time
+  current time
+  subtract
+  "36 hours"

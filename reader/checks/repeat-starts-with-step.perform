@@ -1,0 +1,5 @@
+# Repeat starts with a step. Piece 2 rejects this.
+
+repeat
+  hand back a result
+    "0"

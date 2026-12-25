@@ -1,0 +1,26 @@
+# Spaces around the number are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        " 0.05 "
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

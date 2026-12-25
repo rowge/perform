@@ -1,0 +1,4 @@
+# read a config file has one line. Piece 5 rejects this.
+
+read a config file
+  "the homeserver config"

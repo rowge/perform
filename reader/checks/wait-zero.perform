@@ -1,0 +1,4 @@
+# wait has a duration of zero. Piece 5 rejects this.
+
+wait
+  "0"

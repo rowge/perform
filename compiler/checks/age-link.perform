@@ -1,0 +1,6 @@
+# The start is a link to a directory.
+
+find files by age
+  "compiler/checks/age-link"
+  older than
+  "1 days"

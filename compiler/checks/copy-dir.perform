@@ -1,0 +1,6 @@
+# Copy a folder and what is inside it.
+
+move, copy, or delete
+  copy
+  "compiler/checks/move-place/album"
+  "compiler/checks/move-place/album-copy"

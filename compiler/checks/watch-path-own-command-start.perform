@@ -1,0 +1,14 @@
+# A command that cannot start exits after the move.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-cmd-start-dir"
+    run a command
+      "/no/such/perform-own-cmd"

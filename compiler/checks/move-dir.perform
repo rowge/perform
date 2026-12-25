@@ -1,0 +1,6 @@
+# Rename a folder. What is inside goes with it.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/season"
+  "compiler/checks/move-place/season-renamed"

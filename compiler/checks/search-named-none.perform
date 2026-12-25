@@ -1,0 +1,9 @@
+# The search finds nothing. The name holds no lines.
+
+run a command
+  "/bin/echo"
+  "alpha"
+search text
+  "FAIL"
+  name a value
+    the_failure

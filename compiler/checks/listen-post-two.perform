@@ -1,0 +1,12 @@
+# A second POST route stays unperformed.
+
+listen for HTTP
+  "18081"
+  POST
+  "/health"
+  hand back a result
+    last
+  POST
+  "/other"
+  hand back a result
+    last

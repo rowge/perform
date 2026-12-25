@@ -1,0 +1,19 @@
+# A choose and then a read still writes nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+  read a file
+    this item

@@ -1,0 +1,11 @@
+# One kept line is the path.
+
+run a command
+  "/bin/echo"
+  "/tmp/zfl-place/pre-FAIL-post.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

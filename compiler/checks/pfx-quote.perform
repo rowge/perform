@@ -1,0 +1,9 @@
+# A quote pair around a line is not part of the line.
+
+repeat
+  "one"
+  name a value
+    problems
+    "host: apt update failed"
+hand back a result
+  "problems"

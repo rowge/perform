@@ -1,0 +1,11 @@
+# A name holding two lines stays the letters of the folder.
+
+name a value
+  find_place
+  "one"
+name a value
+  find_place
+  "two"
+find files by name
+  find_place
+  "*.py"

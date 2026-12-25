@@ -1,0 +1,9 @@
+# Follow the kernel log, then stop it.
+
+start a command and leave it running
+  "journalctl"
+  "-f"
+  "-n"
+  "0"
+  "--no-pager"
+stop a running command

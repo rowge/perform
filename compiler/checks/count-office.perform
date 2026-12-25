@@ -1,0 +1,9 @@
+# A line that does not start with count of writes nothing.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+search text
+  "count office lines"
+count

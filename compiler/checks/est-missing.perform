@@ -1,0 +1,7 @@
+# A command that cannot start.
+
+start a command and leave it running
+  "perform-no-such-command"
+  environment
+    HOME
+stop a running command

@@ -1,0 +1,16 @@
+# A line under problems is not empty.
+
+name a value
+  problems
+  "disk"
+choose
+  compare
+    problems
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

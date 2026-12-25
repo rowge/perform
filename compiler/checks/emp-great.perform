@@ -1,0 +1,13 @@
+# Greater than stays the letter compare.
+
+choose
+  compare
+    "problems"
+    "empty"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

@@ -1,0 +1,18 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "many"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by name
+        "compiler/checks/at-once-order-reject-find-word"
+        "note.txt"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-find-word-mark"
+hand back a result
+  last

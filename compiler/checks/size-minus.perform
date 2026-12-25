@@ -1,0 +1,5 @@
+# A negative size.
+
+find files by size
+  larger than
+  "-1 KB"

@@ -1,0 +1,20 @@
+# When the test holds and the old text is absent, those bytes are still written.
+
+find files by name
+  "compiler/checks/chw-one"
+  "keep.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "keep"
+    ---
+    replace text
+      in place
+      "missing"
+      ---
+      "other"
+    ---
+    nothing

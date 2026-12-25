@@ -1,0 +1,11 @@
+# A third root step means the whole program writes nothing.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item
+hand back a result
+  "after"

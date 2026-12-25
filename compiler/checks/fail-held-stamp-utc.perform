@@ -1,0 +1,10 @@
+# The zone is the letters UTC.
+
+current time
+  "UTC"
+format a time
+  "%Y"
+name a value
+  stamp
+fail with a short message
+  stamp

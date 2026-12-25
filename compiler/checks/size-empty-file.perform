@@ -1,0 +1,6 @@
+# Only an empty file is smaller than one byte.
+
+find files by size
+  "compiler/checks/size-place"
+  smaller than
+  "1 bytes"

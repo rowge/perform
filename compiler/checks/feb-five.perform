@@ -1,0 +1,22 @@
+# Five steps with both settings and no name still replace.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/feb-place/five-FAIL.txt"
+  environment
+    HOME
+search text
+  "FAIL"
+read a file
+  "compiler/checks/feb-place/five-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/echo"
+    "again"
+    environment
+      PERFORM_SEARCH_MARK

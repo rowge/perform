@@ -1,0 +1,13 @@
+# No lines under problems equals empty.
+
+choose
+  compare
+    "problems"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

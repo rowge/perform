@@ -1,0 +1,9 @@
+# Quotes around the path are not part of the path.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "kept-mark"
+read a file
+  "compiler/checks/read-file.txt"

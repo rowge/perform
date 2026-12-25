@@ -1,0 +1,8 @@
+# Removes one whole line. The line under it moves up.
+
+read a file
+  "compiler/checks/replace-remove.txt"
+replace text
+  in place
+  "beta"
+  ---

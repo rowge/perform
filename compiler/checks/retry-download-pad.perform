@@ -1,0 +1,8 @@
+# A padded count is the same count.
+
+retry a step
+  "03"
+  download to a file
+    "http://127.0.0.1:18765/ok"
+    "compiler/checks/retry-download-pad-out.txt"
+    "60"

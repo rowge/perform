@@ -1,0 +1,16 @@
+# A line that is not the phrase stays the letters.
+
+program arguments
+  "-d"
+  yes or no as d
+choose
+  compare
+    d
+    "yes"
+    equal
+  ---
+  fail with a short message
+    "the command words"
+  ---
+  hand back a result
+    "no"

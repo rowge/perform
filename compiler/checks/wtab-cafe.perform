@@ -1,0 +1,5 @@
+# A cell keeps its letters.
+
+write a table
+  "compiler/checks/write-place/cafe.csv"
+  "café"

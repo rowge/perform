@@ -1,0 +1,4 @@
+# Rows after the names.
+
+read a table
+  "compiler/checks/table-place/rows.csv"

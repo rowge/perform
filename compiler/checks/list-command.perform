@@ -1,0 +1,10 @@
+# One command for each name the list kept.
+
+list a directory
+  "compiler/checks/list-command-place"
+repeat
+  last
+  run a command
+    "/usr/bin/printf"
+    "%s\n"
+    this item

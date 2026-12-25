@@ -1,0 +1,12 @@
+# The three commands run in order and the screen stays empty.
+
+do several in order and stop at the first failure
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-one"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-two"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-three"

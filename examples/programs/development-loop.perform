@@ -1,0 +1,53 @@
+# 6. Running the development loop
+# Build, then lint, then test.
+# Each command is tried up to 3 times.
+# A failure writes its message and does not run later commands.
+# Pass hands back "0".
+# This is not one of the four programs.
+
+working directory
+  "."
+retry a step
+  "3"
+  run a command
+    "the build command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  retry a step
+    "3"
+    run a command
+      "the lint command"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    retry a step
+      "3"
+      run a command
+        "the test command"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      hand back a result
+        "0"
+      ---
+      fail with a short message
+        "the tests failed"
+        last
+    ---
+    fail with a short message
+      "the lint failed"
+      last
+  ---
+  fail with a short message
+    "the build failed"
+    last

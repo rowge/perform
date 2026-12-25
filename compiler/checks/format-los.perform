@@ -1,0 +1,6 @@
+# Writes the same moment in Los Angeles.
+
+current time
+  "America/Los_Angeles"
+format a time
+  "%Y-%m-%d %H:%M %Z"

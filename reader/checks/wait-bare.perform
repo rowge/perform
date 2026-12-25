@@ -1,0 +1,4 @@
+# wait accepts a bare positive decimal number in v1.
+
+wait
+  0.05

@@ -1,0 +1,12 @@
+# A hand back on the other path stays quiet.
+
+run a command
+  "notify-send"
+choose
+  "the notification command failed"
+  ---
+  hand back a result
+    "failed"
+  ---
+  hand back a result
+    "ok"

@@ -1,0 +1,13 @@
+# No lines under warnings equals empty.
+
+choose
+  compare
+    "warnings"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

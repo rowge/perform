@@ -1,0 +1,12 @@
+# Both differences are seven. Seven minus seven is zero.
+
+math
+  math
+    "10"
+    "3"
+    subtract
+  math
+    "8"
+    "1"
+    subtract
+  subtract

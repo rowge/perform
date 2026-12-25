@@ -1,0 +1,8 @@
+# Two steps under how long something took.
+
+how long something took
+  move, copy, or delete
+    delete
+    "compiler/checks/timed-place/two.txt"
+  hand back a result
+    "kept"

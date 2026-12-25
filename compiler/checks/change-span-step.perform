@@ -1,0 +1,6 @@
+# A step where the span belongs.
+
+change a time
+  "0"
+  add
+  current time

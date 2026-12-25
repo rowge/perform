@@ -1,0 +1,8 @@
+# A retry around HTTP request is not this tree.
+
+retry a step
+  "3"
+  HTTP request
+    GET
+    "http://127.0.0.1:1/no"
+    "1"

@@ -1,0 +1,10 @@
+# Probe up to 8 videos at the same time.
+
+program arguments as videos
+do several at once
+  "8"
+  repeat
+    videos
+    run a command
+      "ffprobe"
+      this item

@@ -1,0 +1,40 @@
+find files by age
+  "downloads"
+  older than
+  "30 days"
+  strict walk
+
+repeat as unverified
+  last
+  relative path
+    from this item
+    "downloads"
+  join path as backup
+    "backups"
+    last
+  choose
+    same file contents
+      this item
+      backup
+      second may be missing
+      require separate files
+    ---
+    hand back a result
+      "safe-to-delete"
+      this item
+    ---
+    hand back a result
+      "not backed up"
+      this item
+    --- on error
+    split and join lines
+      "could not verify"
+      this item
+
+choose
+  unverified
+  ---
+  fail with a short message
+    unverified
+  ---
+  nothing

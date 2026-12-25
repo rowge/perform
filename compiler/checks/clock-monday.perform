@@ -1,0 +1,6 @@
+# Every Monday at 07:00. A short run does not fire.
+
+clock
+  every Monday at 07:00
+  hand back a result
+    "morning"

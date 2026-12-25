@@ -1,0 +1,23 @@
+# Two steps under the repeat stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-compare-steps-mark"
+    run a command
+      "/bin/true"
+choose
+  compare
+    last
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

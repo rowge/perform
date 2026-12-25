@@ -1,0 +1,18 @@
+# A zero-byte video stays until it grows.
+
+watch a path
+  "1"
+  "/tmp/zero-keep-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/zero-keep-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'new\n' > \"$1\""
+      "sh"
+      "the finished file"

@@ -1,0 +1,9 @@
+# One day after thirty-six hours before 1577836800.
+
+change a time
+  change a time
+    "1577836800"
+    subtract
+    "36 hours"
+  add
+  "1 day"

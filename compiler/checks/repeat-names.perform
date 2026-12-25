@@ -1,0 +1,9 @@
+# Each named line is the list line for that pass.
+
+repeat
+  "alpha"
+  "beta"
+  "gamma"
+  hand back a result
+    this item
+    "kept"

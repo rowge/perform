@@ -1,0 +1,10 @@
+# An empty file writes nothing.
+
+read a file
+  "compiler/checks/count-group-empty.txt"
+count each group
+repeat
+  last
+  hand back a result
+    "the group"
+    "the count"

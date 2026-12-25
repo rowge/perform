@@ -1,0 +1,16 @@
+# A command with environment stays outside this rule.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "HOUSECHECK_UPDATE_EXIT 0"
+  environment
+    HOME
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  hand back a result
+    "hit"
+  ---
+  nothing

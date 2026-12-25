@@ -1,0 +1,5 @@
+# current time has two lines. Piece 4 rejects this.
+
+current time
+  "UTC"
+  "America/Los_Angeles"

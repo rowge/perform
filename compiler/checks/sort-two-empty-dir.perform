@@ -1,0 +1,10 @@
+# A directory with no log writes nothing, and the later sort still runs.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "../sort-two-logs/names.txt"
+sort lines
+  z to a

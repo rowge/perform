@@ -1,0 +1,6 @@
+# Two days after one second past the start of 1970.
+
+change a time
+  "1"
+  add
+  "2 days"

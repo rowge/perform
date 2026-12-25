@@ -1,0 +1,5 @@
+# The checker rejects this.
+
+read JSON
+  "compiler/checks/json-place/one.json"
+  "extra"

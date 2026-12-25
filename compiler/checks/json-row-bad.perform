@@ -1,0 +1,9 @@
+# A bad line stops before the repeat.
+
+read JSON
+  lines
+  "/tmp/json-474-bad.json"
+repeat
+  last
+  get one field
+    "delete"

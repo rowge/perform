@@ -1,0 +1,5 @@
+# A hash line is the column row.
+
+write a table
+  "compiler/checks/write-place/hash.csv"
+  "x"

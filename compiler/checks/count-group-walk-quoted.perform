@@ -1,0 +1,10 @@
+# Quotes around the group and the count are not part of the lines.
+
+read a file
+  "compiler/checks/count-copies.txt"
+count each group
+repeat
+  last
+  hand back a result
+    "the group"
+    "the count"

@@ -1,0 +1,6 @@
+# A missing command is rejected.
+
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "perform-no-such-command"

@@ -1,0 +1,6 @@
+# Splits one line on a comma.
+
+split and join lines
+  "a,b,c"
+  ---
+  ","

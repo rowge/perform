@@ -1,0 +1,9 @@
+# Math with this change as one value. This still writes nothing.
+
+math
+  change a time
+    current time
+    add
+    "1 second"
+  "0"
+  add

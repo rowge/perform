@@ -1,0 +1,17 @@
+# A search with no read before it still writes nothing.
+
+find files by name
+  "compiler/checks/chw-nose"
+  "*.txt"
+repeat
+  last
+  choose
+    search text
+      "OldService"
+    ---
+    replace text
+      "OldService"
+      ---
+      "NewService"
+    ---
+    nothing

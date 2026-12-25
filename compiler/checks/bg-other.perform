@@ -1,0 +1,5 @@
+# A step other than environment.
+
+start a command and leave it running
+  "/bin/true"
+  current time

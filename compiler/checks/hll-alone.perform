@@ -1,0 +1,5 @@
+# No command has finished. The letters stay.
+
+append
+  "compiler/checks/hll-alone-log"
+  the last lines of the command

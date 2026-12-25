@@ -1,0 +1,6 @@
+# A span of days that does not fit.
+
+change a time
+  current time
+  add
+  "9223372036854775807 days"

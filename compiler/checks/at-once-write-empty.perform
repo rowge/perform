@@ -1,0 +1,12 @@
+# An empty set writes no bytes.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/true"
+write a file
+  "compiler/checks/at-once-write-empty.txt"
+  last

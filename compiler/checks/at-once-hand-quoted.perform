@@ -1,0 +1,12 @@
+# Quotes around the results are not part of that line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/echo"
+      "ok"
+hand back a result
+  "the results"

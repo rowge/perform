@@ -1,0 +1,22 @@
+# One member writes a table and the file keeps one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-write-table-write-file && true || { test -e compiler/checks/at-once-order-reject-write-table-write-file && rm -f compiler/checks/at-once-order-reject-write-table-write-file && mkdir compiler/checks/at-once-order-reject-write-table-write-file || true; }"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-write-file"
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-write-table-write.txt"
+  last

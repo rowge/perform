@@ -1,0 +1,7 @@
+# An empty cell.
+
+write a table
+  "compiler/checks/write-place/empty-cell.csv"
+  "x"
+  ""
+  "z"

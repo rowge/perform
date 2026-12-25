@@ -1,0 +1,4 @@
+# A path that is a file is not a directory.
+
+list a directory
+  "compiler/checks/list-file.txt"

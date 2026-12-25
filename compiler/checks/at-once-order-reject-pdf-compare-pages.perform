@@ -1,0 +1,28 @@
+# Three lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-compare-pages-file"
+        "1"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pdf-compare-pages-mark"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

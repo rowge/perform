@@ -1,0 +1,7 @@
+# Runs echo. The search text is not in the output.
+
+run a command
+  "/bin/echo"
+  "alpha"
+search text
+  "FAIL"

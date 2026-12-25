@@ -1,0 +1,7 @@
+# A quoted address is the same address.
+
+retry a step
+  HTTP request
+    GET
+    "http://127.0.0.1:18765/ok"
+    "60"

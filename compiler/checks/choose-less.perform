@@ -1,0 +1,13 @@
+# 2 is less than 10 as numbers.
+
+choose
+  compare
+    "2"
+    "10"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

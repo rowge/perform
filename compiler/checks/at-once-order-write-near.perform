@@ -1,0 +1,17 @@
+# A line that is not exactly the results stays the letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-write-near.txt"
+  "see the results"

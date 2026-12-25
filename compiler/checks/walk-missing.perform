@@ -1,0 +1,9 @@
+# A missing folder rejects before hand back.
+
+find files by name
+  "compiler/checks/walk-no-such"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item

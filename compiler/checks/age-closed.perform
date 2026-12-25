@@ -1,0 +1,6 @@
+# The start cannot be opened.
+
+find files by age
+  "compiler/checks/age-closed"
+  older than
+  "0 seconds"

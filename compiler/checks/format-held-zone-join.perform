@@ -1,0 +1,21 @@
+# The zone is the one line held under place.
+
+name a value
+  place
+  "UTC"
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+current time
+  place
+format a time
+  "%Y"

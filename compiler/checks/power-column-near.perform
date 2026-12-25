@@ -1,0 +1,10 @@
+# The third line is not the row.
+
+read a table
+  "/tmp/power-471-near.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

@@ -1,0 +1,5 @@
+# A directory is not a table.
+
+write a table
+  "compiler/checks/write-place"
+  "a"

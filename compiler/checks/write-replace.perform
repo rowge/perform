@@ -1,0 +1,19 @@
+# The one-line name holds the joined lines, and only those lines.
+
+name a value
+  current
+  "old"
+name a value
+  block
+  "alpha"
+name a value
+  block
+  "beta"
+split and join lines
+  "alpha"
+  "beta"
+name a value
+  current
+write a file
+  "compiler/checks/write-replace-out.txt"
+  current

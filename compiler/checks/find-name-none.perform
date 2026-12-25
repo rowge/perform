@@ -1,0 +1,8 @@
+# A held file name that matches nothing writes nothing.
+
+name a value
+  kind
+  "*.no-such"
+find files by name
+  "compiler/checks/find-place"
+  kind

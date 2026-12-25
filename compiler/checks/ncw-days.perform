@@ -1,0 +1,10 @@
+# One day after 2020-01-01, plural unit, then one second earlier.
+
+change a time
+  change a time
+    read a written time
+      "2020-01-01"
+    add
+    "1 days"
+  subtract
+  "1 second"

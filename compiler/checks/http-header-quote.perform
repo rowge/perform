@@ -1,0 +1,10 @@
+# A quoted header value is that value, without the quotes.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18766/quote"
+  "5"
+  "X-Emby-Token"
+  "secret"
+  read JSON
+    "compiler/checks/http-header.json"

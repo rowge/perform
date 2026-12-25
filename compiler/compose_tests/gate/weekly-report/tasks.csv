@@ -1,0 +1,9 @@
+task,owner,state
+Fix login bug,ana,done
+Update install guide,raj,open
+Rotate API keys,ana,done
+Add queue metrics,lee,done
+Review release PR,raj,done
+Clean old logs,lee,done
+Plan Q1 roadmap,ana,open
+Upgrade dependencies,raj,done

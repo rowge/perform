@@ -1,0 +1,7 @@
+# Remove one row.
+
+delete a row
+  "compiler/checks/delete-rows.db"
+  "invites"
+  "note"
+  "hello"

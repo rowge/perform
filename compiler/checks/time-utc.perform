@@ -1,0 +1,4 @@
+# Reads the clock in the UTC zone.
+
+current time
+  "UTC"

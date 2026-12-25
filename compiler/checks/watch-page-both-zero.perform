@@ -1,0 +1,10 @@
+# A wait of zero stays the checker's rejection.
+
+watch a page
+  "0"
+  "http://127.0.0.1:18767/page"
+  write a file
+    "compiler/checks/watch-page-both-zero-mark"
+    "changed"
+  hand back a result
+    "the new text"

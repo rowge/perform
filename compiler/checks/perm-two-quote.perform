@@ -1,0 +1,7 @@
+# Two finds by permission. A quote pair around the directory line is not part of the line.
+
+find files by permission
+  "."
+  others can write
+find files by permission
+  owner can read

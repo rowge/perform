@@ -1,0 +1,30 @@
+# The block ends on the second choose and that choose takes nothing.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  do several in order and stop at the first failure
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/in-order-choose-again-end-mark"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "stop"

@@ -1,0 +1,9 @@
+# The span does not fit.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "9223372036854775807 days"
+format a time
+  "%Y"

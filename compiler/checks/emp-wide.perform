@@ -1,0 +1,15 @@
+# A hand back after the choose keeps this tree quiet.
+
+choose
+  compare
+    "problems"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"
+hand back a result
+  "later"

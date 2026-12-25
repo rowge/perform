@@ -1,0 +1,4 @@
+# A directory that cannot be read.
+
+list a directory
+  "compiler/checks/list-unreadable"

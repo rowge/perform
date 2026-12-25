@@ -1,0 +1,8 @@
+# Adds one stored line. There is no join.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/append-stored-out.txt"
+  problems

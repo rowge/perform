@@ -1,0 +1,33 @@
+# A command line that is the file stays those letters.
+
+find files by name
+  "compiler/checks/csw-file-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "the file"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

@@ -1,0 +1,7 @@
+# A watched page that cannot be read.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18768/missing"
+  hand back a result
+    "the new text"

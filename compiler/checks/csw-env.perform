@@ -1,0 +1,36 @@
+# Environment under run a command is not this tree.
+
+find files by name
+  "compiler/checks/csw-quiet"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/echo"
+  "RAN"
+  environment
+    HOME
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

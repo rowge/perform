@@ -1,0 +1,9 @@
+# A step after current time is not this tree.
+
+name a value
+  place
+  "UTC"
+current time
+  place
+hand back a result
+  "no"

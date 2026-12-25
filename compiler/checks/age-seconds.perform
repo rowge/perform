@@ -1,0 +1,6 @@
+# Files older than 7200 seconds.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "7200 seconds"

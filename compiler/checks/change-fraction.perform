@@ -1,0 +1,6 @@
+# A fraction is not a whole number of seconds.
+
+change a time
+  "1.5"
+  add
+  "1 second"

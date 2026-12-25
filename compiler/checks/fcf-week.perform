@@ -1,0 +1,8 @@
+# The span uses a unit the checker cannot read.
+
+change a time
+  current time
+  add
+  "1 week"
+format a time
+  "%Y"

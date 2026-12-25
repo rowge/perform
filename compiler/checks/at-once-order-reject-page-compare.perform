@@ -1,0 +1,29 @@
+# One member reads a page and the compare reads one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "if [ -f compiler/checks/at-once-order-reject-page-compare-mark ]; then pid=$(cat compiler/checks/at-once-order-reject-page-compare-pid); kill \"$pid\" 2>/dev/null || true; n=0; while (echo >/dev/tcp/127.0.0.1/18768) >/dev/null 2>&1; do n=$((n+1)); [ \"$n\" -ge 100 ] && break; sleep 0.05; done; rm -f compiler/checks/at-once-order-reject-page-compare-mark; else touch compiler/checks/at-once-order-reject-page-compare-mark; fi"
+      read the text of a web page
+        "http://127.0.0.1:18768/page"
+        "1"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,7 @@
+# Move a folder while it sits under how long something took.
+
+how long something took
+  move, copy, or delete
+    move
+    "compiler/checks/timed-place/season"
+    "compiler/checks/timed-place/season-renamed"

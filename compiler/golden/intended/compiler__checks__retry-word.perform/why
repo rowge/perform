@@ -1,0 +1,1 @@
+v1 §E1/D365: a retry count that is not a nonnegative whole number is rejected at compile time on line 4 with no binary. Stream move to stderr: PER-52 Category A #2 and the §B standing rule of 22 December 2026 (source errors go to stderr).

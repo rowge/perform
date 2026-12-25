@@ -1,0 +1,19 @@
+# One member changes directory and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-dir-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-dir-place"
+      working directory
+        "compiler/checks/at-once-order-reject-dir-place"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

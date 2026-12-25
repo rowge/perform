@@ -1,0 +1,10 @@
+# The name is mark. The word stamp is not the name.
+
+current time
+format a time
+  "%Y"
+name a value
+  mark
+append
+  "compiler/checks/append-held-out.txt"
+  mark

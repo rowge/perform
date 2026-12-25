@@ -1,0 +1,18 @@
+# A quote pair around the finished file is not part of the line.
+
+watch a path
+  "1"
+  "compiler/checks/watch-finished-quoted-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-finished-quoted-dir"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf '%s\n' \"$1\" > compiler/checks/watch-finished-quoted-log"
+      "sh"
+      "the finished file"

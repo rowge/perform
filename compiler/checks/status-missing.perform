@@ -1,0 +1,15 @@
+# A command that cannot start does not choose.
+
+run a command
+  "perform-no-such-command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

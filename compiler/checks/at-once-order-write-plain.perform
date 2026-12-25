@@ -1,0 +1,17 @@
+# A text line that does not use the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-write-plain-mark"
+write a file
+  "compiler/checks/at-once-order-write-plain.txt"
+  "note"

@@ -1,0 +1,5 @@
+# Delete a folder and what is inside it.
+
+move, copy, or delete
+  delete
+  "compiler/checks/move-place/old-out"

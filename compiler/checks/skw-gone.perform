@@ -1,0 +1,11 @@
+# skw-gone
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "compiler/checks/skw-no-file"
+  search text
+    "red"

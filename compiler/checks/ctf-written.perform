@@ -1,0 +1,9 @@
+# A format after a change whose time is read a written time. This still writes nothing.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

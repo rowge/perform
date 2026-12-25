@@ -1,0 +1,25 @@
+# Three clock pairs, then one hand back, in UTC.
+
+change a time
+  current time
+    "UTC"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  current time
+    "UTC"
+  add
+  "2 days"
+format a time
+  "%Y-%m-%d"
+change a time
+  current time
+    "UTC"
+  subtract
+  "1 day"
+format a time
+  "%Y-%m-%d"
+hand back a result
+  "kept"

@@ -1,0 +1,15 @@
+choose
+  read a file as contents
+    "config.txt"
+  --- on success
+  replace text
+    from contents
+    "debug=true"
+    ---
+    "debug=false"
+  write a file
+    "config.txt"
+    last
+  --- on missing
+  hand back a result
+    "No config file"

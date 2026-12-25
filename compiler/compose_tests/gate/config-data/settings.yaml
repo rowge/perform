@@ -1,0 +1,4 @@
+# deploy settings for the billing service
+region: eu-west-1
+timeout: 30
+label: "nightly build"   # shown on the dashboard

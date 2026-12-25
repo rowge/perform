@@ -1,0 +1,9 @@
+# Listing the name again adds the stored line again.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/append-repeat-out.txt"
+  problems
+  problems

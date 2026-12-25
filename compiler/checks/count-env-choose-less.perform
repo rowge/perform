@@ -1,0 +1,19 @@
+# Two on the left is not less than a count of one.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+choose
+  compare
+    "2"
+    count
+      "count of kept lines"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

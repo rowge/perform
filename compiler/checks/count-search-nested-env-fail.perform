@@ -1,0 +1,30 @@
+# A count that does not hold takes the inner fail after the search.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+  environment
+    HOME
+search text
+  "Inst"
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  choose
+    compare
+      "1"
+      "0"
+      equal
+    ---
+    hand back a result
+      "inner"
+    ---
+    fail with a short message
+      "no"

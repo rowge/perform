@@ -1,0 +1,8 @@
+# A format among other steps is not this tree.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"
+hand back a result
+  "no"

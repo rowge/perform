@@ -1,0 +1,21 @@
+# Both members stop and the write stores no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-config-write-both-file && mkdir compiler/checks/at-once-order-reject-config-write-both-file"
+      read a config file
+        "compiler/checks/at-once-order-reject-config-write-both-file"
+        "port"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-config-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-config-write-both.txt"
+  last

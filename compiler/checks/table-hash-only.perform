@@ -1,0 +1,4 @@
+# A hash line can be the column row.
+
+read a table
+  "compiler/checks/table-place/hash-only.csv"

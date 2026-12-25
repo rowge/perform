@@ -1,0 +1,20 @@
+# One matching line is not 0.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'alpha\nbeta FAIL\n'"
+search text as matches
+  "FAIL"
+choose
+  compare
+    count
+      from matches
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

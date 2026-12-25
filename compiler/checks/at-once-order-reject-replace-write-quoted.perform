@@ -1,0 +1,28 @@
+# Quotes around the phrase are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-replace-write-quoted-place || mkdir compiler/checks/at-once-order-reject-replace-write-quoted-place; printf '%s\n' old > compiler/checks/at-once-order-reject-replace-write-quoted-place/note"
+      read a file
+        "compiler/checks/at-once-order-reject-replace-write-quoted-place/note"
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-replace-write-quoted-mark && rm -rf compiler/checks/at-once-order-reject-replace-write-quoted-place || touch compiler/checks/at-once-order-reject-replace-write-quoted-mark"
+      replace text
+        "old"
+        ---
+        "new"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-replace-write-quoted.txt"
+  "the results"

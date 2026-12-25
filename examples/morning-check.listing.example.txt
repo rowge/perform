@@ -1,0 +1,414 @@
+EXAMPLE
+
+This file is not a compiled program. There is no binary. It is not Phase 2 piece 4.
+It is a picture of the listing the morning house check would be expected to have.
+
+The legend has only the tokens this program uses. Eighteen of the fifty-six.
+The tree uses the numbers. A real listing would not include this note, or any line that starts with #.
+
+How to read the tree:
+
+- A bare number is a token. The legend gives its name.
+- A line in quotes is ordinary text. The result codes are written that way, so a code is not read as a token.
+- Two spaces means the line belongs to the step above.
+- Any other line is ordinary text. A path, a host, a limit, or a message.
+- The word "nothing" means this part does nothing.
+- Under compare, there are two things and then the test. The test word is one of `equal`, `not equal`, `less than`, `greater than`, `less than or equal`, or `greater than or equal`.
+- Under choose, there are three parts, split by a line of three dashes. The comparison, then the path when it holds, then the path when it does not. A part may be several steps.
+- Under repeat, the group comes first. The steps after it run once for each member.
+- Under current time, no line means the machine's clock. One line is the zone name.
+- Under run a command, the first line is the command. Each line after it is an argument. `environment` may follow the text.
+- Under environment, each line is the name of a value this run can see.
+- Under working directory, one line is the directory. From there on, a relative path is inside it. `.` is the directory the program was started in.
+- Under count, one line is the thing being counted.
+- Under math, two values come first, then the operator word. The ages here use `subtract`.
+- Under format a time, one line is a POSIX `strftime` format. It writes the step before it in that form.
+- A name indented under a search keeps each matching line.
+- The three dashes are the spelling. They are not tokens. They split the three parts of `choose`. One line of them also splits `replace text`, and one line of them separates the block from the delimiter under `split and join lines`. The join in this picture has no dashes.
+
+The real script compares ages in seconds: 36 hours is 129600, and 26 hours is 93600.
+This picture says the hours. One bad machine does not stop the rest. stop is not in the legend.
+
+legend
+
+1 choose
+2 repeat
+4 name a value
+5 compare
+6 hand back a result
+7 read a file
+8 write a file
+9 append
+11 find files by name
+13 search text
+15 split and join lines
+19 current time
+23 run a command
+24 environment
+25 working directory
+26 count
+37 format a time
+47 math
+
+tree
+
+25
+  .
+4
+  problems
+4
+  warnings
+4
+  pending
+19
+37
+  %Y-%m-%d %H:%M %Z
+4
+  stamp
+
+# Disks on angelwatch. A bad or warning line is a problem.
+# If the command fails and there was no such line, that is also a problem.
+# A failed command appends its text to the log.
+
+23
+  scripts/check-nas-disks.sh
+13
+  BAD
+  WARN
+  4
+    problems
+    angelwatch: the matching line
+1
+  5
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  1
+    5
+      matching lines
+      "0"
+      equal
+    ---
+    4
+      problems
+      angelwatch: disk check failed
+    ---
+    nothing
+1
+  5
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  9
+    discovery/morning-check.log
+    ----- angelwatch disk check -----
+    the command text
+    ----- end disk check -----
+
+# Package lists. hammerite first, then viktoria, then the gateway.
+# sudo -n is on the hammerite line and the gateway line. viktoria has none.
+
+2
+  hammerite sudo -n
+  viktoria
+  gateway sudo -n
+  23
+    ssh -F ssh/config
+    apt-get update
+    apt-get -s upgrade
+  1
+    13
+      HOUSECHECK_UPDATE_EXIT
+    ---
+    1
+      5
+        update exit
+        "0"
+        equal
+      ---
+      1
+        5
+          26
+            count of Inst lines
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        4
+          pending
+          host: N packages waiting
+      ---
+      1
+        5
+          26
+            count of Hit, Get, and Ign
+          "0"
+          equal
+        ---
+        4
+          problems
+          host: apt update failed
+        9
+          discovery/morning-check.log
+          the Err and E lines
+        ---
+        13
+          Err:
+          E: Failed to fetch
+        4
+          warnings
+          host: those repositories failed
+        9
+          discovery/morning-check.log
+          the Err and E lines
+        1
+          5
+            26
+              count of Inst lines
+            "0"
+            equal
+          ---
+          nothing
+          ---
+          4
+            pending
+            host: N packages waiting
+    ---
+    4
+      problems
+      host: apt update failed
+    9
+      discovery/morning-check.log
+      the last lines of the command
+
+# This PC. No remote update. The lists already on disk.
+
+23
+  apt-get -s upgrade
+11
+  /var/lib/apt/lists
+  *InRelease
+1
+  11
+    a newest InRelease file
+  ---
+  1
+    5
+      47
+        19
+        the newest file time
+        subtract
+      36 hours
+      greater than
+    ---
+    4
+      warnings
+      soulforge: package lists are older than 36h, so the count may be stale
+    ---
+    nothing
+  ---
+  4
+    warnings
+    soulforge: package lists are older than 36h, so the count may be stale
+1
+  5
+    26
+      count of Inst lines
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  4
+    pending
+    soulforge: N packages waiting (you install these)
+
+# Backup mirrors. Missing is a problem. Unreadable or older than 26 hours is a problem.
+# A fresh stamp adds no line.
+
+2
+  talisman-spare sudo -n cat /var/backups/talisman-mirror/STAMP
+  angelwatch cat /mnt/main/backups/talisman-mirror/STAMP
+  23
+    ssh -F ssh/config
+    the stamp command
+  1
+    5
+      command status
+      "0"
+      equal
+    ---
+    1
+      the time in the stamp was readable
+      ---
+      1
+        5
+          47
+            19
+            the time in the stamp
+            subtract
+          26 hours
+          greater than
+        ---
+        4
+          problems
+          label: talisman mirror is stale
+        ---
+        nothing
+      ---
+      4
+        problems
+        label: talisman mirror is stale
+    ---
+    4
+      problems
+      label: talisman mirror missing
+
+# Join the three lists into one block. Read last time's block.
+# Code 2 if any problem. Code 1 if any warning or anything waiting. Code 0 if empty.
+
+15
+  problems
+  warnings
+  pending
+4
+  current
+1
+  7
+    discovery/morning-check.state
+  ---
+  4
+    previous
+    the text that was read
+  ---
+  4
+    previous
+1
+  5
+    problems
+    empty
+    equal
+  ---
+  1
+    5
+      warnings
+      empty
+      equal
+    ---
+    1
+      5
+        pending
+        empty
+        equal
+      ---
+      4
+        code
+        "0"
+      ---
+      4
+        code
+        "1"
+    ---
+    4
+      code
+      "1"
+  ---
+  4
+    code
+    "2"
+
+# Code 0. Log it. If the last run was not quiet, say it is clear.
+# Write an empty state. Hand back 0.
+# Any other code is logged. The same block as last time does not notify.
+# A new block is saved, and the notification is urgent only for code 2.
+
+1
+  5
+    code
+    "0"
+    equal
+  ---
+  9
+    discovery/morning-check.log
+    ok
+  1
+    5
+      previous
+      empty
+      equal
+    ---
+    nothing
+    ---
+    23
+      notify-send
+      House check is clear
+      Pool, disks, and apt are quiet.
+      24
+        DISPLAY
+        XDG_RUNTIME_DIR
+        DBUS_SESSION_BUS_ADDRESS
+  8
+    discovery/morning-check.state
+  6
+    "0"
+  ---
+  9
+    discovery/morning-check.log
+    the code
+    the lines
+  1
+    5
+      current
+      previous
+      equal
+    ---
+    9
+      discovery/morning-check.log
+      unchanged, no notification
+    6
+      the code
+    ---
+    8
+      discovery/morning-check.state
+      current
+    1
+      5
+        code
+        "2"
+        equal
+      ---
+      23
+        notify-send
+        House check needs you
+        the lines
+        24
+          DISPLAY
+          XDG_RUNTIME_DIR
+          DBUS_SESSION_BUS_ADDRESS
+      ---
+      23
+        notify-send
+        House check warning
+        the lines
+        24
+          DISPLAY
+          XDG_RUNTIME_DIR
+          DBUS_SESSION_BUS_ADDRESS
+    1
+      the notification command failed
+      ---
+      9
+        discovery/morning-check.log
+        no desktop bus; notification not shown
+        notify-send failed
+      ---
+      nothing
+    6
+      the code

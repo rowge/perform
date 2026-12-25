@@ -1,0 +1,19 @@
+# An empty cleaned stem parks as video.
+
+watch a path
+  "1"
+  "/tmp/hold-empty-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-empty-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "case \"$1\" in */.video.mkv.incoming) printf 'new\n' > \"$2\" ;; *) exit 1 ;; esac"
+      "sh"
+      this item
+      "the finished file"

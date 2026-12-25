@@ -1,0 +1,11 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-hand-one-mark"
+hand back a result
+  last

@@ -1,0 +1,10 @@
+# A line of only spaces is a row.
+
+read a table
+  "/tmp/power-471-spaces.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

@@ -1,0 +1,6 @@
+# Delete a folder while it sits under how long something took.
+
+how long something took
+  move, copy, or delete
+    delete
+    "compiler/checks/timed-place/old-out"

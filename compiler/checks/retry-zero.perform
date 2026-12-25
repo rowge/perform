@@ -1,0 +1,7 @@
+# A count of 0 is not performed.
+
+retry a step
+  "0"
+  run a command
+    "/bin/echo"
+    "no"

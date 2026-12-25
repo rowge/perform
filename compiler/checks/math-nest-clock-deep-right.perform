@@ -1,0 +1,12 @@
+# Zero minus the clock is the negative of the seconds. The inner results are not written.
+
+math
+  "0"
+  math
+    math
+      current time
+      "0"
+      subtract
+    "0"
+    subtract
+  subtract

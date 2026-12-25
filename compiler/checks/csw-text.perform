@@ -1,0 +1,33 @@
+# A line that is not a whole number uses characters.
+
+find files by name
+  "compiler/checks/csw-place"
+  "*.nope"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    "0a"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

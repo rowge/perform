@@ -1,0 +1,18 @@
+# Count only the full substring, including the final word.
+
+run a command
+  "/bin/true"
+search text as found
+  "count office lines"
+choose
+  compare
+    "0"
+    count
+      from found
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

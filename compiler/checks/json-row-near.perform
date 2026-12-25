@@ -1,0 +1,9 @@
+# A repeat of each row whose work is not this one field stays quiet.
+
+read JSON
+  lines
+  "/tmp/json-474-near.json"
+repeat
+  last
+  hand back a result
+    "should-show"

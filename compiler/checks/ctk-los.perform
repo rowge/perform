@@ -1,0 +1,7 @@
+# One second after the clock, zone America/Los_Angeles.
+
+change a time
+  current time
+    "America/Los_Angeles"
+  add
+  "1 second"

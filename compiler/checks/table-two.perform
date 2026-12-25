@@ -1,0 +1,5 @@
+# Two lines.
+
+read a table
+  "compiler/checks/table-place/rows.csv"
+  "extra"

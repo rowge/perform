@@ -1,0 +1,8 @@
+# An answer is written once, even when the count is 3.
+
+retry a step
+  "3"
+  HTTP request
+    GET
+    "http://127.0.0.1:18765/ok"
+    "60"

@@ -1,0 +1,5 @@
+# Reads a JSON lines file whose second line is not one value.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-bad.json"

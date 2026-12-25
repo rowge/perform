@@ -1,0 +1,18 @@
+# Three steps stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-write-three"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-write-three-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-json-write-three-out.txt"
+  last

@@ -1,0 +1,5 @@
+# An append of no lines leaves the file alone.
+
+append
+  "log.txt"
+  the lines

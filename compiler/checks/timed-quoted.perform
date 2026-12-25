@@ -1,0 +1,7 @@
+# Quotes around a path are not part of the path.
+
+how long something took
+  move, copy, or delete
+    move
+    "compiler/checks/timed-place/quoted.txt"
+    "compiler/checks/timed-place/quoted-moved.txt"

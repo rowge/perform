@@ -1,0 +1,12 @@
+# rpw-two
+
+repeat
+  "one"
+  "two"
+  read a file
+    this item
+  replace text
+    in place
+    "old"
+    ---
+    "new"

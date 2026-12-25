@@ -1,0 +1,5 @@
+# The command may already be gone.
+
+start a command and leave it running
+  "/bin/false"
+stop a running command

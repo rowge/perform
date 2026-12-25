@@ -1,0 +1,6 @@
+# The smallest whole number divided by two.
+
+math
+  "-9223372036854775808"
+  "2"
+  divide

@@ -1,0 +1,10 @@
+# Two written member lines stay quiet.
+
+do several at once
+  "8"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "probe-eight-two-mark"

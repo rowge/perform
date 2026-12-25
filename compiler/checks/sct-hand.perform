@@ -1,0 +1,16 @@
+# A hand back of the command text stays the letters.
+
+program arguments
+  "-d"
+  yes or no as d
+choose
+  compare
+    d
+    "yes"
+    equal
+  ---
+  hand back a result
+    the command text
+  ---
+  fail with a short message
+    "no"

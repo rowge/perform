@@ -1,0 +1,4 @@
+# Multiple 'as' suffixes on a single header.
+
+hand back a result as a as b
+  "ok"

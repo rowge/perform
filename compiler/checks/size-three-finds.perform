@@ -1,0 +1,12 @@
+# Three finds by size. This page writes nothing and does not search.
+
+find files by size
+  "missing-size-dir"
+  larger than
+  "10 bytes"
+find files by size
+  smaller than
+  "100 bytes"
+find files by size
+  larger than
+  "0 bytes"

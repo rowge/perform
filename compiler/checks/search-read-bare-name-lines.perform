@@ -1,0 +1,12 @@
+# Two lines under the name are not this tree.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "kept-mark"
+  name a value
+    the_failure
+    "extra"
+read a file
+  "compiler/checks/read-file.txt"

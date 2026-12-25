@@ -1,0 +1,18 @@
+# Zero on the left is not greater than or equal to a count of one.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+choose
+  compare
+    "0"
+    count
+      "count of Inst lines"
+    greater than or equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

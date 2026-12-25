@@ -1,0 +1,18 @@
+# Two written member lines still write nothing.
+
+repeat
+  "one"
+  "two"
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

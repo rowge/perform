@@ -1,0 +1,9 @@
+# A word is not a count.
+
+retry a step
+  "hello"
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_SEARCH_MARK"
+    environment
+      PERFORM_SEARCH_MARK

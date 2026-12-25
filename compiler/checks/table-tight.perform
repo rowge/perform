@@ -1,0 +1,4 @@
+# The last row has no line break in the file.
+
+read a table
+  "compiler/checks/table-place/tight.csv"

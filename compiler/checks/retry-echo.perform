@@ -1,0 +1,6 @@
+# Runs echo once under retry.
+
+retry a step
+  run a command
+    "/bin/echo"
+    "ok;still one line"

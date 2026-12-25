@@ -1,0 +1,12 @@
+# One value written back, then JSON lines written back to that same kind of file.
+
+read JSON
+  "/tmp/json-472-state.json"
+write JSON
+  "/tmp/json-472-state.json"
+read JSON
+  lines
+  "/tmp/json-472-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-lines.json"

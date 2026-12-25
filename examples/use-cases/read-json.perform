@@ -1,0 +1,13 @@
+# Read one state file, the JSON text from ffprobe, and a delete list of one value per line.
+
+read JSON
+  "the state file"
+run a command
+  "ffprobe"
+  "-of"
+  "json"
+  "the video"
+read JSON
+read JSON
+  lines
+  "the delete list"

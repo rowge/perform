@@ -1,0 +1,11 @@
+# A command, then an append of the command text.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'one\ntwo\n'"
+append
+  "compiler/checks/hct-log"
+  "----- head -----"
+  last
+  "----- end -----"

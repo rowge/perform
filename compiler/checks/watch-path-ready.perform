@@ -1,0 +1,8 @@
+# A new file that keeps the same size is ready.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  write a file
+    "compiler/checks/watch-ready-mark"
+    "changed"

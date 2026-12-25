@@ -1,0 +1,8 @@
+# The named line is HOME. The mark was not named.
+
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_SEARCH_MARK"
+    environment
+      HOME

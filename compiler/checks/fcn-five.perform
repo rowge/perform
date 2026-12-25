@@ -1,0 +1,18 @@
+# Five steps with no name still replace and retry.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fcn-place/five-FAIL.txt"
+search text
+  "FAIL"
+read a file
+  "compiler/checks/fcn-place/five-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/echo"
+    "again"

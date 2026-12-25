@@ -1,0 +1,4 @@
+# Read the words of a small PDF.
+
+read the text of a PDF
+  "compiler/checks/hello.pdf"

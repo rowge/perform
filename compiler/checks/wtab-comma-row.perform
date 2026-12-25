@@ -1,0 +1,6 @@
+# Two cells for the quoted name.
+
+write a table
+  "compiler/checks/write-place/comma.csv"
+  "1"
+  "2"

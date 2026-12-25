@@ -1,0 +1,16 @@
+# Leading zeros are the whole number seven.
+
+choose
+  compare
+    "007"
+    math
+      "3"
+      "4"
+      add
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

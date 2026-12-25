@@ -1,0 +1,6 @@
+# One minute taken off sixty seconds.
+
+change a time
+  "60"
+  subtract
+  "1 minute"

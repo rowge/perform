@@ -1,0 +1,25 @@
+# The nested morning-check chooses stay quiet.
+
+choose
+  compare
+    "problems"
+    "empty"
+    equal
+  ---
+  choose
+    compare
+      "warnings"
+      "empty"
+      equal
+    ---
+    name a value
+      code
+      "0"
+    ---
+    name a value
+      code
+      "1"
+  ---
+  name a value
+    code
+    "2"

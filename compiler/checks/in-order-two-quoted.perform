@@ -1,0 +1,9 @@
+# The two commands run in order. Quotes are not part of the paths.
+
+do several in order and stop at the first failure
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-one"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-two"

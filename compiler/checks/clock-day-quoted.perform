@@ -1,0 +1,6 @@
+# A quoted daily schedule still waits for 07:00.
+
+clock
+  every day at 07:00
+  hand back a result
+    "morning"

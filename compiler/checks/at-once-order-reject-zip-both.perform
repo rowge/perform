@@ -1,0 +1,21 @@
+# Both members stop and the hand back reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-zip-both-folder && echo packed > compiler/checks/at-once-order-reject-zip-both-folder"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-both-folder"
+        "compiler/checks/at-once-order-reject-zip-both-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-both-mark"
+hand back a result
+  last

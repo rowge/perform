@@ -1,0 +1,7 @@
+# A count of 0 does not append.
+
+retry a step
+  "0"
+  append
+    "compiler/checks/retry-append-zero-out.txt"
+    "kept line"

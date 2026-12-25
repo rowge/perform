@@ -1,0 +1,6 @@
+# Pack the boot folder into one archive.
+
+zip and unzip
+  zip
+  "the boot folder"
+  "the archive"

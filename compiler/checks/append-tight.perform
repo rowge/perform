@@ -1,0 +1,8 @@
+# No line break is inserted before the added line.
+
+name a value
+  problems
+  "more"
+append
+  "compiler/checks/append-tight-out.txt"
+  problems

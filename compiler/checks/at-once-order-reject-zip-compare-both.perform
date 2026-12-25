@@ -1,0 +1,30 @@
+# Both members stop and the compare reads an empty line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-zip-compare-both-folder && echo packed > compiler/checks/at-once-order-reject-zip-compare-both-folder"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-compare-both-folder"
+        "compiler/checks/at-once-order-reject-zip-compare-both-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-compare-both-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

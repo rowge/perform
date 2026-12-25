@@ -1,0 +1,4 @@
+# A command that can be started stays outside this piece.
+
+raise privileges
+  "/bin/true"

@@ -1,0 +1,5 @@
+# Malformed label line without a quoted string.
+
+search text
+  "ok"
+  label

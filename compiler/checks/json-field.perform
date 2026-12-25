@@ -1,0 +1,6 @@
+# Reads one JSON file, then takes the library field.
+
+read JSON
+  "compiler/checks/json-place/one.json"
+get one field
+  "library"

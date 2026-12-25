@@ -1,0 +1,6 @@
+# A missing command does not reach the failure.
+
+raise privileges
+  "/no/such/perform-raise"
+fail with a short message
+  the command text

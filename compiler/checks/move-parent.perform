@@ -1,0 +1,6 @@
+# The folder for the new path is not there.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/plain-parent.txt"
+  "compiler/checks/move-place/missing-dir/out.txt"

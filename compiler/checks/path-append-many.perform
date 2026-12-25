@@ -1,0 +1,11 @@
+# Use the literal path when the saved value has two lines.
+
+name a value
+  path_append_many_out_txt
+  "one"
+name a value
+  path_append_many_out_txt
+  "two"
+append
+  "compiler/checks/path-append-many-out.txt"
+  "tail"

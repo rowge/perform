@@ -1,0 +1,6 @@
+# The folder is not there.
+
+write a table
+  columns
+  "compiler/checks/write-no-dir/out.csv"
+  "a"

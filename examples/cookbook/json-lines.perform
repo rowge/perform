@@ -1,0 +1,13 @@
+read JSON as records
+  lines
+  "input.jsonl"
+write JSON as saved
+  from records
+  lines
+  "output.jsonl"
+repeat
+  records
+  get one field
+    "name"
+  hand back a result
+    last

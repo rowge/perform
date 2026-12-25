@@ -1,0 +1,8 @@
+# listen for HTTP has a method other than GET or POST. Piece 5 rejects this.
+
+listen for HTTP
+  "8080"
+  "PUT"
+  "/health"
+  hand back a result
+    "{\"ok\": true}"

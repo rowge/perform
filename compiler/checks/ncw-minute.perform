@@ -1,0 +1,10 @@
+# One minute before 2020-01-01 15:04 UTC, then one day later.
+
+change a time
+  change a time
+    read a written time
+      "2020-01-01 15:04"
+    subtract
+    "1 minute"
+  add
+  "1 day"

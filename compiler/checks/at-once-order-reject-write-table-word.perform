@@ -1,0 +1,19 @@
+# A word stays unperformed.
+
+do several at once
+  "one"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-word-file"
+        "library"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-table-word-mark"
+hand back a result
+  last

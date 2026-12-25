@@ -1,0 +1,13 @@
+# Three seconds after the second before the epoch.
+
+change a time
+  change a time
+    change a time
+      read a written time
+        "1969-12-31 23:59:59"
+      add
+      "1 second"
+    add
+    "1 second"
+  add
+  "1 second"

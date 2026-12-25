@@ -1,0 +1,13 @@
+# D292. Outside a file search the second change must reject this text at runtime.
+
+name a value
+  invalid_time
+  "the newest file time"
+change a time
+  current time
+  subtract
+  "36 hours"
+change a time
+  invalid_time
+  add
+  "1 day"

@@ -1,0 +1,20 @@
+# The search text and the old text can differ.
+
+find files by name
+  "compiler/checks/chw-diff"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "Redis"
+    ---
+    replace text
+      in place
+      "the auth handler"
+      ---
+      "wrapped"
+    ---
+    nothing

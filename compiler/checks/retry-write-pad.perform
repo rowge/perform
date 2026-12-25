@@ -1,0 +1,7 @@
+# A leading zero on the count is still that count.
+
+retry a step
+  "03"
+  write a file
+    "compiler/checks/retry-write-pad-out.txt"
+    "kept line"

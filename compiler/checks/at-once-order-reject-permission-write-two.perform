@@ -1,0 +1,19 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-write-two"
+        others can read
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-permission-write-two-mark"
+write a file
+  "compiler/checks/at-once-order-reject-permission-write-two-out.txt"
+  last

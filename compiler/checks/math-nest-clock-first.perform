@@ -1,0 +1,9 @@
+# The left value is not a whole number. The clock is not read.
+
+math
+  "hello"
+  math
+    current time
+    "0"
+    subtract
+  add

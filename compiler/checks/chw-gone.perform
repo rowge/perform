@@ -1,0 +1,20 @@
+# A name that cannot be read is rejected.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "compiler/checks/chw-no-file"
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

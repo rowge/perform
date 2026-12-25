@@ -1,0 +1,22 @@
+# A write a file before the working directory stays unperformed.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-before-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  write a file
+    "note"
+    "hello"
+  working directory
+    "compiler/checks/in-order-choose-write-before-place"

@@ -1,0 +1,10 @@
+# Three written times, then a format. The format stays quiet.
+
+read a written time
+  "2020-01-01"
+read a written time
+  "2020-01-01 15:04"
+read a written time
+  "2020-01-01 15:04:05"
+format a time
+  "%Y-%m-%d"

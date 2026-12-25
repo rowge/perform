@@ -1,0 +1,10 @@
+# A change, a format, and then another step. This still writes nothing.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+hand back a result
+  "kept"

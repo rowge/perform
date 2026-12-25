@@ -1,0 +1,15 @@
+# A format after a three-deep nest whose innermost time is current time, in UTC.
+
+change a time
+  change a time
+    change a time
+      current time
+        "UTC"
+      add
+      "1 second"
+    subtract
+    "1 second"
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

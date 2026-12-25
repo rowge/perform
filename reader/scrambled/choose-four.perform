@@ -1,0 +1,14 @@
+# A choose with four parts.
+
+choose
+  hand back a result
+    "a"
+  ---
+  hand back a result
+    "b"
+  ---
+  hand back a result
+    "c"
+  ---
+  hand back a result
+    "d"

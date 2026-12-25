@@ -1,0 +1,4 @@
+# The digest of a file longer than one block.
+
+hash
+  "compiler/checks/hash-long.txt"

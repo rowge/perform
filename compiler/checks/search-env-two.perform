@@ -1,0 +1,12 @@
+# Two texts. The search keeps the line that matches.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "alpha kept-mark"
+  "beta"
+  environment
+    HOME
+search text
+  "FAIL"
+  "kept-mark"

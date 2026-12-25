@@ -1,0 +1,7 @@
+# Two lines under the hand back stay unperformed.
+
+clock
+  every 1 second
+  hand back a result
+    "morning"
+    "later"

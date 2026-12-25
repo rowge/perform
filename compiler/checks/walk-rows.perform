@@ -1,0 +1,9 @@
+# the rows stays unread.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  the rows
+  hand back a result
+    this item

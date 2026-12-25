@@ -1,0 +1,14 @@
+# Send one message.
+
+name a value
+  the_password
+  "stored"
+send mail
+  "the mail server"
+  "the sender"
+  "the recipient"
+  "the subject"
+  the_password
+  ---
+  "The account is ready."
+  "The invite is in this message."

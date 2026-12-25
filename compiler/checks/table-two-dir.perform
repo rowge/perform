@@ -1,0 +1,9 @@
+# A directory is not a table. The row does not run.
+
+write a table
+  columns
+  "/tmp"
+  "a"
+write a table
+  "/tmp"
+  "b"

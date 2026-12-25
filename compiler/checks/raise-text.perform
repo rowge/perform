@@ -1,0 +1,6 @@
+# A failure reads the raised command's words.
+
+raise privileges
+  "/bin/true"
+fail with a short message
+  the command text

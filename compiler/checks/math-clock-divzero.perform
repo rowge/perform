@@ -1,0 +1,6 @@
+# Dividing the clock by zero is rejected.
+
+math
+  current time
+  "0"
+  divide

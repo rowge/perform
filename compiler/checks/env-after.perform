@@ -1,0 +1,9 @@
+# A later step means this is not the whole command.
+
+run a command
+  "/usr/bin/printenv"
+  "HOME"
+  environment
+    HOME
+hand back a result
+  "later"

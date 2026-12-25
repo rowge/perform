@@ -1,0 +1,10 @@
+# Two percent signs are one percent sign. The append copies that percent.
+
+current time
+format a time
+  "%%"
+name a value
+  stamp
+append
+  "compiler/checks/append-held-out.txt"
+  stamp

@@ -1,0 +1,6 @@
+# A command that writes nothing counts zero.
+
+run a command
+  "/bin/true"
+count
+  "count of Inst lines"

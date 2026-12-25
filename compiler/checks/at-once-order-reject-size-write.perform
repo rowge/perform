@@ -1,0 +1,22 @@
+# One member looks for a large file and the file keeps one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-size-write-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-size-write-place"
+      find files by size
+        "compiler/checks/at-once-order-reject-size-write-place"
+        larger than
+        "20 KB"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-size-write.txt"
+  last

@@ -1,0 +1,6 @@
+# Copy one file and leave the original.
+
+move, copy, or delete
+  copy
+  "compiler/checks/move-place/song.txt"
+  "compiler/checks/move-place/song-copy.txt"

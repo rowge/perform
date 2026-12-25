@@ -1,0 +1,27 @@
+# A nearby line is folded before the members run.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      random token
+        "1"
+        "ab"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-token-compare-near-mark"
+choose
+  compare
+    "see the results"
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

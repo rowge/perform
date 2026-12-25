@@ -1,0 +1,11 @@
+# The path and the text are lines held under names.
+
+name a value
+  place
+  "compiler/checks/path-text-out.txt"
+name a value
+  problems
+  "disk failed"
+write a file
+  place
+  problems

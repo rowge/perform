@@ -1,0 +1,9 @@
+# Three finds by permission. This page writes nothing and does not search.
+
+find files by permission
+  "missing-perm-dir"
+  others can write
+find files by permission
+  owner can read
+find files by permission
+  others can read

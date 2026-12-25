@@ -1,0 +1,20 @@
+# Both members stop and the hand back reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-config-both-file && mkdir compiler/checks/at-once-order-reject-config-both-file"
+      read a config file
+        "compiler/checks/at-once-order-reject-config-both-file"
+        "port"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-config-both-mark"
+hand back a result
+  last

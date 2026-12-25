@@ -1,0 +1,11 @@
+# Environment under the first start, then a start and a stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+start a command and leave it running
+  "/bin/sleep"
+  "40"
+stop a running command

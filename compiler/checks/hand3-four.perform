@@ -1,0 +1,28 @@
+# Four text pairs, then a hand back. This still writes nothing.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"
+hand back a result
+  "kept"

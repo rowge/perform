@@ -1,0 +1,9 @@
+# rpw-hand
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item

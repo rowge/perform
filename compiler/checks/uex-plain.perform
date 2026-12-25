@@ -1,0 +1,15 @@
+# A hold path with no compare still runs.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "HOUSECHECK_UPDATE_EXIT 0"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  hand back a result
+    "hit"
+  ---
+  hand back a result
+    "miss"

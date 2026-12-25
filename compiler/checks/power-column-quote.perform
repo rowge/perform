@@ -1,0 +1,10 @@
+# A comma and a quote stay in the cell.
+
+read a table
+  "/tmp/power-471-quote.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

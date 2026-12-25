@@ -1,0 +1,19 @@
+# A finished command that writes nothing takes the other path.
+
+run a command
+  "/bin/false"
+  environment
+    HOME
+search text
+  "ran"
+choose
+  compare
+    count
+      "count of ran lines"
+    "1"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

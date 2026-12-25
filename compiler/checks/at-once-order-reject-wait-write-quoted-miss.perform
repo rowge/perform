@@ -1,0 +1,18 @@
+# Quotes around a word are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        "later"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-wait-write-quoted-miss-mark"
+write a file
+  "compiler/checks/at-once-order-reject-wait-write-quoted-miss.txt"
+  last

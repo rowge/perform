@@ -1,0 +1,16 @@
+# A short value word is not a finished command.
+
+program arguments
+  "-c"
+  value as c
+choose
+  compare
+    c
+    "red"
+    equal
+  ---
+  fail with a short message
+    the command text
+  ---
+  hand back a result
+    "empty"

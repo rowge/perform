@@ -1,0 +1,11 @@
+# Move each ready file to one written path.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-move-dst"

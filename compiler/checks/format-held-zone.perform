@@ -1,0 +1,9 @@
+# The zone is the one line held under place.
+
+name a value
+  place
+  "UTC"
+current time
+  place
+format a time
+  "%Y"

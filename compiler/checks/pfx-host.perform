@@ -1,0 +1,10 @@
+# Two members replace host: at the start.
+
+repeat
+  "one"
+  "two"
+  name a value
+    problems
+    "host: apt update failed"
+hand back a result
+  "problems"

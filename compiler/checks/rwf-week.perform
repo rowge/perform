@@ -1,0 +1,9 @@
+# The span uses a unit the checker cannot read.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 week"
+format a time
+  "%Y"

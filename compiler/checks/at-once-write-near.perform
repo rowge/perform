@@ -1,0 +1,13 @@
+# A line that is not exactly the results stays the letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/echo"
+      "ok"
+write a file
+  "compiler/checks/at-once-write-near.txt"
+  "see the results"

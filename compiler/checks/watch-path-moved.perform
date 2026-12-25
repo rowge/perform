@@ -1,0 +1,22 @@
+# Pass each cleaned path to the command as the moved file.
+
+watch a path
+  "1"
+  "compiler/checks/watch-moved-box"
+  repeat
+    last
+    move, copy, or delete as moved
+      move
+      this item
+      the folder
+      "compiler/checks/watch-moved-dir"
+    repeat
+      moved
+      run a command
+        "/bin/sh"
+        "-c"
+        "printf '%s\n%s\n%s\n' \"$1\" \"$2\" \"$3\" >> compiler/checks/watch-moved-log"
+        "sh"
+        this item
+        "the library file"
+        "the mp4"

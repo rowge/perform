@@ -1,0 +1,6 @@
+# A space is not part of the count.
+
+change a time
+  " 1"
+  add
+  "1 second"

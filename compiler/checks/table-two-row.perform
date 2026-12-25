@@ -1,0 +1,7 @@
+# One row, when the names are already there.
+
+write a table
+  "/tmp/table-470-row.csv"
+  "the library"
+  "the path"
+  "the ext"

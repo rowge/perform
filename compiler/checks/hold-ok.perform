@@ -1,0 +1,19 @@
+# A finished command reads the hidden file and writes the clean name.
+
+watch a path
+  "1"
+  "/tmp/hold-ok-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-ok-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "case \"$1\" in */.clip.mkv.incoming) printf 'new\n' > \"$2\" ;; *) exit 1 ;; esac"
+      "sh"
+      this item
+      "the finished file"

@@ -1,0 +1,3148 @@
+{
+ "A-008": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-013": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-014": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-017": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-054": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-055": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-058": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-061": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-062": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-074": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-075": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-095": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-096": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-105": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-143": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-144": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-154": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-156": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-157": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-158": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-172": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-015": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "A-037": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/a.txt",
+    "1\n"
+   ],
+   [
+    "file",
+    "d/b.txt",
+    "2\n"
+   ]
+  ]
+ },
+ "A-038": {
+  "actions": [
+   [
+    "dir",
+    "empty"
+   ]
+  ]
+ },
+ "A-041": {
+  "actions": [
+   [
+    "file",
+    "a.txt",
+    "A\n"
+   ],
+   [
+    "file",
+    "c.txt",
+    "C\n"
+   ]
+  ]
+ },
+ "A-059": {
+  "actions": [
+   [
+    "file",
+    "f",
+    "literal\n"
+   ],
+   [
+    "file",
+    "a",
+    "wrong\n"
+   ],
+   [
+    "file",
+    "b",
+    "wrong\n"
+   ]
+  ]
+ },
+ "A-077": {
+  "actions": [
+   [
+    "file",
+    "five.txt",
+    "5"
+   ]
+  ]
+ },
+ "A-094": {
+  "actions": [
+   [
+    "file",
+    "nonl.txt",
+    "abc"
+   ]
+  ]
+ },
+ "A-097": {
+  "actions": [
+   [
+    "file",
+    "nonl.txt",
+    "abc"
+   ]
+  ]
+ },
+ "A-112": {
+  "actions": [
+   [
+    "file",
+    "nonl.txt",
+    "abc"
+   ]
+  ]
+ },
+ "A-098": {
+  "actions": [
+   [
+    "file",
+    "empty.txt",
+    ""
+   ]
+  ]
+ },
+ "A-100": {
+  "actions": [
+   [
+    "dir",
+    "adir"
+   ]
+  ]
+ },
+ "A-104": {
+  "actions": [
+   [
+    "file",
+    "my notes.txt",
+    "spaced\n"
+   ]
+  ]
+ },
+ "A-109": {
+  "actions": [
+   [
+    "file",
+    "out.txt",
+    "old\n"
+   ]
+  ]
+ },
+ "A-110": {
+  "actions": [
+   [
+    "file",
+    "out.txt",
+    "old content that is longer\n"
+   ]
+  ]
+ },
+ "A-118": {
+  "actions": [
+   [
+    "file",
+    "extra.txt",
+    "alpha\n"
+   ]
+  ]
+ },
+ "A-119": {
+  "actions": [
+   [
+    "file",
+    "log.txt",
+    "start\n"
+   ]
+  ]
+ },
+ "A-120": {
+  "actions": [
+   [
+    "file",
+    "log.txt",
+    ""
+   ]
+  ]
+ },
+ "A-121": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ],
+   [
+    "file",
+    "log.txt",
+    "head\n"
+   ]
+  ]
+ },
+ "A-124": {
+  "actions": [
+   [
+    "file",
+    "log.txt",
+    "a\n"
+   ]
+  ]
+ },
+ "A-125": {
+  "actions": [
+   [
+    "dir",
+    "listed"
+   ],
+   [
+    "file",
+    "listed/a",
+    ""
+   ],
+   [
+    "file",
+    "listed/b",
+    ""
+   ]
+  ]
+ },
+ "A-126": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/.hidden",
+    ""
+   ],
+   [
+    "file",
+    "d/B",
+    ""
+   ],
+   [
+    "file",
+    "d/a",
+    ""
+   ],
+   [
+    "dir",
+    "d/sub"
+   ]
+  ]
+ },
+ "A-127": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/10",
+    ""
+   ],
+   [
+    "file",
+    "d/9",
+    ""
+   ],
+   [
+    "file",
+    "d/Z",
+    ""
+   ],
+   [
+    "file",
+    "d/a",
+    ""
+   ]
+  ]
+ },
+ "A-128": {
+  "actions": [
+   [
+    "dir",
+    "d/real"
+   ],
+   [
+    "file",
+    "d/real/inside",
+    ""
+   ],
+   [
+    "symlink",
+    "d/lnk",
+    "real"
+   ]
+  ]
+ },
+ "A-130": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/a.txt",
+    ""
+   ],
+   [
+    "file",
+    "d/b.txt",
+    ""
+   ],
+   [
+    "file",
+    "d/c.log",
+    ""
+   ]
+  ]
+ },
+ "A-131": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/a",
+    ""
+   ],
+   [
+    "file",
+    "d/b",
+    ""
+   ],
+   [
+    "file",
+    "d/c",
+    ""
+   ]
+  ]
+ },
+ "A-132": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/x",
+    ""
+   ],
+   [
+    "file",
+    "d/y",
+    ""
+   ]
+  ]
+ },
+ "A-134": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/other.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    ""
+   ]
+  ]
+ },
+ "A-135": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/auth",
+    ""
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/xauth",
+    ""
+   ]
+  ]
+ },
+ "A-136": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/auth.txt.bak",
+    ""
+   ]
+  ]
+ },
+ "A-137": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    ""
+   ]
+  ]
+ },
+ "A-139": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/b.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/a.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/C.txt",
+    ""
+   ]
+  ]
+ },
+ "A-140": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    ""
+   ],
+   [
+    "file",
+    "found/oauth.md",
+    ""
+   ],
+   [
+    "file",
+    "found/other.txt",
+    ""
+   ]
+  ]
+ },
+ "A-141": {
+  "actions": [
+   [
+    "file",
+    "auth-one-marker.txt",
+    ""
+   ]
+  ]
+ },
+ "A-145": {
+  "actions": [
+   [
+    "file",
+    "a.txt",
+    "moved\n"
+   ]
+  ]
+ },
+ "A-146": {
+  "actions": [
+   [
+    "dir",
+    "src"
+   ],
+   [
+    "file",
+    "src/inner.txt",
+    ""
+   ]
+  ]
+ },
+ "A-147": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ],
+   [
+    "file",
+    "d/x.txt",
+    ""
+   ],
+   [
+    "file",
+    "d/y.txt",
+    ""
+   ]
+  ]
+ },
+ "A-148": {
+  "actions": [
+   [
+    "dir",
+    "p/d"
+   ],
+   [
+    "file",
+    "p/keep.txt",
+    ""
+   ],
+   [
+    "file",
+    "p/d/x.txt",
+    "x\n"
+   ]
+  ]
+ },
+ "A-149": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ],
+   [
+    "file",
+    "copied.txt",
+    "old\n"
+   ]
+  ]
+ },
+ "A-160": {
+  "actions": [
+   [
+    "file",
+    "swap.txt",
+    "keep this\n"
+   ]
+  ]
+ },
+ "A-161": {
+  "actions": [
+   [
+    "file",
+    "swap.txt",
+    "keep this\n"
+   ]
+  ]
+ },
+ "A-163": {
+  "actions": [
+   [
+    "file",
+    "lines.txt",
+    "one\ntwo\nthree\n"
+   ]
+  ]
+ },
+ "A-164": {
+  "actions": [
+   [
+    "file",
+    "lines.txt",
+    "one\ntwo\nthree\n"
+   ]
+  ]
+ },
+ "A-168": {
+  "actions": [
+   [
+    "file",
+    "ro.txt",
+    "keep this\n"
+   ],
+   [
+    "chmod",
+    "ro.txt",
+    "0444"
+   ]
+  ]
+ },
+ "A-184": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "A-194": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "A-195": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "A-197": {
+  "actions": [
+   [
+    "file",
+    "rows.jsonl",
+    "{\"id\":1}\n{\"id\":2}\n"
+   ]
+  ]
+ },
+ "A-185": {
+  "actions": [
+   [
+    "file",
+    "compact.json",
+    "{\"a\":1}"
+   ]
+  ]
+ },
+ "A-186": {
+  "actions": [
+   [
+    "file",
+    "pretty.json",
+    "{\n  \"a\": \"b\"\n}\n"
+   ]
+  ]
+ },
+ "A-188": {
+  "actions": [
+   [
+    "file",
+    "rows.jsonl",
+    "{\"id\":1}\n{\"id\":2}\n"
+   ]
+  ]
+ },
+ "A-189": {
+  "actions": [
+   [
+    "file",
+    "bad.json",
+    "{not json\n"
+   ]
+  ]
+ },
+ "A-192": {
+  "actions": [
+   [
+    "file",
+    "bad.json",
+    "{not json\n"
+   ]
+  ]
+ },
+ "A-190": {
+  "actions": [
+   [
+    "file",
+    "two.json",
+    "{}\n{}\n"
+   ]
+  ]
+ },
+ "A-196": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ],
+   [
+    "file",
+    "out.json",
+    "{\"old\":\"a value that is much longer than the new one\"}\n"
+   ]
+  ]
+ },
+ "A-198": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "A-199": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-001": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-005": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-006": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-007": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-008": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-011": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-012": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-013": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-015": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"ada\"}\n"
+   ]
+  ]
+ },
+ "B-002": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"n\":5}\n"
+   ]
+  ]
+ },
+ "B-003": {
+  "actions": [
+   [
+    "file",
+    "probe.json",
+    "{\"format\":{\"format_name\":\"mov,mp4\",\"duration\":\"12.5\"}}\n"
+   ]
+  ]
+ },
+ "B-004": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\n  \"name\": \"ada\",\n  \"age\": 36\n}\n"
+   ]
+  ]
+ },
+ "B-009": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"name\":\"\"}\n"
+   ]
+  ]
+ },
+ "B-010": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"ok\":\"no\"}\n"
+   ]
+  ]
+ },
+ "B-014": {
+  "actions": [
+   [
+    "file",
+    "row.json",
+    "{\"msg\":\"a\\\"b\"}\n"
+   ]
+  ]
+ },
+ "B-037": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "B-061": {
+  "actions": [
+   [
+    "dir",
+    "www"
+   ],
+   [
+    "file",
+    "www/hello.txt",
+    "hi\n"
+   ],
+   [
+    "server",
+    18080,
+    "www"
+   ]
+  ]
+ },
+ "B-062": {
+  "actions": [
+   [
+    "dir",
+    "www"
+   ],
+   [
+    "file",
+    "www/hello.txt",
+    "hi\n"
+   ],
+   [
+    "server",
+    18080,
+    "www"
+   ]
+  ]
+ },
+ "B-063": {
+  "actions": [
+   [
+    "dir",
+    "www"
+   ],
+   [
+    "file",
+    "www/hello.txt",
+    "hi\n"
+   ],
+   [
+    "server",
+    18080,
+    "www"
+   ]
+  ]
+ },
+ "B-064": {
+  "actions": [
+   [
+    "dir",
+    "www"
+   ],
+   [
+    "file",
+    "www/hello.txt",
+    "hi\n"
+   ],
+   [
+    "server",
+    18080,
+    "www"
+   ],
+   [
+    "file",
+    "body.json",
+    "{\"a\":1}\n"
+   ]
+  ]
+ },
+ "B-065": {
+  "actions": [
+   [
+    "dir",
+    "www"
+   ],
+   [
+    "file",
+    "www/hello.txt",
+    "hi\n"
+   ],
+   [
+    "server",
+    18080,
+    "www"
+   ]
+  ]
+ },
+ "B-087": {
+  "actions": [
+   [
+    "env",
+    "MARK",
+    "green"
+   ]
+  ]
+ },
+ "B-093": {
+  "actions": [
+   [
+    "env",
+    "OTHER",
+    "keep"
+   ]
+  ]
+ },
+ "B-098": {
+  "actions": [
+   [
+    "dir",
+    "sub"
+   ],
+   [
+    "file",
+    "sub/f.txt",
+    "x\n"
+   ]
+  ]
+ },
+ "B-102": {
+  "actions": [
+   [
+    "dir",
+    "sub"
+   ],
+   [
+    "file",
+    "sub/f.txt",
+    "x\n"
+   ]
+  ]
+ },
+ "B-099": {
+  "actions": [
+   [
+    "file",
+    "top.txt",
+    "top\n"
+   ],
+   [
+    "dir",
+    "sub"
+   ],
+   [
+    "file",
+    "sub/in-sub.txt",
+    "sub\n"
+   ]
+  ]
+ },
+ "B-101": {
+  "actions": [
+   [
+    "file",
+    "plain.txt",
+    "x\n"
+   ]
+  ]
+ },
+ "B-103": {
+  "actions": [
+   [
+    "dir",
+    "sub"
+   ],
+   [
+    "dir",
+    "other"
+   ]
+  ]
+ },
+ "B-105": {
+  "actions": [
+   [
+    "dir",
+    "sub"
+   ]
+  ]
+ },
+ "B-107": {
+  "actions": [
+   [
+    "dir",
+    "sub"
+   ]
+  ]
+ },
+ "B-106": {
+  "actions": [
+   [
+    "file",
+    "top.txt",
+    "top\n"
+   ]
+  ]
+ },
+ "B-108": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "B-109": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "B-111": {
+  "actions": [
+   [
+    "file",
+    "apt.log",
+    "Hit:1 main\nGet:2 extra\nIgn:3 old\nErr:4 bad\nHit Get both\n"
+   ]
+  ]
+ },
+ "B-113": {
+  "actions": [
+   [
+    "file",
+    "tail.txt",
+    "keep a\nkeep b"
+   ]
+  ]
+ },
+ "B-114": {
+  "actions": [
+   [
+    "file",
+    "other.txt",
+    "see note.txt\nnothing\n"
+   ],
+   [
+    "file",
+    "note.txt",
+    "a\nb\nc\n"
+   ]
+  ]
+ },
+ "B-115": {
+  "actions": [
+   [
+    "dir",
+    "logs"
+   ],
+   [
+    "file",
+    "logs/a.log",
+    ""
+   ],
+   [
+    "file",
+    "logs/b.log",
+    ""
+   ],
+   [
+    "file",
+    "logs/c.txt",
+    ""
+   ]
+  ]
+ },
+ "B-116": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\nkeep that\n"
+   ]
+  ]
+ },
+ "B-163": {
+  "actions": [
+   [
+    "file",
+    "a.txt",
+    "A\n"
+   ],
+   [
+    "file",
+    "c.txt",
+    "C\n"
+   ]
+  ]
+ },
+ "B-183": {
+  "actions": [
+   [
+    "file",
+    "a.txt",
+    "A\n"
+   ],
+   [
+    "file",
+    "c.txt",
+    "C\n"
+   ]
+  ]
+ },
+ "B-186": {
+  "actions": [
+   [
+    "dir",
+    "inbox"
+   ]
+  ],
+  "special": "watch",
+  "create": [
+   [
+    "inbox/new.txt",
+    "hello\n"
+   ]
+  ],
+  "wait": 8
+ },
+ "B-187": {
+  "actions": [
+   [
+    "dir",
+    "inbox"
+   ],
+   [
+    "file",
+    "inbox/old.txt",
+    "x\n"
+   ]
+  ],
+  "special": "watch",
+  "create": [
+   [
+    "inbox/b.txt",
+    "b\n"
+   ]
+  ],
+  "wait": 8
+ },
+ "B-189": {
+  "actions": [
+   [
+    "dir",
+    "inbox"
+   ]
+  ]
+ },
+ "B-205": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\n"
+   ]
+  ]
+ },
+ "B-215": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\n"
+   ]
+  ]
+ },
+ "B-216": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\n"
+   ]
+  ]
+ },
+ "B-206": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\n"
+   ]
+  ]
+ },
+ "B-207": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\n\nada,1\n\nbob,2\n"
+   ]
+  ]
+ },
+ "B-210": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\nbob,2\n"
+   ]
+  ]
+ },
+ "B-211": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\nbob,2\n"
+   ]
+  ]
+ },
+ "B-214": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\nada,2\nbob,3\n"
+   ]
+  ]
+ },
+ "B-212": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n,note\nada,1\n"
+   ]
+  ]
+ },
+ "B-213": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,note\n\"a,b\",x\n"
+   ]
+  ]
+ },
+ "C-001": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\n"
+   ]
+  ]
+ },
+ "C-002": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\nada,1\n"
+   ]
+  ]
+ },
+ "C-003": {
+  "actions": [
+   [
+    "file",
+    "out.csv",
+    "old\nstuff\n"
+   ]
+  ]
+ },
+ "C-005": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\n"
+   ]
+  ]
+ },
+ "C-006": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\n"
+   ]
+  ]
+ },
+ "C-008": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name,n\n"
+   ]
+  ]
+ },
+ "C-007": {
+  "actions": [
+   [
+    "file",
+    "rows.csv",
+    "name\n"
+   ],
+   [
+    "file",
+    "q.yaml",
+    "q: say \"hi\"\n"
+   ]
+  ]
+ },
+ "C-014": {
+  "actions": [
+   [
+    "file",
+    "log.csv",
+    "name\n"
+   ]
+  ]
+ },
+ "C-016": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-020": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-027": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-028": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-031": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-032": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: blue\n"
+   ]
+  ]
+ },
+ "C-017": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "# settings\nsize: big\ncolor: \"blue\" # the sky\n"
+   ]
+  ]
+ },
+ "C-018": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "port: 8080\n"
+   ]
+  ]
+ },
+ "C-021": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color: \"\"\n"
+   ]
+  ]
+ },
+ "C-022": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "color:\nsize: big\n"
+   ]
+  ]
+ },
+ "C-023": {
+  "actions": [
+   [
+    "file",
+    "list.yaml",
+    "- a\n- b\n"
+   ]
+  ]
+ },
+ "C-024": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "db:\n  host: x\n"
+   ]
+  ]
+ },
+ "C-026": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "db:\n  host: x\n"
+   ]
+  ]
+ },
+ "C-025": {
+  "actions": [
+   [
+    "file",
+    "app.yaml",
+    "tags: [a, b]\n"
+   ]
+  ]
+ },
+ "C-033": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-034": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-035": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-036": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-037": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-038": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-039": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-040": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-041": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-042": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "hello\n"
+   ],
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "C-046": {
+  "actions": [
+   [
+    "hold",
+    18472
+   ]
+  ]
+ },
+ "C-047": {
+  "actions": [],
+  "special": "listen",
+  "port": 18471,
+  "curls": [
+   [
+    "GET",
+    "http://127.0.0.1:18471/health"
+   ],
+   [
+    "GET",
+    "http://127.0.0.1:18471/nope"
+   ],
+   [
+    "GET",
+    "http://127.0.0.1:18471/health"
+   ]
+  ]
+ },
+ "C-048": {
+  "actions": [],
+  "special": "listen",
+  "port": 18474,
+  "curls": [
+   [
+    "GET",
+    "http://127.0.0.1:18474/bad"
+   ],
+   [
+    "GET",
+    "http://127.0.0.1:18474/bad"
+   ]
+  ]
+ },
+ "C-049": {
+  "actions": [],
+  "special": "listen",
+  "port": 18476,
+  "curls": [
+   [
+    "GET",
+    "http://127.0.0.1:18476/run"
+   ]
+  ]
+ },
+ "C-053": {
+  "actions": [],
+  "special": "listen",
+  "port": 18477,
+  "curls": [
+   [
+    "POST",
+    "http://127.0.0.1:18477/echo",
+    "ping"
+   ]
+  ]
+ },
+ "C-057": {
+  "actions": [
+   [
+    "dir",
+    "srv"
+   ],
+   [
+    "file",
+    "srv/src.txt",
+    "payload\n"
+   ],
+   [
+    "server",
+    18473,
+    "srv"
+   ]
+  ]
+ },
+ "C-058": {
+  "actions": [
+   [
+    "dir",
+    "srv"
+   ],
+   [
+    "file",
+    "srv/src.txt",
+    "payload\n"
+   ],
+   [
+    "server",
+    18473,
+    "srv"
+   ]
+  ]
+ },
+ "C-080": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT);\""
+   ]
+  ]
+ },
+ "C-082": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT);\""
+   ]
+  ]
+ },
+ "C-083": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT);\""
+   ]
+  ]
+ },
+ "C-081": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('x','new'),('y','new');\""
+   ]
+  ]
+ },
+ "C-086": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE other(id INTEGER PRIMARY KEY, x TEXT);\""
+   ]
+  ]
+ },
+ "C-088": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE other(id INTEGER PRIMARY KEY, x TEXT);\""
+   ]
+  ]
+ },
+ "C-087": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE tags(id INTEGER PRIMARY KEY, name TEXT);\""
+   ]
+  ]
+ },
+ "C-089": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-090": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-091": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-093": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-094": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-095": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-097": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-098": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-099": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-100": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-102": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-103": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-104": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-105": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-106": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-107": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE invites(id INTEGER PRIMARY KEY, code TEXT, status TEXT); INSERT INTO invites(code,status) VALUES('abc','new'),('dup','new'),('dup','new');\""
+   ]
+  ]
+ },
+ "C-096": {
+  "actions": [
+   [
+    "sh",
+    "sqlite3 rows.db \"CREATE TABLE other(id INTEGER PRIMARY KEY);\""
+   ]
+  ]
+ },
+ "C-135": {
+  "actions": [
+   [
+    "file",
+    "n.txt",
+    "41\n"
+   ]
+  ]
+ },
+ "C-139": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "C-140": {
+  "actions": [
+   [
+    "file",
+    "empty.txt",
+    ""
+   ]
+  ]
+ },
+ "C-141": {
+  "actions": [
+   [
+    "file",
+    "abc.txt",
+    "abc"
+   ]
+  ]
+ },
+ "C-145": {
+  "actions": [
+   [
+    "file",
+    "a.txt",
+    "same\n"
+   ],
+   [
+    "file",
+    "b.txt",
+    "same\n"
+   ]
+  ]
+ },
+ "C-146": {
+  "actions": [
+   [
+    "file",
+    "abc.txt",
+    "abc"
+   ],
+   [
+    "file",
+    "empty.txt",
+    ""
+   ]
+  ]
+ },
+ "C-147": {
+  "actions": [
+   [
+    "file",
+    "abc.txt",
+    "abc"
+   ]
+  ]
+ },
+ "C-157": {
+  "actions": [
+   [
+    "file",
+    "tok.txt",
+    "abc\n"
+   ]
+  ]
+ },
+ "C-176": {
+  "actions": [
+   [
+    "dir",
+    "srv"
+   ],
+   [
+    "file",
+    "srv/page.html",
+    "<html><body><p>Hello world</p></body></html>\n"
+   ],
+   [
+    "server",
+    18475,
+    "srv"
+   ]
+  ],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-177": {
+  "actions": [
+   [
+    "dir",
+    "srv"
+   ],
+   [
+    "file",
+    "srv/page.html",
+    "<html><body><p>Hello world</p></body></html>\n"
+   ],
+   [
+    "server",
+    18475,
+    "srv"
+   ]
+  ],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-178": {
+  "actions": [
+   [
+    "dir",
+    "srv"
+   ],
+   [
+    "file",
+    "srv/page.html",
+    "<html><body><p>Hello world</p></body></html>\n"
+   ],
+   [
+    "server",
+    18475,
+    "srv"
+   ]
+  ],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-175": {
+  "actions": [],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-179": {
+  "actions": [],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-180": {
+  "actions": [],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-181": {
+  "actions": [],
+  "skip": "lynx is not installed in the container"
+ },
+ "C-182": {
+  "actions": [],
+  "skip": "lynx is not installed in the container"
+ },
+ "D-001": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ],
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-013": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ],
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-200": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ],
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-002": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ]
+  ]
+ },
+ "D-015": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ]
+  ]
+ },
+ "D-003": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "one\n"
+   ],
+   [
+    "dir",
+    "out"
+   ]
+  ]
+ },
+ "D-004": {
+  "actions": [
+   [
+    "dir",
+    "pack"
+   ],
+   [
+    "file",
+    "pack/one.txt",
+    "new\n"
+   ],
+   [
+    "file",
+    "pack.tgz",
+    "junk\n"
+   ],
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-005": {
+  "actions": [
+   [
+    "sh",
+    "mkdir -p src && printf \"one\\n\" > src/one.txt && tar -czf pack.tgz -C src . && rm -rf src"
+   ],
+   [
+    "dir",
+    "opened"
+   ],
+   [
+    "file",
+    "opened/one.txt",
+    "stale\n"
+   ],
+   [
+    "file",
+    "opened/keep.txt",
+    "keep\n"
+   ]
+  ]
+ },
+ "D-007": {
+  "actions": [
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-008": {
+  "actions": [
+   [
+    "file",
+    "bad.tgz",
+    "this is not an archive\n"
+   ],
+   [
+    "dir",
+    "opened"
+   ]
+  ]
+ },
+ "D-009": {
+  "actions": [
+   [
+    "sh",
+    "mkdir -p src && printf \"one\\n\" > src/one.txt && tar -czf pack.tgz -C src . && rm -rf src"
+   ]
+  ]
+ },
+ "D-014": {
+  "actions": [
+   [
+    "bytes",
+    "nul.txt",
+    [
+     112,
+     97,
+     0,
+     99,
+     107
+    ]
+   ],
+   [
+    "dir",
+    "pack"
+   ]
+  ]
+ },
+ "D-016": {
+  "actions": [
+   [
+    "sh",
+    "mkdir -p srcA srcB opened && printf \"a\\n\" > srcA/a.txt && printf \"b\\n\" > srcB/b.txt && tar -czf a.tgz -C srcA . && tar -czf b.tgz -C srcB . && rm -rf srcA srcB"
+   ]
+  ]
+ },
+ "D-019": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R] /Count 1 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\",\n None, \"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\"]\ns = \"BT /F1 24 Tf 20 100 Td (Hello) Tj ET\\n\"\nobjs[3] = \"<< /Length %d >>\\nstream\\n%s endstream\" % (len(s), s)\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"page.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-023": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R] /Count 1 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\",\n None, \"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\"]\ns = \"BT /F1 24 Tf 20 100 Td (Hello) Tj ET\\n\"\nobjs[3] = \"<< /Length %d >>\\nstream\\n%s endstream\" % (len(s), s)\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"page.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-029": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R] /Count 1 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\",\n None, \"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\"]\ns = \"BT /F1 24 Tf 20 100 Td (Hello) Tj ET\\n\"\nobjs[3] = \"<< /Length %d >>\\nstream\\n%s endstream\" % (len(s), s)\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"page.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-021": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\ndef stream(w):\n    s = \"BT /F1 24 Tf 20 100 Td (%s) Tj ET\\n\" % w\n    return \"<< /Length %d >>\\nstream\\n%s endstream\" % (len(s), s)\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 5 0 R /Resources << /Font << /F1 7 0 R >> >> >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>\",\n stream(\"First\"), stream(\"Second\"), \"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\"]\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"two.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-022": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\ndef stream(w):\n    s = \"BT /F1 24 Tf 20 100 Td (%s) Tj ET\\n\" % w\n    return \"<< /Length %d >>\\nstream\\n%s endstream\" % (len(s), s)\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 5 0 R /Resources << /Font << /F1 7 0 R >> >> >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>\",\n stream(\"First\"), stream(\"Second\"), \"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\"]\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"two.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-028": {
+  "actions": [
+   [
+    "sh",
+    "python3 - <<'P'\nobjs = [\"<< /Type /Catalog /Pages 2 0 R >>\", \"<< /Type /Pages /Kids [3 0 R] /Count 1 >>\",\n \"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R >>\", \"<< /Length 0 >>\\nstream\\n endstream\"]\nout = \"%PDF-1.4\\n\"; offs=[]\nfor i,o in enumerate(objs):\n    offs.append(len(out)); out += \"%d 0 obj\\n%s\\nendobj\\n\" % (i+1, o)\nx = len(out)\nout += \"xref\\n0 %d\\n0000000000 65535 f \\n\" % (len(objs)+1) + \"\".join(\"%010d 00000 n \\n\" % o for o in offs)\nout += \"trailer\\n<< /Size %d /Root 1 0 R >>\\nstartxref\\n%d\\n%%%%EOF\\n\" % (len(objs)+1, x)\nopen(\"blank.pdf\",\"w\").write(out)\nP"
+   ]
+  ]
+ },
+ "D-024": {
+  "actions": [
+   [
+    "file",
+    "fake.pdf",
+    "plain text\n"
+   ]
+  ]
+ },
+ "D-032": {
+  "actions": [
+   [
+    "sh",
+    "python3 -c \"w,h=16,8; open('in.ppm','wb').write(b'P6\\n%d %d\\n255\\n' % (w,h) + bytes([200,30,30])*w*h)\""
+   ]
+  ]
+ },
+ "D-033": {
+  "actions": [
+   [
+    "sh",
+    "python3 -c \"w,h=16,8; open('in.ppm','wb').write(b'P6\\n%d %d\\n255\\n' % (w,h) + bytes([200,30,30])*w*h)\""
+   ]
+  ]
+ },
+ "D-035": {
+  "actions": [
+   [
+    "sh",
+    "python3 -c \"w,h=16,8; open('in.ppm','wb').write(b'P6\\n%d %d\\n255\\n' % (w,h) + bytes([200,30,30])*w*h)\""
+   ]
+  ]
+ },
+ "D-040": {
+  "actions": [
+   [
+    "sh",
+    "python3 -c \"w,h=16,8; open('in.ppm','wb').write(b'P6\\n%d %d\\n255\\n' % (w,h) + bytes([200,30,30])*w*h)\""
+   ]
+  ]
+ },
+ "D-034": {
+  "actions": [
+   [
+    "sh",
+    "python3 -c \"w,h=4,4; open('small.ppm','wb').write(b'P6\\n%d %d\\n255\\n' % (w,h) + bytes([30,30,200])*w*h)\""
+   ]
+  ]
+ },
+ "D-036": {
+  "actions": [
+   [
+    "file",
+    "bad.ppm",
+    "not a picture\n"
+   ]
+  ]
+ },
+ "D-069": {
+  "actions": [
+   [
+    "file",
+    "note.txt",
+    "alpha\nkeep this\n"
+   ]
+  ]
+ },
+ "D-073": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-074": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-075": {
+  "actions": [
+   [
+    "dir",
+    "vacant"
+   ]
+  ]
+ },
+ "D-081": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-083": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-084": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-090": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-091": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-095": {
+  "actions": [
+   [
+    "dir",
+    "found"
+   ],
+   [
+    "file",
+    "found/aged.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/auth.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/other.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/quiet.txt",
+    "a\n"
+   ],
+   [
+    "file",
+    "found/empty.txt",
+    ""
+   ],
+   [
+    "chmod",
+    "found/quiet.txt",
+    "600"
+   ],
+   [
+    "age",
+    "found/aged.txt",
+    2
+   ]
+  ]
+ },
+ "D-079": {
+  "actions": [
+   [
+    "file",
+    "new.txt",
+    "x\n"
+   ]
+  ]
+ },
+ "D-080": {
+  "actions": [
+   [
+    "dir",
+    "walk"
+   ],
+   [
+    "file",
+    "walk/new.txt",
+    "x\n"
+   ],
+   [
+    "dir",
+    "outside"
+   ],
+   [
+    "file",
+    "outside/inner.txt",
+    "y\n"
+   ],
+   [
+    "symlink",
+    "walk/elsewhere",
+    "../outside"
+   ]
+  ]
+ },
+ "D-085": {
+  "actions": [
+   [
+    "dir",
+    "sized"
+   ],
+   [
+    "file",
+    "sized/two.txt",
+    "ab"
+   ],
+   [
+    "file",
+    "sized/three.txt",
+    "abc"
+   ]
+  ]
+ },
+ "D-086": {
+  "actions": [
+   [
+    "dir",
+    "kb"
+   ],
+   [
+    "repeat",
+    "kb/big.bin",
+    "x",
+    2000
+   ],
+   [
+    "repeat",
+    "kb/small.bin",
+    "x",
+    500
+   ]
+  ]
+ },
+ "D-089": {
+  "actions": [
+   [
+    "dir",
+    "files"
+   ],
+   [
+    "file",
+    "files/big.txt",
+    "big content\n"
+   ],
+   [
+    "file",
+    "files/small.txt",
+    "s\n"
+   ]
+  ]
+ },
+ "D-092": {
+  "actions": [
+   [
+    "file",
+    "secret.txt",
+    "x\n"
+   ],
+   [
+    "chmod",
+    "secret.txt",
+    "600"
+   ],
+   [
+    "file",
+    "open.txt",
+    "x\n"
+   ],
+   [
+    "chmod",
+    "open.txt",
+    "644"
+   ]
+  ]
+ },
+ "D-136": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "D-137": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "D-195": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "D-196": {
+  "actions": [
+   [
+    "env",
+    "TZ",
+    "UTC"
+   ]
+  ]
+ },
+ "D-154": {
+  "actions": [
+   [
+    "dir",
+    "site"
+   ],
+   [
+    "file",
+    "site/page.txt",
+    "v1\n"
+   ]
+  ],
+  "special": "watchpage"
+ },
+ "D-155": {
+  "actions": [
+   [
+    "dir",
+    "site"
+   ],
+   [
+    "file",
+    "site/page.txt",
+    "v1\n"
+   ]
+  ],
+  "special": "watchpage"
+ },
+ "D-166": {
+  "actions": [],
+  "special": "kill",
+  "after": 7
+ },
+ "D-167": {
+  "actions": [],
+  "special": "kill",
+  "after": 13
+ },
+ "D-168": {
+  "actions": [],
+  "special": "kill",
+  "after": 5
+ },
+ "D-177": {
+  "actions": [
+   [
+    "dir",
+    "d"
+   ]
+  ]
+ },
+ "D-199": {
+  "actions": [
+   [
+    "dir",
+    "src"
+   ],
+   [
+    "dir",
+    "dest"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+# The picked inner path is nothing.
+
+choose
+  compare
+    "2"
+    "3"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "kept"

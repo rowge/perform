@@ -1,0 +1,19 @@
+# Two lines are not empty.
+
+name a value
+  problems
+  "empty"
+name a value
+  problems
+  "disk"
+choose
+  compare
+    problems
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

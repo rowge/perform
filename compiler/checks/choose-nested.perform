@@ -1,0 +1,22 @@
+# The outer test holds. The inner choose is left out.
+
+choose
+  compare
+    "2"
+    "2"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  choose
+    compare
+      "1"
+      "0"
+      equal
+    ---
+    hand back a result
+      "inner"
+    ---
+    fail with a short message
+      "no"

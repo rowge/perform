@@ -1,0 +1,6 @@
+# A count of 0 does not read.
+
+retry a step
+  "0"
+  read a file
+    "compiler/checks/read-file.txt"

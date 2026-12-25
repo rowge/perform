@@ -1,0 +1,11 @@
+# One command for each file the find kept.
+
+find files by name
+  "compiler/checks/find-command-place"
+  "*.txt"
+repeat
+  last
+  run a command
+    "/usr/bin/printf"
+    "%s\n"
+    this item

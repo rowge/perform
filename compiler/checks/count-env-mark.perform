@@ -1,0 +1,9 @@
+# The command can see the named setting. The count is one.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+count
+  "count of kept lines"

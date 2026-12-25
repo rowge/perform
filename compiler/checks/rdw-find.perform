@@ -1,0 +1,9 @@
+# rdw-find
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item

@@ -1,0 +1,15 @@
+# The status compared with itself is equal.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    command status
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

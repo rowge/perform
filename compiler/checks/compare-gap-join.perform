@@ -1,0 +1,19 @@
+# A join with no one-line name before the choose is not this tree.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  problems
+  "tail"
+choose
+  compare
+    problems
+    "disk failed"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

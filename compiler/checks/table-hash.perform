@@ -1,0 +1,4 @@
+# A line that starts with a hash is a row.
+
+read a table
+  "compiler/checks/table-place/hash.csv"

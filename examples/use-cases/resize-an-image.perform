@@ -1,0 +1,7 @@
+# Fit a photo inside a box and keep its shape.
+
+resize an image
+  "the photo"
+  "the small photo"
+  "800"
+  "600"

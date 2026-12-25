@@ -1,0 +1,17 @@
+# Adds the lines held under current. The name is not written.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+append
+  "compiler/checks/append-current-out.txt"
+  current

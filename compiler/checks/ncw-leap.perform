@@ -1,0 +1,10 @@
+# One day after 2020-02-29, then one day earlier.
+
+change a time
+  change a time
+    read a written time
+      "2020-02-29"
+    add
+    "1 day"
+  subtract
+  "1 day"

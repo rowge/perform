@@ -1,0 +1,12 @@
+# Two clocks stay later.
+
+math
+  math
+    current time
+    "0"
+    subtract
+  math
+    current time
+    "0"
+    subtract
+  add

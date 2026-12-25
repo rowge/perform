@@ -1,0 +1,8 @@
+# The span does not fit.
+
+change a time
+  current time
+  add
+  "9223372036854775807 days"
+format a time
+  "%Y"

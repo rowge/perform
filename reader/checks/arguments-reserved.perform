@@ -1,0 +1,5 @@
+# program arguments names a reserved switch. Piece 5 rejects this.
+
+program arguments
+  "-h"
+  value as h

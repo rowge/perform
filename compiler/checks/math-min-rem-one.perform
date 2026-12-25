@@ -1,0 +1,6 @@
+# Modulo negative one of the smallest whole number is zero.
+
+math
+  "-9223372036854775808"
+  "-1"
+  modulo

@@ -1,0 +1,14 @@
+# rpw-quote
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "the file"
+  replace text
+    in place
+    "old"
+    ---
+    "new"

@@ -1,0 +1,17 @@
+# Both sides being count still writes nothing.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    count
+      "count of Inst lines"
+    count
+      "count of Inst lines"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

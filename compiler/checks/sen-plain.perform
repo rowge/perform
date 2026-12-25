@@ -1,0 +1,6 @@
+# A start with no environment still leaves the command running.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/sen-place/plain-mark.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/sen-place/plain.pid; exec sleep 30"

@@ -1,0 +1,6 @@
+# A number past the signed range is not a whole number.
+
+math
+  "9223372036854775808"
+  "1"
+  add

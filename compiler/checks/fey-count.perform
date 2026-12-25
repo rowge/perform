@@ -1,0 +1,37 @@
+# A count of two still stops when the command finishes.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fey-place/count-FAIL.txt"
+  environment
+    HOME
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/fey-place/count-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  "2"
+  run a command
+    "/bin/echo"
+    "again"
+    environment
+      PERFORM_SEARCH_MARK
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

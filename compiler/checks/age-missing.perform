@@ -1,0 +1,6 @@
+# The directory is not there.
+
+find files by age
+  "compiler/checks/age-no-such"
+  older than
+  "1 days"

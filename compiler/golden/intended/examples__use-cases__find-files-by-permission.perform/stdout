@@ -1,0 +1,4 @@
+compiler/checks/fixed-find/fresh.txt
+compiler/checks/fixed-find/old.log
+compiler/checks/fixed-find/open.tmp
+compiler/checks/fixed-find/secret.bin

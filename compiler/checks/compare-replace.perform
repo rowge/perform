@@ -1,0 +1,27 @@
+# The joined name replaces an earlier store under that same name.
+
+name a value
+  current
+  "old"
+name a value
+  block
+  "alpha"
+name a value
+  block
+  "beta"
+split and join lines
+  "alpha"
+  "beta"
+name a value
+  current
+choose
+  compare
+    current
+    block
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

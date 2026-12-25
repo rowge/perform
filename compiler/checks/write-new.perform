@@ -1,0 +1,5 @@
+# Creates a file that is not there yet.
+
+write a file
+  "compiler/checks/write-new.txt"
+  "made"

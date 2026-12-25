@@ -1,0 +1,18 @@
+# Both members stop and the file stays empty.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      list a directory
+        "compiler/checks/at-once-order-reject-list-write-both"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-list-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-list-write-both.txt"
+  last

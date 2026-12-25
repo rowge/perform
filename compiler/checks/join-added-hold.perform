@@ -1,0 +1,13 @@
+# The same name stores a second line, then the join is named.
+
+name a value
+  problems
+  "disk"
+name a value
+  problems
+  "fan"
+split and join lines
+  problems
+  "end"
+name a value
+  current

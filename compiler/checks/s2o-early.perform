@@ -1,0 +1,9 @@
+# Two other steps, then a start.
+
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+start a command and leave it running
+  "/bin/sleep"
+  "30"

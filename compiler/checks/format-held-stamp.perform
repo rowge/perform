@@ -1,0 +1,9 @@
+# The second format line is the held line.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+format a time
+  stamp

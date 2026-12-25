@@ -1,0 +1,10 @@
+# A stored line with no bytes stays a blank line under the name.
+
+name a value
+  problems
+  ""
+split and join lines
+  problems
+  "tail"
+name a value
+  current

@@ -1,0 +1,21 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-compare-two-mark"
+choose
+  compare
+    last
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

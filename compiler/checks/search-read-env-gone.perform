@@ -1,0 +1,11 @@
+# A missing file is named after the matching line is written.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "kept-mark"
+read a file
+  "perform-no-such-file"

@@ -1,0 +1,15 @@
+# A directory is the read's own rejection.
+
+choose
+  read a file
+    "state-dir"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    previous
+    ""
+hand back a result
+  previous

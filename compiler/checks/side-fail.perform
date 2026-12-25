@@ -1,0 +1,6 @@
+# A failure step, then a stop.
+
+fail with a short message
+  "nope"
+stop a running command
+  "the running command"

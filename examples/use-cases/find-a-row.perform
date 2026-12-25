@@ -1,0 +1,7 @@
+# Look up one invite by its code.
+
+find a row
+  "the invite database"
+  "invites"
+  "code"
+  "the code"

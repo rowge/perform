@@ -1,0 +1,7 @@
+# Hand back the new text when a page changes.
+
+watch a page
+  "60"
+  "https://example.com/notes"
+  hand back a result
+    last

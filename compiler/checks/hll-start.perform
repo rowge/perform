@@ -1,0 +1,7 @@
+# A command that cannot start does not append.
+
+run a command
+  "perform-no-such-hll"
+append
+  "compiler/checks/hll-start-log"
+  last

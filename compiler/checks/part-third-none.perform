@@ -1,0 +1,8 @@
+# A pattern with no third pair hands back nothing.
+
+match a pattern
+  search
+  "([0-9]+)-([0-9]+)"
+  "2020-01"
+hand back a result
+  last.3

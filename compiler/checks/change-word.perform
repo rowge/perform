@@ -1,0 +1,6 @@
+# A word is not a count of seconds.
+
+change a time
+  "later"
+  add
+  "1 day"

@@ -1,0 +1,32 @@
+# The later command runs after the second file appears.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-second-later-tries'; place='/perform/compiler/checks/retry-order-write-second-later-place'; os.makedirs(place, exist_ok=True); open(p,'a').write('try\n'); n=open(p).read().count('try'); n>=2 and os.makedirs(place+'/missing', exist_ok=True)"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "/perform/compiler/checks/retry-order-write-second-later-place"
+    write a file
+      "note"
+      "hello"
+      "there"
+    write a file
+      "missing/src"
+      "start"
+    run a command
+      "/usr/bin/touch"
+      "mark"

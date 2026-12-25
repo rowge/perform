@@ -1,0 +1,5 @@
+# An argument stays out of the raise sentence.
+
+raise privileges
+  "/no/such/perform-raise"
+  "not-in-the-sentence"

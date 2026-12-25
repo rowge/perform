@@ -1,0 +1,11 @@
+# The same name stores a second line after the first.
+
+name a value
+  problems
+  "disk"
+name a value
+  problems
+  "fan"
+split and join lines
+  problems
+  "end"

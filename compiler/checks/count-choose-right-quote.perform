@@ -1,0 +1,18 @@
+# A quote pair is not part of the left side. Two is greater than one.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+choose
+  compare
+    "2"
+    count
+      "count of Inst lines"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

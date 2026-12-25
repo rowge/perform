@@ -1,0 +1,4 @@
+# Read one JSON file.
+
+read JSON
+  "compiler/checks/json space/note.json"

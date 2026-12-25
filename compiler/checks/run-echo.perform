@@ -1,0 +1,5 @@
+# Runs echo with one argument. The argument is not a shell line.
+
+run a command
+  "/bin/echo"
+  "ok;still one line"

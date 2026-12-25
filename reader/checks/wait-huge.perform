@@ -1,0 +1,4 @@
+# wait rejects a number that does not fit. D304.
+
+wait
+  "1e20"

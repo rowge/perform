@@ -1,0 +1,4 @@
+# A quoted missing command uses the same raise sentence.
+
+raise privileges
+  "/no/such/perform-raise"

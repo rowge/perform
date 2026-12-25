@@ -1,0 +1,9 @@
+# Each row's delete field.
+
+read JSON
+  lines
+  "/tmp/json-474-rows.json"
+repeat
+  last
+  get one field
+    "delete"

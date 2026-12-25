@@ -1,0 +1,4 @@
+# find files by permission has a mode outside the six lines.
+
+find files by permission
+  "writable"

@@ -1,0 +1,12 @@
+# Hands back a word that was never stored. The word stays the letters.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  problems
+  "tail"
+name a value
+  current
+hand back a result
+  "no"

@@ -1,0 +1,11 @@
+# A last run of bytes with no line break is still one line.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'Err: tail'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-tail-log"
+  "the Err and E lines"

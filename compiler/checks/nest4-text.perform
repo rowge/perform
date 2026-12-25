@@ -1,0 +1,17 @@
+# Four nested text changes, then a format.
+
+change a time
+  change a time
+    change a time
+      change a time
+        "1577836800"
+        add
+        "1 day"
+      add
+      "2 days"
+    subtract
+    "1 day"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

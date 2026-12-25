@@ -1,0 +1,22 @@
+# Both members stop and the write stores no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-zip-write-both-folder && echo packed > compiler/checks/at-once-order-reject-zip-write-both-folder"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-write-both-folder"
+        "compiler/checks/at-once-order-reject-zip-write-both-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-zip-write-both.txt"
+  last

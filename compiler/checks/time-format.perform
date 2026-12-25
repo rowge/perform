@@ -1,0 +1,5 @@
+# Writes the machine clock in the morning-check form.
+
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"

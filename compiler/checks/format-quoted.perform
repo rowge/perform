@@ -1,0 +1,6 @@
+# The quotes are the spelling, not part of the zone or the format.
+
+current time
+  "UTC"
+format a time
+  "%Y-%m-%d %H:%M %Z"

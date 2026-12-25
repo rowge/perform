@@ -1,0 +1,6 @@
+# A mark with no bytes is not this tree.
+
+split and join lines
+  "a,b"
+  ---
+  ""

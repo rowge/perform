@@ -1,0 +1,10 @@
+# Two held lines stay the letters of the name.
+
+name a value
+  place
+  "America"
+name a value
+  place
+  "Los_Angeles"
+current time
+  place

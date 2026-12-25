@@ -1,0 +1,1 @@
+v1 §E2/§L: unquoted "the paths that changed" on line 4 is not a valid step, marker, value, or name, so the listing is rejected at compile time with no binary. Stream move to stderr: PER-52 Category A #2 and the §B standing rule of 22 December 2026 (source errors go to stderr).

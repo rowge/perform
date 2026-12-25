@@ -1,0 +1,8 @@
+# Reads JSON lines, then writes those lines to another file.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-copy.json"
+write JSON
+  lines
+  "compiler/checks/json-lines-out.json"

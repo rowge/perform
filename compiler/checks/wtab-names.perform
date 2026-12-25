@@ -1,0 +1,8 @@
+# The names replace the file.
+
+write a table
+  columns
+  "compiler/checks/write-place/rows.csv"
+  "library"
+  "path"
+  "ext"

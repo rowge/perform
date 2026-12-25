@@ -1,0 +1,6 @@
+# Files larger than 1024 bytes.
+
+find files by size
+  "compiler/checks/size-place"
+  larger than
+  "1024 bytes"

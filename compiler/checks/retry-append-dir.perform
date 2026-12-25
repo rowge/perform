@@ -1,0 +1,7 @@
+# A folder path is rejected.
+
+retry a step
+  "3"
+  append
+    "compiler/checks"
+    "kept line"

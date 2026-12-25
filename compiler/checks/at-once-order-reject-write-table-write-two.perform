@@ -1,0 +1,20 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-write-two-file"
+        "library"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-table-write-two-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-table-write-two.txt"
+  last

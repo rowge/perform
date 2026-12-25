@@ -1,0 +1,6 @@
+# The clock plus the largest whole number does not fit.
+
+math
+  current time
+  "9223372036854775807"
+  add

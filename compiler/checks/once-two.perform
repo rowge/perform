@@ -1,0 +1,8 @@
+# A second start while one command is still running.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

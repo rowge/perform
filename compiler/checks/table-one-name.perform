@@ -1,0 +1,4 @@
+# One name row, no line break.
+
+read a table
+  "compiler/checks/table-place/one-name.csv"

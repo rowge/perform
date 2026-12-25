@@ -1,0 +1,7 @@
+# Quotes around a bad zone are not part of the name.
+
+clock
+  every 2 seconds
+  "Not/AZone"
+  hand back a result
+    "morning"

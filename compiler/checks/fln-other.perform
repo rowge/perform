@@ -1,0 +1,11 @@
+# A different name leaves the path as the letters.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/pre-FAIL-post.txt"
+search text
+  "FAIL"
+  name a value
+    the_mark
+read a file
+  "failure_file_literal"

@@ -1,0 +1,27 @@
+# Ten is greater than two. The numbers decide.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+choose
+  compare
+    count
+      "count of ran lines"
+    "1"
+    equal
+  ---
+  choose
+    compare
+      "10"
+      "2"
+      greater than
+    ---
+    hand back a result
+      "yes"
+    ---
+    fail with a short message
+      "no"
+  ---
+  nothing

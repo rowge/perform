@@ -1,0 +1,6 @@
+# A missing zone fails before the format.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"

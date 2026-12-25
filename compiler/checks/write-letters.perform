@@ -1,0 +1,8 @@
+# A line that was never stored stays the letters.
+
+name a value
+  problems
+  "disk failed"
+write a file
+  "compiler/checks/write-letters-out.txt"
+  "tail"

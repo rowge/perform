@@ -1,0 +1,12 @@
+# A step follows fail with a short message. Piece 6 rejects this.
+
+do several in order and stop at the first failure
+  run a command
+    "ffmpeg"
+    "the file"
+  fail with a short message
+    "ffmpeg failed"
+  move, copy, or delete
+    move
+    "the source"
+    "the backup"

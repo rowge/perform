@@ -1,0 +1,7 @@
+# A failure step writes nothing.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+fail with a short message
+  "nope"

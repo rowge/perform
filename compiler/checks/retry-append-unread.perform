@@ -1,0 +1,7 @@
+# A file that cannot be read is tried three times.
+
+retry a step
+  "3"
+  append
+    "compiler/checks/retry-append-unread.txt"
+    "kept line"

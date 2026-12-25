@@ -1,0 +1,24 @@
+# A one-word line's last word is that word.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "HOUSECHECK_UPDATE_EXIT"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  choose
+    compare
+      "update exit"
+      "HOUSECHECK_UPDATE_EXIT"
+      equal
+    ---
+    hand back a result
+      "word"
+    ---
+    hand back a result
+      "bad"
+  ---
+  hand back a result
+    "miss"

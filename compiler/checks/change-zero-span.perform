@@ -1,0 +1,6 @@
+# A span of zero is rejected.
+
+change a time
+  "0"
+  add
+  "0 days"

@@ -1,0 +1,5 @@
+# random token rejects a fraction. D304.
+
+random token
+  "1.5"
+  "ab"

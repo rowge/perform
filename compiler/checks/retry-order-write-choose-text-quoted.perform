@@ -1,0 +1,46 @@
+# Quotes around the command text are not part of that line.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-choose-text-quoted-tries'; place='/perform/compiler/checks/retry-order-write-choose-text-quoted-place'; os.makedirs(place+'/missing', exist_ok=True); open(p,'a').write('try\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "/perform/compiler/checks/retry-order-write-choose-text-quoted-place"
+    write a file
+      "note"
+      "hello"
+      "there"
+    write a file
+      "missing/src"
+      "start"
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os,sys; open('/perform/compiler/checks/retry-order-write-choose-text-quoted-ran','a').write('ran\n'); sys.stdout.write('heard\n'); raise SystemExit(1)"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      hand back a result
+        "0"
+      ---
+      fail with a short message
+        "stop"
+        "the command text"

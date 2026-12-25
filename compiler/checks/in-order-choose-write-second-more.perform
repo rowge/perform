@@ -1,0 +1,29 @@
+# A third write stays unperformed.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-second-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-second-place"
+  write a file
+    "note"
+    "one"
+    "two"
+  write a file
+    "src"
+    "start"
+  write a file
+    "extra"
+    "tail"

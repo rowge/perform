@@ -1,0 +1,6 @@
+# Three lines are rejected. No binary is written.
+
+random token
+  "4"
+  "ab"
+  "cd"

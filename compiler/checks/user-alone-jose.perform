@@ -1,0 +1,6 @@
+# One new user id folds an accented letter.
+
+new user id
+  "José"
+  "Doe"
+  "the taken names"

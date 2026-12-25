@@ -1,0 +1,27 @@
+# The results on this failure stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      do several in order and stop at the first failure
+        run a command
+          "/bin/true"
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        fail with a short message
+          last
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-fail-write-results-mark"
+write a file
+  "compiler/checks/at-once-order-fail-write-results.txt"
+  last

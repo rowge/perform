@@ -1,0 +1,7 @@
+# Four parts under change a time.
+
+change a time
+  "0"
+  add
+  "1 day"
+  "extra"

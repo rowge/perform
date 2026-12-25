@@ -1,0 +1,5 @@
+# Two lines under read a file are rejected.
+
+read a file
+  "failure_file_literal"
+  "extra"

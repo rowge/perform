@@ -1,0 +1,19 @@
+# Seven is not eight. The other path runs.
+
+choose
+  compare
+    math
+      "10"
+      "3"
+      subtract
+    math
+      "9"
+      "1"
+      subtract
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

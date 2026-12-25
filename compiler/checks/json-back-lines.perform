@@ -1,0 +1,8 @@
+# Lines of a different file still replace that other file.
+
+read JSON
+  lines
+  "/tmp/json-472-src-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-dst-lines.json"

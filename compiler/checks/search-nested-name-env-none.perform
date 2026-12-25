@@ -1,0 +1,30 @@
+# The inner path that remains is nothing.
+
+run a command
+  "/bin/echo"
+  "ran"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    problems
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "kept"
+  ---
+  fail with a short message
+    "no"

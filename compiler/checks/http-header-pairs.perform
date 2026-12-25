@@ -1,0 +1,10 @@
+# Two header pairs, and no body.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18766/pairs"
+  "5"
+  "X-Emby-Token"
+  "secret"
+  "Accept"
+  "text/plain"

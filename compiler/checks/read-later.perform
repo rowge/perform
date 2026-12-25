@@ -1,0 +1,9 @@
+# A step after the read is not this tree.
+
+name a value
+  place
+  "compiler/checks/read-file.txt"
+read a file
+  place
+hand back a result
+  "no"

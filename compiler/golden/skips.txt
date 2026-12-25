@@ -1,0 +1,16 @@
+examples/programs/morning-check.perform	current time
+examples/programs/rename.perform	rename
+examples/use-cases/change-a-time.perform	current time
+examples/use-cases/clock.perform	clock
+examples/use-cases/do-several-in-order.perform	move, copy, or delete
+examples/use-cases/how-long-something-took.perform	move, copy, or delete
+examples/use-cases/listen-for-http.perform	listen for HTTP
+examples/use-cases/move-copy-or-delete.perform	move, copy, or delete
+examples/use-cases/raise-privileges.perform	raise privileges
+examples/use-cases/random-number.perform	random number
+examples/use-cases/random-token.perform	random token
+examples/use-cases/send-mail.perform	send mail
+examples/use-cases/start-a-command.perform	start a command and leave it running
+examples/use-cases/stop-a-running-command.perform	start a command and leave it running
+examples/use-cases/watch-a-page.perform	watch a page
+examples/use-cases/watch-a-path.perform	move, copy, or delete

@@ -1,0 +1,8 @@
+# The time is not a time value.
+
+change a time
+  "later"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

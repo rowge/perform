@@ -1,0 +1,14 @@
+# No match still replaces the file.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "nope"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"

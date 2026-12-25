@@ -1,0 +1,11 @@
+# The same name again adds another line.
+
+name a value
+  problems
+  "disk"
+name a value
+  problems
+  "fan"
+write a file
+  "compiler/checks/write-added-out.txt"
+  problems

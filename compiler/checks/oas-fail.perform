@@ -1,0 +1,7 @@
+# A fail, then a start, still starts.
+
+fail with a short message
+  "nope"
+start a command and leave it running
+  "/bin/sleep"
+  "30"

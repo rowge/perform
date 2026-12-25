@@ -1,0 +1,16 @@
+# Both spellings of one yes-or-no switch.
+
+program arguments
+  "-d --dance"
+  yes or no as dance
+choose
+  compare
+    dance
+    "yes"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

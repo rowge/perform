@@ -1,0 +1,12 @@
+# A size change starts the three looks over before the move.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-grow-dir"

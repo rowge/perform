@@ -1,0 +1,31 @@
+# A fifth step inside the block stays quiet.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    move, copy, or delete
+      delete
+      "encode-five-temp"
+    fail with a short message
+      "ffmpeg failed"
+      "the file"
+  move, copy, or delete
+    move
+    "encode-five-source"
+    "encode-five-backup"
+  move, copy, or delete
+    move
+    "encode-five-temp"
+    "encode-five-source"
+  run a command
+    "/usr/bin/touch"
+    "encode-five-mark"

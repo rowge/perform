@@ -1,0 +1,6 @@
+# A quoted schedule and a quoted line are the same clock.
+
+clock
+  every 1 second
+  hand back a result
+    "morning"

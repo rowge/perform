@@ -1,0 +1,4 @@
+# A negative number is rejected. No binary is written.
+
+wait
+  "-1"

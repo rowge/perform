@@ -1,0 +1,8 @@
+# A completely empty line is not a row.
+
+read a table
+  "compiler/checks/table-row-walk-blank.csv"
+repeat
+  last
+  hand back a result
+    this item

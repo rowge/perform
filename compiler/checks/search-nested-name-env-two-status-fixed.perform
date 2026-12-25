@@ -1,0 +1,22 @@
+# A label with no slot is kept once for the match. The command can see the named value.
+
+run a command as cmd_out
+  "/bin/echo"
+  "ran"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    the_failure
+    "angelwatch:"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  fail with a short message
+    cmd_out
+  ---
+  nothing

@@ -1,0 +1,12 @@
+# Search text that keeps a match is not this tree.
+
+run a command
+  "/bin/echo"
+  "alpha FAIL beta"
+search text
+  "FAIL"
+  name a value
+    the_failure
+find files by name
+  the_failure
+  "*.py"

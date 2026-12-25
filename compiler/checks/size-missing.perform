@@ -1,0 +1,6 @@
+# The directory is not there.
+
+find files by size
+  "compiler/checks/size-no-such"
+  larger than
+  "1 KB"

@@ -1,0 +1,16 @@
+# Zero on the left is less than or equal to a count of zero.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    "0"
+    count
+      "count of Inst lines"
+    less than or equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

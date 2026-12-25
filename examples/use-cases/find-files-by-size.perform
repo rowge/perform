@@ -1,0 +1,10 @@
+# Files larger than 20 KB, and files smaller than 50 MB, in the fixed folder.
+
+find files by size
+  "compiler/checks/fixed-find"
+  larger than
+  "20 KB"
+find files by size
+  "compiler/checks/fixed-find"
+  smaller than
+  "50 MB"

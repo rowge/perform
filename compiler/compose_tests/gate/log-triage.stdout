@@ -1,0 +1,10 @@
+Errors by component:
+3 db
+1 auth
+1 api
+Total errors:
+5
+Total warnings:
+2
+Most recent error:
+2026-12-14 08:06:21 ERROR db deadlock detected

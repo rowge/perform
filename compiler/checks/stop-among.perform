@@ -1,0 +1,9 @@
+# Three roots. This still writes nothing.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo $$ > compiler/checks/stop-place/among.pid; exec sleep 30"
+stop a running command
+start a command and leave it running
+  "/bin/true"

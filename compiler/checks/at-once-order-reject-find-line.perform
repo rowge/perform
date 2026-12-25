@@ -1,0 +1,17 @@
+# One search line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by name
+        "note.txt"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-find-line-mark"
+hand back a result
+  last

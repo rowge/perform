@@ -1,0 +1,6 @@
+# The larger of the clock and zero is the number of seconds.
+
+math
+  current time
+  "0"
+  greatest

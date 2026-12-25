@@ -1,0 +1,11 @@
+# The folder and the file name are each one held line.
+
+name a value
+  place
+  "compiler/checks/find-place"
+name a value
+  kind
+  "*.py"
+find files by name
+  place
+  kind

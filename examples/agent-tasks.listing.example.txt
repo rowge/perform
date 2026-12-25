@@ -1,0 +1,161 @@
+EXAMPLE
+
+This file is not a compiled program. There is no binary. It is not a Phase 2 piece.
+It is three listings, for the first three things on the list of what people have an agent do.
+
+The agent still decides the change. The listing is only the steps that do it.
+"Walk me through this code" is not here. That one is a question, and nothing is compiled.
+
+A bare number is a token. A line in quotes is ordinary text.
+Two spaces means the line belongs to the step above. "nothing" means this part does nothing.
+Under compare: two things, then the test. The test word is one of `equal`, `not equal`, `less than`, `greater than`, `less than or equal`, or `greater than or equal`.
+Under choose: three parts, split by a line of three dashes. The comparison, the path when it holds, the path when it does not.
+Under repeat: the group first, then the steps for one member.
+Under replace: the old lines, a line of three dashes, then the new lines. Nothing after the dashes removes those lines.
+Under fail with a short message: every line is part of the message. A step on that path is its own step.
+Under retry a step: one step. No line means one more time. A quoted number before the step is how many tries.
+A name indented under a search keeps each matching line.
+Lines that start with # are notes in this picture. A program file ignores them. The three dashes are the spelling.
+
+# 1. Implementing a feature
+# "Add rate limiting to the auth endpoints, using the existing Redis client."
+# Find those files, and in each one that already talks to Redis, wrap the handler.
+# Then run the tests and hand back the code, or the failing lines.
+
+legend
+
+1 choose
+2 repeat
+5 compare
+6 hand back a result
+7 read a file
+11 find files by name
+13 search text
+14 replace text
+23 run a command
+
+tree
+
+11
+  *auth*
+2
+  each file that was found
+  7
+    the file
+  1
+    13
+      Redis
+    ---
+    14
+      the auth handler
+      ---
+      the auth handler, wrapped so it checks a rate limit on that Redis client before it runs
+    ---
+    nothing
+23
+  the test command
+1
+  5
+    command status
+    "0"
+    equal
+  ---
+  6
+    "0"
+  ---
+  6
+    the failing lines
+
+# 2. Fixing a bug or a failing test
+# Run the tests, keep the failing lines, read the file they name, and put in the fix.
+# The fix is already written here. Retry runs the tests once more.
+# Another guess would be a new program. This one cannot invent a second fix.
+# Pass hands back "0". Still failing is a short message and the lines.
+
+legend
+
+1 choose
+4 name a value
+5 compare
+6 hand back a result
+7 read a file
+13 search text
+14 replace text
+23 run a command
+28 fail with a short message
+29 retry a step
+
+tree
+
+23
+  the test command
+13
+  FAIL
+  4
+    the failure
+7
+  the file named in the failure
+14
+  the broken check
+  ---
+  the check that matches the result the test is guarding
+29
+  23
+    the test command
+1
+  5
+    command status
+    "0"
+    equal
+  ---
+  6
+    "0"
+  ---
+  28
+    tests still failing
+    the failing lines
+
+# 3. A change across many files
+# Rename OldService to NewService in each Python file that contains the old name.
+# Then run the tests and hand back the code, or the failing lines.
+
+legend
+
+1 choose
+2 repeat
+5 compare
+6 hand back a result
+11 find files by name
+13 search text
+14 replace text
+23 run a command
+
+tree
+
+11
+  *.py
+2
+  each file that was found
+  1
+    13
+      OldService
+    ---
+    14
+      OldService
+      ---
+      NewService
+    ---
+    nothing
+23
+  the test command
+1
+  5
+    command status
+    "0"
+    equal
+  ---
+  6
+    "0"
+  ---
+  6
+    the failing lines

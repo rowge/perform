@@ -1,0 +1,19 @@
+# An empty new text removes the block.
+
+find files by name
+  "compiler/checks/chw-one"
+  "only.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "old"
+    ---
+    replace text
+      in place
+      "old"
+      ---
+    ---
+    nothing

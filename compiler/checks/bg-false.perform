@@ -1,0 +1,4 @@
+# The command's own status is not kept.
+
+start a command and leave it running
+  "/bin/false"

@@ -1,0 +1,7 @@
+# A join with nothing stored writes the letters, and the name is not written.
+
+split and join lines
+  "alpha"
+  "beta"
+name a value
+  block

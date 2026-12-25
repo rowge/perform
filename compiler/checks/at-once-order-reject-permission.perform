@@ -1,0 +1,20 @@
+# One member looks for a readable file and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-permission-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-permission-place"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-place"
+        others can read
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

@@ -1,0 +1,14 @@
+# rpw-absent
+
+find files by name
+  "compiler/checks/rpw-one"
+  "keep.txt"
+repeat
+  last
+  read a file
+    this item
+  replace text
+    in place
+    "missing"
+    ---
+    "other"

@@ -1,0 +1,8 @@
+# Writes one stored line. There is no join.
+
+name a value
+  problems
+  "disk failed"
+write a file
+  "compiler/checks/write-stored-out.txt"
+  problems

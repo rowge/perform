@@ -1,0 +1,6 @@
+# Every file here is smaller than one MB.
+
+find files by size
+  "compiler/checks/size-place"
+  smaller than
+  "1 MB"

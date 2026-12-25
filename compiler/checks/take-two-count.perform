@@ -1,0 +1,10 @@
+# A count on the same page writes nothing.
+
+read a file
+  "compiler/checks/take-two-comma.txt"
+take a field
+  ","
+  "3"
+read a file
+  "compiler/checks/take-two-spaces.txt"
+count each group

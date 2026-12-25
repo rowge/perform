@@ -1,0 +1,22 @@
+# Several steps on the holding path still write nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    hand back a result
+      "extra"
+    ---
+    nothing

@@ -1,0 +1,6 @@
+# A random number and then another step. This still writes nothing.
+
+random number
+  "2"
+hand back a result
+  "kept"

@@ -1,0 +1,6 @@
+# Quotes are not part of the path.
+
+find files by size
+  "compiler/checks/size-place"
+  larger than
+  "1 KB"

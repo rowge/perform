@@ -1,0 +1,8 @@
+# The same path on a lines read and a lines write stays later.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-same.json"
+write JSON
+  lines
+  "compiler/checks/json-lines-same.json"

@@ -1,0 +1,20 @@
+# The lines are one argument of the command.
+
+name a value
+  code
+  "2"
+name a value
+  current
+  "one"
+name a value
+  current
+  "two"
+run a command
+  "notify-send"
+  "the code"
+  "House check needs you"
+  "the lines"
+  environment
+    DISPLAY
+    XDG_RUNTIME_DIR
+    DBUS_SESSION_BUS_ADDRESS

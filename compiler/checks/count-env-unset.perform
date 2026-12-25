@@ -1,0 +1,9 @@
+# An unset name is not given a value. The count is zero.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_UNSET_PIECE81"
+  environment
+    PERFORM_COUNT_UNSET_PIECE81
+count
+  "count of kept lines"

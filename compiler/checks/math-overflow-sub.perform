@@ -1,0 +1,6 @@
+# The difference does not fit.
+
+math
+  "-9223372036854775808"
+  "1"
+  subtract

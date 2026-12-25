@@ -1,0 +1,8 @@
+# A missing zone fails before the name holds a line.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"
+name a value
+  stamp

@@ -1,0 +1,11 @@
+# rpw-other
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  fail with a short message
+    "nope"

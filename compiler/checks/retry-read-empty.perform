@@ -1,0 +1,6 @@
+# An empty file finishes the try. Later tries do not run.
+
+retry a step
+  "3"
+  read a file
+    "compiler/checks/retry-read-empty.txt"

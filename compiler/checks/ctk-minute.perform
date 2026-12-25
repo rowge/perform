@@ -1,0 +1,6 @@
+# One minute before the clock.
+
+change a time
+  current time
+  subtract
+  "1 minute"

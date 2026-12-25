@@ -1,0 +1,14 @@
+# Three sorts write nothing and do not sort.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "names.txt"
+sort lines
+  z to a
+read a file
+  "names.txt"
+sort lines
+  a to z

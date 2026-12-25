@@ -1,0 +1,45 @@
+# Three chooses take nothing and the last command runs.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "stop"
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "last"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-choose-again-three-mark"

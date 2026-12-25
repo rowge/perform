@@ -1,0 +1,9 @@
+# Hands back the parts a match kept.
+
+match a pattern
+  search
+  "[Ss]([0-9]+)[Ee]([0-9]+)"
+  "Show S01E02 extra"
+hand back a result
+  last.1
+  last.2

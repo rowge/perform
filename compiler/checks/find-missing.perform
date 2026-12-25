@@ -1,0 +1,5 @@
+# The folder is not there.
+
+find files by name
+  "compiler/checks/find-no-such"
+  "*.py"

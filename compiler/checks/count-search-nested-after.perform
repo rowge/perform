@@ -1,0 +1,29 @@
+# A fourth root step. This still writes nothing.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+choose
+  compare
+    count
+      "count of ran lines"
+    "1"
+    equal
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "no"
+  ---
+  nothing
+hand back a result
+  "kept"

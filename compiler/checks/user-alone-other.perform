@@ -1,0 +1,9 @@
+# A store under a different name stays quiet.
+
+name a value
+  other
+  "jane.doe"
+new user id
+  "Jane"
+  "Doe"
+  "taken"

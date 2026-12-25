@@ -1,0 +1,13 @@
+# One minute after 15:04, one day later, then one second earlier.
+
+change a time
+  change a time
+    change a time
+      read a written time
+        "2020-01-01 15:04"
+      add
+      "1 minute"
+    add
+    "1 day"
+  subtract
+  "1 second"

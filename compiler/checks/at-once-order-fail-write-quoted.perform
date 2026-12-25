@@ -1,0 +1,29 @@
+# Quotes around the message are not part of that line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      do several in order and stop at the first failure
+        run a command
+          "/bin/sh"
+          "-c"
+          "mkdir compiler/checks/at-once-order-fail-write-quoted-place 2>/dev/null"
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        fail with a short message
+          "stopped"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-fail-write-quoted.txt"
+  last

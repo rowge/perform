@@ -1,0 +1,13 @@
+# A different step beside a longer list of starts.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+start a command and leave it running
+  "/bin/sleep"
+  "40"
+start a command and leave it running
+  "/bin/sleep"
+  "50"
+hand back a result
+  "left-alone"

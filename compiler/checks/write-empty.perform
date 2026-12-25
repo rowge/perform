@@ -1,0 +1,4 @@
+# Writes a file with no lines after the path.
+
+write a file
+  "compiler/checks/write-empty.txt"

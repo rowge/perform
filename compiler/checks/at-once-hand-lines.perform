@@ -1,0 +1,14 @@
+# One member keeps two lines and the next member keeps them again.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/printf"
+      "%s\n"
+      "one"
+      "two"
+hand back a result
+  last

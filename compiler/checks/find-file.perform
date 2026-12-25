@@ -1,0 +1,5 @@
+# The folder line is a file.
+
+find files by name
+  "compiler/checks/find-place/beta.txt"
+  "*.py"

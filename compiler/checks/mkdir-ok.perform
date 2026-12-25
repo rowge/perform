@@ -1,0 +1,18 @@
+# A missing library folder is created.
+
+watch a path
+  "1"
+  "/tmp/mkdir-ok-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/mkdir-ok-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'new\n' > \"$1\""
+      "sh"
+      "the finished file"

@@ -1,0 +1,8 @@
+# Adds the line held under problems. The name is not written.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/write-append-out.txt"
+  problems

@@ -1,0 +1,22 @@
+# The hold path is the inner choose. The outer test holds.
+
+choose
+  compare
+    "2"
+    "2"
+    equal
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    hand back a result
+      "inside"
+    ---
+    fail with a short message
+      "no"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,4 @@
+# An empty directory writes nothing.
+
+list a directory
+  "compiler/checks/list-empty"

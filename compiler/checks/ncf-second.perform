@@ -1,0 +1,11 @@
+# A format after a nested change a time, with the seconds shown.
+
+change a time
+  change a time
+    "1577836800"
+    add
+    "1 day"
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

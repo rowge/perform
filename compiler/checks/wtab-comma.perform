@@ -1,0 +1,7 @@
+# A name with a comma.
+
+write a table
+  columns
+  "compiler/checks/write-place/comma.csv"
+  "a,b"
+  "c"

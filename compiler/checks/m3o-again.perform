@@ -1,0 +1,14 @@
+# A second start is rejected.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+hand back a result
+  "again"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

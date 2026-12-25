@@ -1,0 +1,25 @@
+# A fourth step that is not this choose still writes nothing.
+
+find files by name
+  "compiler/checks/csw-quiet"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/echo"
+  "RAN"
+hand back a result
+  "extra"

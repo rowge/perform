@@ -1,0 +1,34 @@
+# A quote pair around a compared name is not part of the name.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+name a value
+  previous
+  "apt"
+name a value
+  previous
+  "disk failed"
+name a value
+  previous
+  "tail"
+split and join lines
+  "warnings"
+  "problems"
+  "tail"
+name a value
+  current
+choose
+  compare
+    "current"
+    "previous"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

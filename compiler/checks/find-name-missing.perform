@@ -1,0 +1,8 @@
+# A missing folder is still a failure.
+
+name a value
+  kind
+  "*.py"
+find files by name
+  "compiler/checks/find-no-such-name"
+  kind

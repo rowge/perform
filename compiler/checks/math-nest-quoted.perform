@@ -1,0 +1,9 @@
+# Leading zeros are the whole number seven, plus ten.
+
+math
+  math
+    "007"
+    "10"
+    add
+  "0"
+  add

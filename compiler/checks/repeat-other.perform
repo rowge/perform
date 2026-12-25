@@ -1,0 +1,7 @@
+# A work step other than hand back a result stays unperformed.
+
+repeat
+  "alpha"
+  "beta"
+  fail with a short message
+    "no"

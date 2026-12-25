@@ -1,0 +1,6 @@
+# The new path is already there.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/keep.txt"
+  "compiler/checks/move-place/keep-dest.txt"

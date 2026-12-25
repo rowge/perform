@@ -1,0 +1,9 @@
+# The name is mark.
+
+current time
+format a time
+  "%Y"
+name a value
+  mark
+hand back a result
+  mark

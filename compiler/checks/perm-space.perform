@@ -1,0 +1,5 @@
+# The directory name has a space.
+
+find files by permission
+  "compiler/checks/perm space"
+  others can read

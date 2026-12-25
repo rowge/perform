@@ -1,0 +1,20 @@
+# The lines form stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        lines
+        "compiler/checks/at-once-order-reject-field-lines"
+      get one field
+        "library"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-field-lines-mark"
+hand back a result
+  last

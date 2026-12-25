@@ -1,0 +1,18 @@
+# A missing command writes the reason and leaves an empty file.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      start a command and leave it running
+        "/no/such/perform-start"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-start-write-bad-mark"
+write a file
+  "compiler/checks/at-once-order-reject-start-write-bad.txt"
+  last

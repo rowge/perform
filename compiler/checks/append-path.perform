@@ -1,0 +1,8 @@
+# The path is the one line held under that name.
+
+name a value
+  append_path_out_txt
+  "disk failed"
+append
+  append_path_out_txt
+  "tail"

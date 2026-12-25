@@ -1,0 +1,22 @@
+# One member resizes a picture and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-picture-file && true || { test -e compiler/checks/at-once-order-reject-picture-file && rm -f compiler/checks/at-once-order-reject-picture-file && mkdir compiler/checks/at-once-order-reject-picture-file || /bin/cp compiler/checks/wide.png compiler/checks/at-once-order-reject-picture-file; }"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-file"
+        "compiler/checks/at-once-order-reject-picture-new.png"
+        "40"
+        "40"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

@@ -1,0 +1,5 @@
+# Empty lines are not a column row.
+
+write a table
+  "compiler/checks/write-place/blank.csv"
+  "a"

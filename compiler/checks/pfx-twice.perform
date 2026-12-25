@@ -1,0 +1,16 @@
+# Two members each run the count.
+
+repeat
+  "one"
+  "two"
+  run a command
+    "/bin/sh"
+    "-c"
+    "printf '%s\n' 'Inst one' 'Inst two' plain"
+  count
+    "count of Inst lines"
+  name a value
+    pending
+    "host: N packages waiting"
+hand back a result
+  "pending"

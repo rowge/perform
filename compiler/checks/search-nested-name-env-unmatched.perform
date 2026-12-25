@@ -1,0 +1,21 @@
+# A line the search does not find is not written.
+
+run a command
+  "/bin/echo"
+  "ran"
+  environment
+    HOME
+search text
+  "kept"
+  name a value
+    problems
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

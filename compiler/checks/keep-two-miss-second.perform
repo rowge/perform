@@ -1,0 +1,12 @@
+# A missing second file writes the lines already kept, then stops.
+
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  last
+  "20"
+read a file
+  "compiler/checks/keep-two-missing-second.txt"
+keep lines
+  first
+  "1"

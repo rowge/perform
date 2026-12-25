@@ -1,0 +1,33 @@
+# Quotes around the name still mean the status.
+
+find files by name
+  "compiler/checks/csw-place"
+  "*.nope"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command
+  "/bin/true"
+choose
+  compare
+    "command status"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

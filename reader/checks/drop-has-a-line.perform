@@ -1,0 +1,6 @@
+# drop repeated lines has a line under it.
+
+read a file
+  "names.txt"
+drop repeated lines
+  "extra"

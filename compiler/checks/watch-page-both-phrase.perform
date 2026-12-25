@@ -1,0 +1,10 @@
+# A write of the new text beside a hand back stays unperformed.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  write a file
+    "compiler/checks/watch-page-both-phrase-mark"
+    "the new text"
+  hand back a result
+    "the new text"

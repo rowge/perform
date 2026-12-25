@@ -1,0 +1,11 @@
+# A line that is not the phrase stays those letters.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'Err: q\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-words-log"
+  "the Err lines"

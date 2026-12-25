@@ -1,0 +1,6 @@
+# do several at once has a step that is not a repeat. Piece 5 rejects this.
+
+do several at once
+  "8"
+  run a command
+    "ffprobe"

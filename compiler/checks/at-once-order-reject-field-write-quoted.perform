@@ -1,0 +1,22 @@
+# Quotes around the phrase are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-field-write-quoted-file && printf '%s' '{}' > compiler/checks/at-once-order-reject-field-write-quoted-file || printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-field-write-quoted-file"
+      read JSON
+        "compiler/checks/at-once-order-reject-field-write-quoted-file"
+      get one field
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-field-write-quoted.txt"
+  "the results"

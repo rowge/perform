@@ -1,0 +1,19 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "many"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write a file
+        "compiler/checks/at-once-order-reject-write-word.txt"
+        "ok"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-word-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-word-out.txt"
+  last

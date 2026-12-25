@@ -1,0 +1,6 @@
+# Nothing is smaller than zero.
+
+find files by size
+  "compiler/checks/size-place"
+  smaller than
+  "0 bytes"

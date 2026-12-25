@@ -1,0 +1,9 @@
+# Hands back the picture a resize kept.
+
+resize an image
+  "compiler/checks/wide.png"
+  "compiler/checks/small.png"
+  "40"
+  "40"
+hand back a result
+  last

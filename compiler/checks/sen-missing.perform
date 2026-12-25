@@ -1,0 +1,6 @@
+# A command that cannot start is rejected.
+
+start a command and leave it running
+  "perform-no-such-command"
+  environment
+    HOME

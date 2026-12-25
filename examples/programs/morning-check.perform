@@ -1,0 +1,808 @@
+# Morning house check. Converted from examples/morning-check.listing.example.txt.
+
+working directory
+  "."
+name a value
+  problems
+  ""
+name a value
+  warnings
+  ""
+name a value
+  pending
+  ""
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+run a command as cmd_out
+  "scripts/check-nas-disks.sh"
+search text as matches
+  "BAD"
+  "WARN"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  choose
+    compare
+      count
+        from matches
+      "0"
+      equal
+    ---
+    name a value
+      problems
+      "angelwatch: disk check failed"
+    ---
+    nothing
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  append
+    "discovery/morning-check.log"
+    "----- angelwatch disk check -----"
+    cmd_out
+    "----- end disk check -----"
+repeat
+  "hammerite sudo -n"
+  "viktoria"
+  "gateway sudo -n"
+  name a value
+    host_spec
+    this item
+  choose
+    compare
+      host_spec
+      "hammerite sudo -n"
+      equal
+    ---
+    name a value
+      host
+      "hammerite"
+    name a value
+      remote_apt_cmd
+      "sudo -n sh -c 'apt-get update 2>&1; echo HOUSECHECK_UPDATE_EXIT=$?; apt-get -s upgrade 2>&1'"
+    name a value
+      apt_host_ok
+      "yes"
+    ---
+    choose
+      compare
+        host_spec
+        "viktoria"
+        equal
+      ---
+      name a value
+        host
+        "viktoria"
+      name a value
+        remote_apt_cmd
+        "sh -c 'apt-get update 2>&1; echo HOUSECHECK_UPDATE_EXIT=$?; apt-get -s upgrade 2>&1'"
+      name a value
+        apt_host_ok
+        "yes"
+      ---
+      choose
+        compare
+          host_spec
+          "gateway sudo -n"
+          equal
+        ---
+        name a value
+          host
+          "gateway"
+        name a value
+          remote_apt_cmd
+          "sudo -n sh -c 'apt-get update 2>&1; echo HOUSECHECK_UPDATE_EXIT=$?; apt-get -s upgrade 2>&1'"
+        name a value
+          apt_host_ok
+          "yes"
+        ---
+        name a value
+          apt_host_ok
+          "no"
+        name a value
+          host
+          "unknown"
+        name a value
+          remote_apt_cmd
+          ""
+  choose
+    compare
+      apt_host_ok
+      "yes"
+      equal
+    ---
+    run a command as apt_out
+      "ssh"
+      "-F"
+      "ssh/config"
+      host
+      remote_apt_cmd
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      name a value
+        apt_ssh_status
+        "0"
+      ---
+      name a value
+        apt_ssh_status
+        "1"
+    ---
+    name a value
+      apt_out
+      ""
+    name a value
+      apt_ssh_status
+      "2"
+    name a value
+      problems
+      "unknown host spec"
+  choose
+    compare
+      apt_host_ok
+      "yes"
+      equal
+    ---
+    choose
+      compare
+        apt_ssh_status
+        "0"
+        equal
+      ---
+      search text as upd_line
+        from apt_out
+        "HOUSECHECK_UPDATE_EXIT"
+      search text as upd_err_lines
+        from apt_out
+        "Err:"
+        "E: Failed to fetch"
+      search text as fetched_lines
+        from apt_out
+        "Hit:"
+        "Get:"
+        "Ign:"
+      search text as inst_lines
+        from apt_out
+        "Inst "
+      count
+        from inst_lines
+      name a value
+        inst_n
+      choose
+        compare
+          count
+            from upd_line
+          "1"
+          equal
+        ---
+        keep lines as upd_last_line
+          from upd_line
+          last
+          1
+        choose
+          compare
+            upd_last_line
+            "HOUSECHECK_UPDATE_EXIT=0"
+            equal
+          ---
+          name a value
+            upd_is_ok
+            "yes"
+          ---
+          choose
+            compare
+              upd_last_line
+              "HOUSECHECK_UPDATE_EXIT 0"
+              equal
+            ---
+            name a value
+              upd_is_ok
+              "yes"
+            ---
+            name a value
+              upd_is_ok
+              "no"
+        choose
+          compare
+            upd_is_ok
+            "yes"
+            equal
+          ---
+          choose
+            compare
+              count
+                from upd_err_lines
+              "0"
+              equal
+            ---
+            choose
+              compare
+                inst_n
+                "0"
+                equal
+              ---
+              nothing
+              ---
+              name a value
+                ok_pend_tmpl
+                "HOST: N packages waiting"
+              replace text
+                from ok_pend_tmpl
+                "HOST"
+                ---
+                host
+              replace text
+                "N"
+                ---
+                inst_n
+              name a value
+                pending
+                last
+            ---
+            append
+              "discovery/morning-check.log"
+              upd_err_lines
+            name a value
+              err_warn_tmpl
+              "HOST: those repositories failed"
+            replace text
+              from err_warn_tmpl
+              "HOST"
+              ---
+              host
+            name a value
+              warnings
+              last
+            choose
+              compare
+                inst_n
+                "0"
+                equal
+              ---
+              nothing
+              ---
+              name a value
+                err_pend_tmpl
+                "HOST: N packages waiting"
+              replace text
+                from err_pend_tmpl
+                "HOST"
+                ---
+                host
+              replace text
+                "N"
+                ---
+                inst_n
+              name a value
+                pending
+                last
+          ---
+          run a command as upd_nz_out
+            "sh"
+            "-c"
+            "printf '%s\n' "$1" | grep -Eq '^HOUSECHECK_UPDATE_EXIT[= ][1-9][0-9]*$' && echo NZ; exit 0"
+            "sh"
+            upd_last_line
+          search text as upd_nz_match
+            from upd_nz_out
+            "NZ"
+          choose
+            compare
+              count
+                from upd_nz_match
+              "1"
+              equal
+            ---
+            choose
+              compare
+                count
+                  from fetched_lines
+                "0"
+                equal
+              ---
+              name a value
+                fail_upd_tmpl
+                "HOST: apt update failed"
+              replace text
+                from fail_upd_tmpl
+                "HOST"
+                ---
+                host
+              name a value
+                problems
+                last
+              append
+                "discovery/morning-check.log"
+                upd_err_lines
+              ---
+              append
+                "discovery/morning-check.log"
+                upd_err_lines
+              name a value
+                warn_tmpl
+                "HOST: those repositories failed"
+              replace text
+                from warn_tmpl
+                "HOST"
+                ---
+                host
+              name a value
+                warnings
+                last
+              choose
+                compare
+                  inst_n
+                  "0"
+                  equal
+                ---
+                nothing
+                ---
+                name a value
+                  warn_pend_tmpl
+                  "HOST: N packages waiting"
+                replace text
+                  from warn_pend_tmpl
+                  "HOST"
+                  ---
+                  host
+                replace text
+                  "N"
+                  ---
+                  inst_n
+                name a value
+                  pending
+                  last
+            ---
+            name a value
+              bad_upd_tmpl
+              "HOST: apt update failed"
+            replace text
+              from bad_upd_tmpl
+              "HOST"
+              ---
+              host
+            name a value
+              problems
+              last
+            append
+              "discovery/morning-check.log"
+              apt_out
+        ---
+        name a value
+          miss_upd_tmpl
+          "HOST: apt update failed"
+        replace text
+          from miss_upd_tmpl
+          "HOST"
+          ---
+          host
+        name a value
+          problems
+          last
+        append
+          "discovery/morning-check.log"
+          apt_out
+      ---
+      name a value
+        ssh_fail_tmpl
+        "HOST: apt check failed"
+      replace text
+        from ssh_fail_tmpl
+        "HOST"
+        ---
+        host
+      name a value
+        problems
+        last
+      append
+        "discovery/morning-check.log"
+        apt_out
+    ---
+    nothing
+run a command as local_apt
+  "sh"
+  "-c"
+  "apt-get -s upgrade 2>&1"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  name a value
+    local_apt_ok
+    "yes"
+  ---
+  name a value
+    local_apt_ok
+    "no"
+  name a value
+    problems
+    "soulforge: apt check failed"
+  append
+    "discovery/morning-check.log"
+    local_apt
+choose
+  find files by name as ir_files
+    "/var/lib/apt/lists"
+    "*InRelease"
+  --- on success
+  choose
+    compare
+      count
+        from ir_files
+      "0"
+      equal
+    ---
+    name a value
+      warnings
+      "soulforge: package lists are older than 36h, so the count may be stale"
+    ---
+    run a command as ir_fresh
+      "sh"
+      "-c"
+      "cutoff=$(($(date +%s) - 129600)); printf '%s\n' "$1" | while IFS= read -r f; do [ -n "$f" ] && [ -f "$f" ] || continue; m=$(stat -c %Y "$f" 2>/dev/null) || continue; [ "$m" -ge "$cutoff" ] && echo FRESH && break; done; exit 0"
+      "sh"
+      ir_files
+    search text as ir_ok
+      from ir_fresh
+      "FRESH"
+    choose
+      compare
+        count
+          from ir_ok
+        "0"
+        equal
+      ---
+      name a value
+        warnings
+        "soulforge: package lists are older than 36h, so the count may be stale"
+      ---
+      nothing
+  --- on error
+  name a value
+    warnings
+    "soulforge: package lists are older than 36h, so the count may be stale"
+choose
+  compare
+    local_apt_ok
+    "yes"
+    equal
+  ---
+  search text as local_inst_lines
+    from local_apt
+    "Inst "
+  count
+    from local_inst_lines
+  name a value
+    local_inst_n
+  choose
+    compare
+      local_inst_n
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    name a value
+      local_tmpl
+      "soulforge: N packages waiting (you install these)"
+    replace text
+      from local_tmpl
+      "N"
+      ---
+      local_inst_n
+    name a value
+      pending
+      last
+  ---
+  nothing
+repeat
+  "talisman-spare sudo -n cat /var/backups/talisman-mirror/STAMP"
+  "angelwatch cat /mnt/main/backups/talisman-mirror/STAMP"
+  name a value
+    mirror_cmd
+    this item
+  choose
+    compare
+      mirror_cmd
+      "talisman-spare sudo -n cat /var/backups/talisman-mirror/STAMP"
+      equal
+    ---
+    name a value
+      mirror_label
+      "talisman-spare"
+    name a value
+      mirror_remote
+      "sudo -n cat /var/backups/talisman-mirror/STAMP"
+    name a value
+      mirror_ok
+      "yes"
+    ---
+    choose
+      compare
+        mirror_cmd
+        "angelwatch cat /mnt/main/backups/talisman-mirror/STAMP"
+        equal
+      ---
+      name a value
+        mirror_label
+        "angelwatch"
+      name a value
+        mirror_remote
+        "cat /mnt/main/backups/talisman-mirror/STAMP"
+      name a value
+        mirror_ok
+        "yes"
+      ---
+      name a value
+        mirror_ok
+        "no"
+      name a value
+        mirror_label
+        "unknown"
+      name a value
+        mirror_remote
+        ""
+      name a value
+        problems
+        "unknown mirror spec"
+  choose
+    compare
+      mirror_ok
+      "yes"
+      equal
+    ---
+    run a command as stamp_out
+      "ssh"
+      "-F"
+      "ssh/config"
+      mirror_label
+      mirror_remote
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      choose
+        read a written time as stamp_time
+          stamp_out
+        --- on success
+        choose
+          compare
+            stamp_time
+            change a time
+              current time
+              subtract
+              "26 hours"
+            less than
+          ---
+          name a value
+            stale_tmpl
+            "LABEL: talisman mirror is stale"
+          replace text
+            from stale_tmpl
+            "LABEL"
+            ---
+            mirror_label
+          name a value
+            problems
+            last
+          ---
+          nothing
+        --- on error
+        name a value
+          bad_stamp_tmpl
+          "LABEL: talisman mirror is stale"
+        replace text
+          from bad_stamp_tmpl
+          "LABEL"
+          ---
+          mirror_label
+        name a value
+          problems
+          last
+      ---
+      name a value
+        missing_mirror_tmpl
+        "LABEL: talisman mirror missing"
+      replace text
+        from missing_mirror_tmpl
+        "LABEL"
+        ---
+        mirror_label
+      name a value
+        problems
+        last
+    ---
+    nothing
+name a value
+  current
+  ""
+name a value
+  current
+  problems
+name a value
+  current
+  warnings
+name a value
+  current
+  pending
+choose
+  read a file
+    "discovery/morning-check.state"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    previous
+    ""
+choose
+  compare
+    count
+      from problems
+    "0"
+    equal
+  ---
+  choose
+    compare
+      count
+        from warnings
+      "0"
+      equal
+    ---
+    choose
+      compare
+        count
+          from pending
+        "0"
+        equal
+      ---
+      name a value
+        code
+        "0"
+      ---
+      name a value
+        code
+        "1"
+    ---
+    name a value
+      code
+      "1"
+  ---
+  name a value
+    code
+    "2"
+choose
+  compare
+    code
+    "0"
+    equal
+  ---
+  append
+    "discovery/morning-check.log"
+    "ok"
+  write a file
+    "discovery/morning-check.state"
+  choose
+    compare
+      count
+        from previous
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    choose
+      run a command
+        "notify-send"
+        "House check is clear"
+        "Pool, disks, and apt are quiet."
+        environment
+          DISPLAY
+          XDG_RUNTIME_DIR
+          DBUS_SESSION_BUS_ADDRESS
+      --- on success
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        append
+          "discovery/morning-check.log"
+          "no desktop bus; notification not shown"
+          "notify-send failed"
+      --- on error
+      append
+        "discovery/morning-check.log"
+        "no desktop bus; notification not shown"
+        "notify-send failed"
+  hand back a result
+    "0"
+  ---
+  append
+    "discovery/morning-check.log"
+    code
+    current
+  choose
+    compare
+      current
+      previous
+      equal
+    ---
+    append
+      "discovery/morning-check.log"
+      "unchanged, no notification"
+    hand back a result
+      code
+    ---
+    write a file
+      "discovery/morning-check.state"
+      current
+    choose
+      compare
+        code
+        "2"
+        equal
+      ---
+      name a value
+        notify_title
+        "House check needs you"
+      ---
+      name a value
+        notify_title
+        "House check warning"
+    choose
+      run a command
+        "notify-send"
+        notify_title
+        current
+        environment
+          DISPLAY
+          XDG_RUNTIME_DIR
+          DBUS_SESSION_BUS_ADDRESS
+      --- on success
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        append
+          "discovery/morning-check.log"
+          "no desktop bus; notification not shown"
+          "notify-send failed"
+      --- on error
+      append
+        "discovery/morning-check.log"
+        "no desktop bus; notification not shown"
+        "notify-send failed"
+    hand back a result
+      code

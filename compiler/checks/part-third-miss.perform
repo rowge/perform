@@ -1,0 +1,8 @@
+# A miss keeps no third part.
+
+match a pattern
+  search
+  "([0-9]+)-([0-9]+)-([0-9]+)"
+  "no date"
+hand back a result
+  last.3

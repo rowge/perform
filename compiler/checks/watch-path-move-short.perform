@@ -1,0 +1,10 @@
+# A move with no destination is rejected. No program is written.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item

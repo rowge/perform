@@ -1,0 +1,34 @@
+# The held blocks differ, so the other path runs.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+name a value
+  previous
+  "apt"
+name a value
+  previous
+  "disk failed"
+name a value
+  previous
+  "head"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+choose
+  compare
+    current
+    previous
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

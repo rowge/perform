@@ -1,0 +1,18 @@
+# The inbox shape acts on a video ending.
+
+watch a path
+  "1"
+  "/tmp/vid-keep-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/vid-keep-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'new\n' > \"$1\""
+      "sh"
+      "the finished file"

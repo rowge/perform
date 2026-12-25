@@ -1,0 +1,6 @@
+# Zero divided by the clock is zero.
+
+math
+  "0"
+  current time
+  divide

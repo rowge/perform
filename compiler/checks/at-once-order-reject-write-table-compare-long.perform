@@ -1,0 +1,30 @@
+# A compare by greater than writes no.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-write-table-compare-long-file && true || { test -e compiler/checks/at-once-order-reject-write-table-compare-long-file && rm -f compiler/checks/at-once-order-reject-write-table-compare-long-file && mkdir compiler/checks/at-once-order-reject-write-table-compare-long-file || true; }"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-compare-long-file"
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

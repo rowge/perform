@@ -1,0 +1,30 @@
+# A compare by greater than writes no.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-write-json-compare-long-file && true || { test -e compiler/checks/at-once-order-reject-write-json-compare-long-file && rm -f compiler/checks/at-once-order-reject-write-json-compare-long-file && mkdir compiler/checks/at-once-order-reject-write-json-compare-long-file || printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-write-json-compare-long-src; }"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-long-src"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-long-file"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

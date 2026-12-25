@@ -1,0 +1,538 @@
+#!/usr/bin/env python3
+"""Command-line launcher for Perform v1 (§§L-L2)."""
+
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+# Ensure `perform check` writes zero bytecode or cache files.
+sys.dont_write_bytecode = True
+
+ROOT = Path(__file__).resolve().parent
+COMPILER_DIR = ROOT / "compiler"
+READER_DIR = ROOT / "reader"
+if str(READER_DIR) not in sys.path:
+    sys.path.insert(0, str(READER_DIR))
+if str(COMPILER_DIR) not in sys.path:
+    sys.path.insert(0, str(COMPILER_DIR))
+
+INTRO_SWITCHES = frozenset({"-h", "--help", "-t", "--tree", "-a", "--about"})
+
+HELP_ALIASES = {
+    "basename": "file name",
+    "dirname": "parent folder",
+    "numeric sort": "sort lines",
+}
+
+USAGE_TEXT = (
+    "usage:\n"
+    "  perform check FILE.perform\n"
+    "  perform run FILE.perform [SWITCH ...] [-- ARG ...]\n"
+    "  perform build FILE.perform\n"
+    "  perform help [OPERATION]\n"
+    "  perform steps\n"
+    "  perform -h | --help | -a | --about\n"
+).encode("utf-8")
+
+# Seven §L2 groupings covering all 75 canonical operations once each (no IDs).
+STEP_GROUPS = (
+    ("Decisions and flow", (
+        ("choose", "branch on a condition or step outcome"),
+        ("repeat", "run steps for each item in a group"),
+        ("stop", "exit the enclosing repeat early"),
+        ("name a value", "save last or append to a named value"),
+        ("compare", "compare two values with a relation"),
+        ("hand back a result", "write output immediately"),
+        ("retry a step", "retry a step on pre-commit failure"),
+        ("do several at once", "run worker steps in parallel"),
+        ("do several in order and stop at the first failure", "run a sequence stopping on first failure"),
+        ("fail with a short message", "fail with lines on stderr"),
+    )),
+    ("Files and paths", (
+        ("read a file", "read a file or standard input"),
+        ("write a file", "write lines or exact bytes to a file"),
+        ("append", "append lines safely under parent-directory lock"),
+        ("list a directory", "list entries in a directory"),
+        ("find files by name", "search directory entries by glob"),
+        ("move, copy, or delete", "move, copy without overwrite, or delete an entry"),
+        ("watch a path", "watch a folder or file for changes"),
+        ("find files by age", "find files older or newer than a span"),
+        ("find files by size", "find files above or below a size"),
+        ("find files by permission", "find files matching permission bits"),
+        ("file exists", "test whether a regular file exists at the entry"),
+        ("same file contents", "compare two regular files byte for byte"),
+        ("join path", "join a base path and relative components"),
+        ("file name", "return the final normalized path component"),
+        ("parent folder", "return the normalized parent directory"),
+        ("relative path", "express a path relative to a base"),
+    )),
+    ("Text and lines", (
+        ("search text", "keep lines matching a pattern or label"),
+        ("replace text", "replace text purely or in place"),
+        ("split and join lines", "split text or join lines with dashes"),
+        ("match a pattern", "match a regex and capture up to three groups"),
+        ("sort lines", "sort lines lexically or numerically by field"),
+        ("drop repeated lines", "remove duplicate lines preserving order"),
+        ("take a field", "extract a field by delimiter or spaces"),
+        ("keep lines", "keep the first or last N lines"),
+        ("count each group", "count occurrences of each distinct line"),
+        ("count", "count lines in a value"),
+    )),
+    ("Data and tables", (
+        ("read JSON", "parse JSON or JSON Lines"),
+        ("write JSON", "write validated JSON or JSON Lines"),
+        ("get one field", "extract a field from JSON data"),
+        ("read a table", "read CSV rows or a single column"),
+        ("write a table", "write CSV headers or append a row"),
+        ("read a config file", "read a key from a config file"),
+        ("save a row", "insert a row into SQLite and return its id"),
+        ("find a row", "find a unique matching row in SQLite"),
+        ("change a row", "update a unique matching row in SQLite"),
+        ("delete a row", "delete a unique matching row in SQLite"),
+        ("zip and unzip", "pack or unpack a tar-gzip archive"),
+        ("read the text of a PDF", "extract text from a PDF file"),
+        ("resize an image", "resize an image file via magick"),
+    )),
+    ("Numbers and time", (
+        ("current time", "return the current time in a zone"),
+        ("wait", "pause for a number of seconds"),
+        ("how long something took", "time a nested step"),
+        ("format a time", "format epoch seconds"),
+        ("read a written time", "parse a written timestamp"),
+        ("change a time", "add or subtract a duration"),
+        ("clock", "run steps on a schedule"),
+        ("random number", "generate a random whole number"),
+        ("math", "perform integer arithmetic or min/max"),
+        ("hash", "compute the SHA-256 digest of a file"),
+        ("compare a secret", "constant-time compare a secret"),
+        ("random token", "generate a random token"),
+    )),
+    ("Commands", (
+        ("run a command", "run a program and capture status and output"),
+        ("environment", "set environment variables for a command"),
+        ("working directory", "change the working directory and return it"),
+        ("new user id", "make an unused username from given and family names"),
+        ("start a command and leave it running", "launch a background command"),
+        ("stop a running command", "stop a background command"),
+        ("raise privileges", "run a privileged step"),
+        ("program arguments", "read raw arguments or declared switches"),
+    )),
+    ("Network and services", (
+        ("HTTP request", "make an HTTP request"),
+        ("listen for HTTP", "serve HTTP requests"),
+        ("download to a file", "download a URL safely to a file"),
+        ("send mail", "send an email message"),
+        ("read the text of a web page", "extract text from a web page"),
+        ("watch a page", "poll a web page for changes"),
+    )),
+)
+
+H3_REPAIR_TEXT = (
+    "\nRead-test repair (§H3):\n"
+    "  line 6: in place cannot edit a file read by a choose test.\n"
+    "  A choose test does not leave a file open for editing.\n"
+    "  Save the contents, replace the text, then write the result.\n"
+    "  choose\n"
+    "    read a file as contents\n"
+    '      "config.txt"\n'
+    "    --- on success\n"
+    "    replace text\n"
+    "      from contents\n"
+    '      "debug=true"\n'
+    "      ---\n"
+    '      "debug=false"\n'
+    "    write a file\n"
+    '      "config.txt"\n'
+    "      last\n"
+    "    --- on missing\n"
+    "    hand back a result\n"
+    '      "No config file"\n'
+    '  Alternatively, read "config.txt" inside the success path directly above replace text and keep in place.\n'
+    "\nMissing vs unreadable files:\n"
+    "  Only a direct read a file test can route ENOENT (including a dangling link) silently to --- on missing.\n"
+    "  Empty files succeed. Inspection or read failures (directories, EACCES, ENOTDIR, ELOOP) take --- on error.\n"
+    "  Without --- on error, an uncovered error propagates with its reason on stderr and exit 1.\n"
+)
+
+MINIMAL_EXAMPLES = {
+    "choose": "choose\n  \"yes\"\n  ---\n  hand back a result\n    \"matched\"\n  ---\n  nothing",
+    "repeat": "repeat\n  \"a\"\n  \"b\"\n  hand back a result\n    this item",
+    "stop": "repeat\n  \"a\"\n  stop",
+    "name a value": "hand back a result\n  \"hi\"\nname a value\n  greeting",
+    "compare": "compare\n  1\n  1\n  equal",
+    "hand back a result": "hand back a result\n  \"hello\"",
+    "read a file": "read a file\n  \"config.txt\"",
+    "write a file": "write a file\n  \"out.txt\"\n  \"hello\"",
+    "append": "append\n  \"out.txt\"\n  \"line\"",
+    "list a directory": "list a directory\n  \".\"",
+    "find files by name": "find files by name\n  \"*.txt\"",
+    "move, copy, or delete": "move, copy, or delete\n  copy\n  \"a.txt\"\n  \"b.txt\"",
+    "search text": "read a file\n  \"app.log\"\nsearch text\n  \"ERROR\"",
+    "replace text": "hand back a result\n  \"old\"\nreplace text\n  \"old\"\n  ---\n  \"new\"",
+    "split and join lines": "split and join lines\n  \"a\"\n  \"b\"",
+    "read JSON": "read JSON\n  \"data.json\"",
+    "write JSON": "read JSON\n  \"in.json\"\nwrite JSON\n  \"out.json\"",
+    "get one field": "read JSON\n  \"data.json\"\nget one field\n  \"name\"",
+    "current time": "current time",
+    "wait": "wait\n  \"1\"",
+    "how long something took": "how long something took\n  wait\n    \"1\"",
+    "HTTP request": "HTTP request\n  GET\n  \"https://example.com\"\n  5",
+    "run a command": "run a command\n  \"echo\"\n  \"ok\"",
+    "environment": "run a command\n  \"env\"\n  environment\n    HOME=\"/home/user\"",
+    "working directory": "working directory\n  \".\"",
+    "count": "split and join lines\n  \"a\"\n  \"b\"\ncount",
+    "new user id": "name a value\n  secret\n  \"example\"\nnew user id\n  \"alice\"\n  \"acct\"\n  secret",
+    "fail with a short message": "fail with a short message\n  \"Something failed\"",
+    "retry a step": "retry a step\n  3\n  run a command\n    \"cat\"\n    \"report.txt\"",
+    "do several at once": "do several at once\n  2\n  repeat\n    \"a\"\n    \"b\"\n    hand back a result\n      this item",
+    "do several in order and stop at the first failure": "do several in order and stop at the first failure\n  hand back a result\n    \"ok\"",
+    "watch a path": "watch a path\n  1\n  \"inbox\"\n  hand back a result\n    last",
+    "match a pattern": "hand back a result\n  \"id=42\"\nmatch a pattern as hit\n  whole\n  \"id=([0-9]+)\"\n  last",
+    "read a table": "read a table\n  \"rows.csv\"",
+    "write a table": "write a table\n  columns\n  \"rows.csv\"\n  \"name\"\n  \"count\"",
+    "read a config file": "read a config file\n  \"app.conf\"\n  \"port\"",
+    "format a time": "current time\nformat a time\n  \"%Y-%m-%d\"",
+    "listen for HTTP": "listen for HTTP\n  8080\n  GET\n  \"/\"\n  hand back a result\n    \"ok\"",
+    "download to a file": "download to a file\n  \"https://example.com/f\"\n  \"f\"\n  10",
+    "start a command and leave it running": "start a command and leave it running\n  \"sleep\"\n  \"5\"",
+    "stop a running command": "start a command and leave it running\n  \"sleep\"\n  \"5\"\nstop a running command",
+    "save a row": "save a row\n  \"app.db\"\n  \"items\"\n  \"name\"\n  \"a\"",
+    "find a row": "find a row\n  \"app.db\"\n  \"items\"\n  \"name\"\n  \"a\"",
+    "change a row": "change a row\n  \"app.db\"\n  \"items\"\n  \"name\"\n  \"a\"\n  \"name\"\n  \"b\"",
+    "delete a row": "delete a row\n  \"app.db\"\n  \"items\"\n  \"name\"\n  \"a\"",
+    "random number": "random number\n  10",
+    "math": "math\n  2\n  3\n  add",
+    "hash": "hash\n  \"file.bin\"",
+    "compare a secret": "name a value\n  secret\n  \"example\"\nname a value\n  candidate\n  \"example\"\ncompare a secret\n  secret\n  candidate",
+    "random token": "random token\n  16\n  \"hex\"",
+    "send mail": "name a value\n  mail_pass\n  \"example\"\nsend mail\n  \"smtp.example.com\"\n  \"a@example.com\"\n  \"b@example.com\"\n  \"subj\"\n  mail_pass\n  ---\n  \"hello\"",
+    "read the text of a web page": "read the text of a web page\n  \"https://example.com\"\n  10",
+    "zip and unzip": "zip and unzip\n  zip\n  \"dir\"\n  \"out.tar.gz\"",
+    "read the text of a PDF": "read the text of a PDF\n  \"doc.pdf\"",
+    "resize an image": "resize an image\n  \"in.png\"\n  \"out.png\"\n  100\n  100",
+    "raise privileges": "raise privileges\n  \"id\"",
+    "program arguments": "program arguments",
+    "find files by age": "find files by age\n  \"backups\"\n  older than\n  \"7 days\"\n  strict walk",
+    "find files by size": "find files by size\n  \"downloads\"\n  larger than\n  \"1 MB\"",
+    "find files by permission": "find files by permission\n  \"bin\"\n  owner can run",
+    "sort lines": "read a file\n  standard input\nsort lines\n  largest first\n  spaces\n  1",
+    "drop repeated lines": "split and join lines\n  \"a\"\n  \"a\"\ndrop repeated lines",
+    "take a field": "hand back a result\n  \"01 ERROR api\"\ntake a field\n  spaces\n  3",
+    "keep lines": "split and join lines\n  \"a\"\n  \"b\"\n  \"c\"\nkeep lines\n  last\n  2",
+    "read a written time": "read a written time\n  \"2026-12-23\"",
+    "change a time": "current time\nchange a time\n  last\n  add\n  \"1 day\"",
+    "count each group": "split and join lines\n  \"a\"\n  \"b\"\n  \"a\"\ncount each group",
+    "watch a page": "watch a page\n  5\n  \"https://example.com\"\n  hand back a result\n    last",
+    "clock": "clock\n  every day at 09:00\n  \"UTC\"\n  hand back a result\n    \"tick\"",
+    "file exists": "file exists\n  \"config.txt\"",
+    "same file contents": "same file contents\n  \"a.bin\"\n  \"b.bin\"\n  second may be missing\n  require separate files",
+    "join path": "join path\n  \"backups/\"\n  \"photos/image.jpg\"",
+    "file name": "file name\n  from \"downloads/photos/cat.png/\"",
+    "parent folder": "parent folder\n  from \"downloads/photos/cat.png\"",
+    "relative path": "relative path\n  from \"downloads/east/a.tar\"\n  \"downloads\"",
+}
+
+def write_all_fd(fd: int, data: bytes) -> int:
+    prev = signal.signal(signal.SIGPIPE, signal.SIG_IGN)
+    try:
+        view = memoryview(data)
+        done = 0
+        total = len(view)
+        while done < total:
+            try:
+                wrote = os.write(fd, view[done:])
+            except InterruptedError:
+                continue
+            except OSError:
+                return 1
+            if wrote <= 0:
+                return 1
+            done += wrote
+        return 0
+    finally:
+        signal.signal(signal.SIGPIPE, prev)
+
+def write_stdout(data: bytes) -> int:
+    return write_all_fd(1, data)
+
+def write_stderr(data: bytes) -> int:
+    return write_all_fd(2, data)
+
+def usage_error(msg=None) -> int:
+    if msg:
+        write_stderr((msg + "\n").encode("utf-8"))
+    write_stderr(USAGE_TEXT)
+    return 2
+
+def load_compile():
+    import compile as cmod
+    return cmod
+
+def load_registry():
+    import registry
+    return registry
+
+def parse_language_sections():
+    sys.path.insert(0, str(ROOT / "compiler"))
+    try:
+        import help_data
+        return dict(help_data.LOCKED_SECTIONS)
+    finally:
+        if str(ROOT / "compiler") in sys.path:
+            sys.path.remove(str(ROOT / "compiler"))
+
+
+def cmd_help_topic(topic: str) -> int:
+    canon = HELP_ALIASES.get(topic, topic)
+    registry = load_registry()
+    op = registry.BY_NAME.get(canon)
+    if op is None:
+        return usage_error(f"unknown help topic: {topic}")
+    sections = parse_language_sections()
+    body, fails = sections.get(op.id, ""), ""
+
+    def counts(extra):
+        maximum = "unbounded" if op.max_children is None else op.max_children + extra
+        if op.id == 16 and extra:
+            maximum = 2
+        if op.id == 61:
+            return f"{1 + extra} or {3 + extra}"
+        return f"min={op.min_children + extra}, max={maximum}"
+
+    children = counts(0)
+    if op.from_ok:
+        children = f"without from {children}, with from {counts(1)}"
+    binding = {
+        "a": "not allowed",
+        "x": "not allowed",
+        "a/q": "only for move or copy inside watch a path",
+        "v/a": "only without switches",
+        "b": "requires a result on every continuing path",
+        "p": "requires an incoming result",
+    }.get(op.result, "permitted when a result is produced")
+    parts = [
+        f"Operation: {op.name}",
+        f"Signature / child order: {op.signature}",
+        f"Children: {children}",
+        f"from allowed: {'yes' if op.from_ok else 'no'}",
+        f"as binding: {binding}",
+        f"Result kind: {op.result}",
+        f"Effects: {op.effects}",
+        f"Testable in choose: {'yes' if op.testable else 'no'}",
+        f"Can reject at runtime: {'yes' if op.can_reject else 'no'}",
+        f"Dependencies / tools: {', '.join(op.tools) if op.tools else 'none'}",
+    ]
+    if topic in HELP_ALIASES:
+        parts.insert(0, f"Lookup alias: {topic} -> {canon}")
+    if body:
+        parts.extend(["", "Contract:", body])
+    if fails:
+        parts.extend(["", f"Failure reasons: {fails}"])
+    ex = MINIMAL_EXAMPLES.get(canon)
+    if ex:
+        parts.extend(["", "Example:"])
+        for ln in ex.splitlines():
+            parts.append("  " + ln)
+    text = "\n".join(parts) + "\n"
+    if canon in ("choose", "read a file", "replace text", "write a file"):
+        text += H3_REPAIR_TEXT
+    return write_stdout(text.encode("utf-8"))
+
+def cmd_steps() -> int:
+    registry = load_registry()
+    listed = []
+    out = []
+    for heading, items in STEP_GROUPS:
+        out.append(f"{heading}:")
+        for name, desc in items:
+            if name not in registry.BY_NAME:
+                write_stderr(f"internal error: unknown op {name}\n".encode("utf-8"))
+                return 1
+            listed.append(name)
+            out.append(f"  {name} - {desc}")
+        out.append("")
+    if len(listed) != 75 or len(set(listed)) != 75:
+        write_stderr(b"internal error: step catalog incomplete\n")
+        return 1
+    return write_stdout(("\n".join(out).rstrip() + "\n").encode("utf-8"))
+
+def _validate_listing_path(listing: str) -> bool:
+    if not listing.endswith(".perform"):
+        write_stderr(b"the listing path ends in .perform\n")
+        return False
+    stem = Path(listing).name[:-len(".perform")]
+    if not stem or stem in (".", ".."):
+        write_stderr(b"the listing path ends in .perform\n")
+        return False
+    return True
+
+def cmd_check(listing: str) -> int:
+    if not _validate_listing_path(listing):
+        return 1
+    cmod = load_compile()
+    status, _steps, _raw = cmod.compile_bundle(listing)
+    return status
+
+def cmd_build(listing: str) -> int:
+    if not _validate_listing_path(listing):
+        return 1
+    cmod = load_compile()
+    return cmod.main([str(COMPILER_DIR / "compile.py"), listing])
+
+def cmd_run(argv) -> int:
+    if not argv:
+        return usage_error("missing listing path")
+    listing = argv[0]
+    rest = argv[1:]
+    switches = []
+    prog_args = []
+    if "--" in rest:
+        idx = rest.index("--")
+        before = rest[:idx]
+        after = rest[idx + 1:]
+        for w in before:
+            if w not in INTRO_SWITCHES:
+                return usage_error(f"unexpected argument before --: {w}")
+            switches.append(w)
+        prog_args = ["--"] + after
+    else:
+        for w in rest:
+            if w not in INTRO_SWITCHES:
+                return usage_error(f"program arguments require -- before: {w}")
+            switches.append(w)
+    if not _validate_listing_path(listing):
+        return 1
+    stem = Path(listing).name[:-len(".perform")]
+    cmod = load_compile()
+    status, steps, raw_bytes = cmod.compile_bundle(listing)
+    if status != 0:
+        return status
+    sigs = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP, signal.SIGQUIT)
+    td = None
+    child = None
+    phase = ["compile"]
+    interrupted = [None]
+    old_handlers = {}
+    def _forward(signum, _frame):
+        if interrupted[0] is None:
+            interrupted[0] = signum
+        if phase[0] == "compile":
+            cmod.signal_active_proc(signum)
+        elif phase[0] == "wait" and child is not None and child.poll() is None:
+            try:
+                child.send_signal(signum)
+            except OSError:
+                pass
+    def _restore_handlers():
+        for sig, handler in old_handlers.items():
+            signal.signal(sig, handler)
+        old_handlers.clear()
+    cmod.clear_cancel()
+    for sig in sigs:
+        prev = signal.getsignal(sig)
+        old_handlers[sig] = prev
+        if prev != signal.SIG_IGN:
+            signal.signal(sig, _forward)
+    try:
+        td = tempfile.mkdtemp(prefix="perform-run-")
+        os.chmod(td, 0o700)
+        binary = Path(td) / stem
+        wrote = cmod.write_binary(listing, binary, steps, listing_bytes=raw_bytes, ir_dir=td, drop_stale=False, use_dest_lock=False)
+        if interrupted[0] is not None or cmod._CANCEL_SIGNAL[0] is not None:
+            return 128 + (interrupted[0] if interrupted[0] is not None else cmod._CANCEL_SIGNAL[0])
+        if wrote != 0:
+            return wrote
+        child_dispositions = [
+            (s, signal.SIG_IGN if old_handlers[s] == signal.SIG_IGN else signal.SIG_DFL)
+            for s in sigs
+        ]
+        def _child_preexec():
+            # Reset handlers before restoring orig_mask so a signal between
+            # fork and exec cannot invoke the parent's _forward in the child.
+            for s, disp in child_dispositions:
+                signal.signal(s, disp)
+            signal.pthread_sigmask(signal.SIG_SETMASK, orig_mask)
+        # Block termination signals across Popen() and binding child so no
+        # signal can drop an already-spawned child.
+        orig_mask = signal.pthread_sigmask(signal.SIG_BLOCK, sigs)
+        try:
+            if interrupted[0] is not None:
+                return 128 + interrupted[0]
+            try:
+                child = subprocess.Popen(
+                    [str(binary)] + switches + prog_args,
+                    preexec_fn=_child_preexec,
+                )
+            except OSError as exc:
+                write_stderr(f"could not run {stem}: {exc}\n".encode("utf-8", errors="replace"))
+                return 1
+            phase[0] = "wait"
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, orig_mask)
+        rc = child.wait()
+        phase[0] = "done"
+        if rc < 0:
+            return 128 + (-rc)
+        return rc
+    finally:
+        phase[0] = "done"
+        if td is not None:
+            shutil.rmtree(td, ignore_errors=True)
+        cmod.clear_cancel()
+        if old_handlers:
+            orig_mask = signal.pthread_sigmask(signal.SIG_BLOCK, sigs)
+            try:
+                _restore_handlers()
+            finally:
+                signal.pthread_sigmask(signal.SIG_SETMASK, orig_mask)
+
+def main(argv) -> int:
+    if len(argv) < 2:
+        return usage_error()
+    cmd = argv[1]
+    args = argv[2:]
+    if cmd in ("-h", "--help"):
+        if args:
+            return usage_error()
+        ref = (ROOT / "AGENT-REFERENCE.md").read_bytes()
+        return write_stdout(USAGE_TEXT + b"\n" + ref)
+    if cmd in ("-a", "--about"):
+        if args:
+            return usage_error()
+        cmod = load_compile()
+        return write_stdout(cmod.ABOUT)
+    if cmd == "help":
+        if not args:
+            ref = (ROOT / "AGENT-REFERENCE.md").read_bytes()
+            return write_stdout(ref)
+        if len(args) == 1:
+            return cmd_help_topic(args[0])
+        return usage_error()
+    if cmd == "steps":
+        if args:
+            return usage_error()
+        return cmd_steps()
+    if cmd == "check":
+        if len(args) != 1:
+            return usage_error()
+        return cmd_check(args[0])
+    if cmd == "build":
+        if len(args) != 1:
+            return usage_error()
+        return cmd_build(args[0])
+    if cmd == "run":
+        if not args:
+            return usage_error()
+        return cmd_run(args)
+    return usage_error(f"unknown command: {cmd}")
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv))
+    except KeyboardInterrupt:
+        sys.exit(128 + signal.SIGINT)

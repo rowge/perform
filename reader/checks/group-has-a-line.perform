@@ -1,0 +1,6 @@
+# count each group has a line under it.
+
+read a file
+  "names.txt"
+count each group
+  "extra"

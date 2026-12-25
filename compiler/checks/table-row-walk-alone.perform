@@ -1,0 +1,4 @@
+# The one-line read writes each data row.
+
+read a table
+  "compiler/checks/table-row-walk.csv"

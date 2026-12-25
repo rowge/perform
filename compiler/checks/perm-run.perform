@@ -1,0 +1,5 @@
+# The owner can run.
+
+find files by permission
+  "compiler/checks/perm-place"
+  owner can run

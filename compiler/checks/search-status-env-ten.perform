@@ -1,0 +1,21 @@
+# 10 is greater than 2 as numbers.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "exit 10"
+  environment
+    HOME
+search text
+  "yes"
+choose
+  compare
+    command status
+    "2"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

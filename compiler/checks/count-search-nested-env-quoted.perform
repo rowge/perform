@@ -1,0 +1,29 @@
+# Quotes around the environment name are not part of the name.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+search text
+  "kept-mark"
+choose
+  compare
+    count
+      "count of kept lines"
+    "1"
+    equal
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    fail with a short message
+      "no"
+  ---
+  nothing

@@ -1,0 +1,5 @@
+# Keep the first copy of each line in a file.
+
+read a file
+  "names.txt"
+drop repeated lines

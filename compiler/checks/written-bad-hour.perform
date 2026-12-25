@@ -1,0 +1,4 @@
+# Hour 24 is not a real hour. The checker lets the shape through.
+
+read a written time
+  "2020-01-01 24:00"

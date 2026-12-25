@@ -1,0 +1,4 @@
+# append has the file and no text to add. Piece 3 rejects this.
+
+append
+  "the log"

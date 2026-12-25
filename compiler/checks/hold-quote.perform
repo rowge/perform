@@ -1,0 +1,19 @@
+# A quote pair around the moved file and the finished file is not part of them.
+
+watch a path
+  "1"
+  "/tmp/hold-quote-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-quote-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "case \"$1\" in */.clip.mkv.incoming) printf 'new\n' > \"$2\" ;; *) exit 1 ;; esac"
+      "sh"
+      "the moved file"
+      "the finished file"

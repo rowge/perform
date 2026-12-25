@@ -1,0 +1,9 @@
+# A count other than 8 stays quiet.
+
+do several at once
+  "1"
+  repeat
+    "the video files"
+    run a command
+      "/usr/bin/touch"
+      "probe-eight-count-mark"

@@ -1,0 +1,9 @@
+# Make a username.
+
+name a value
+  taken
+  "other.name"
+new user id
+  "Jane"
+  "Doe"
+  taken

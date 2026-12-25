@@ -1,0 +1,7 @@
+# search text is followed by a step other than name a value. Piece 3 rejects this.
+
+search text
+  from "text"
+  "FAIL"
+  read a file
+    "the file"

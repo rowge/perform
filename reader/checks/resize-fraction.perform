@@ -1,0 +1,7 @@
+# resize an image rejects a fractional height. D304.
+
+resize an image
+  "the photo"
+  "the small photo"
+  "800"
+  "1.5"

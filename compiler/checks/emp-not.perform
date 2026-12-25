@@ -1,0 +1,13 @@
+# No lines is not "not equal" to empty.
+
+choose
+  compare
+    "problems"
+    "empty"
+    not equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

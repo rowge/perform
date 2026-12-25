@@ -1,0 +1,38 @@
+# A fail on the first member stops the repeat.
+
+repeat
+  "one"
+  "two"
+  run a command
+    "ssh -F ssh/config"
+    this item
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    choose
+      read a written time as stamp_time
+        last
+      --- on success
+      choose
+        compare
+          math
+            current time
+            stamp_time
+            subtract
+          93600
+          greater than
+        ---
+        fail with a short message
+          "ran"
+        ---
+        hand back a result
+          "fresh"
+      --- on error
+      hand back a result
+        "bad"
+    ---
+    hand back a result
+      "miss"

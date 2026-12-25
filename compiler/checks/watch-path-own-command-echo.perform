@@ -1,0 +1,15 @@
+# The command's standard output stays off the screen.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-cmd-echo-dir"
+    run a command
+      "/bin/echo"
+      "hi"

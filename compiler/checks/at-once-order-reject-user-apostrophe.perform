@@ -1,0 +1,19 @@
+# A first name that is only an apostrophe cannot be folded.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      new user id
+        "'"
+        "Doe"
+        "people"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-user-apostrophe-mark"
+hand back a result
+  last

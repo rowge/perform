@@ -1,0 +1,11 @@
+# A name holding two lines stays the letters of the file name.
+
+name a value
+  kind
+  "*"
+name a value
+  kind
+  ".py"
+find files by name
+  "compiler/checks/find-place"
+  kind

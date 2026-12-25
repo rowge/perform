@@ -1,0 +1,6 @@
+# One day after the clock, plural unit.
+
+change a time
+  current time
+  add
+  "1 days"

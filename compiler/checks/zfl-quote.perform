@@ -1,0 +1,11 @@
+# A quote pair around the path line is not part of the phrase.
+
+run a command
+  "/bin/echo"
+  "/tmp/zfl-place/pre-FAIL-post.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

@@ -1,0 +1,5 @@
+# Reads one JSON value on each line, with no line break at the end of the file.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-bare.json"

@@ -1,0 +1,5 @@
+# A command that cannot start never reaches the stop.
+
+start a command and leave it running
+  "perform-no-such-command"
+stop a running command

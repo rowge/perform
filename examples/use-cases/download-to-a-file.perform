@@ -1,0 +1,6 @@
+# Download the UniFi installer. Stop after five minutes with no bytes.
+
+download to a file
+  "the installer address"
+  "the installer file"
+  "300"

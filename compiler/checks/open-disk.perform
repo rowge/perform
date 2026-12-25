@@ -1,0 +1,18 @@
+# The disk command after the opening writes nothing.
+
+working directory
+  "."
+name a value
+  problems
+name a value
+  warnings
+name a value
+  pending
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+run a command
+  "echo"
+  "ran"

@@ -1,0 +1,12 @@
+# A step after these two stays quiet.
+
+read a table
+  "/tmp/power-471-later.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item
+hand back a result
+  "should-show"

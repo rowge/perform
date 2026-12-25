@@ -1,0 +1,10 @@
+# A different text line beside the hand back stays unperformed.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  write a file
+    "compiler/checks/watch-page-both-other-mark"
+    "kept"
+  hand back a result
+    "the new text"

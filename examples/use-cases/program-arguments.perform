@@ -1,0 +1,14 @@
+# A desktop toy. -c and --color take one word. -d and --dance are the same yes-or-no switch.
+# -d alone, or --dance yes, means on. The value is yes. -d no, or leaving it out, leaves the value empty.
+
+program arguments
+  "-c --color"
+  value as color
+  "-d --dance"
+  yes or no as dance
+  "--label"
+  value as flag_label
+compare
+  dance
+  "yes"
+  equal

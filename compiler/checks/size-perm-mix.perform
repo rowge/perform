@@ -1,0 +1,8 @@
+# A size find and a permission find. This page writes nothing.
+
+find files by size
+  "."
+  larger than
+  "10 bytes"
+find files by permission
+  others can write

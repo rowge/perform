@@ -1,0 +1,30 @@
+# A bad status takes the inner fail path.
+
+run a command
+  "/bin/false"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  nothing
+  ---
+  choose
+    compare
+      "1"
+      "0"
+      equal
+    ---
+    hand back a result
+      "inner"
+    ---
+    fail with a short message
+      "no"

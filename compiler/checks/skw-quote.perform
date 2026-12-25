@@ -1,0 +1,11 @@
+# skw-quote
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "the file"
+  search text
+    "red"

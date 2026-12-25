@@ -1,0 +1,11 @@
+# A comma and a quote in the row.
+
+write a table
+  columns
+  "/tmp/table-470-quote.csv"
+  "name"
+  "note"
+write a table
+  "/tmp/table-470-quote.csv"
+  "a,b"
+  "say \"hi\""

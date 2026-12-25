@@ -1,0 +1,34 @@
+# The status can sit on the right.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/fea-place/right-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/sh"
+    "-c"
+    "exit 10"
+choose
+  compare
+    "2"
+    command status
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

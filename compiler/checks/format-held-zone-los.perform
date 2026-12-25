@@ -1,0 +1,9 @@
+# The zone is the one line held under place.
+
+name a value
+  place
+  "America/Los_Angeles"
+current time
+  place
+format a time
+  "%Y-%m-%d %H:%M %Z"

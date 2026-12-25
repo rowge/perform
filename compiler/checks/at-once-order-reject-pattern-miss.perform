@@ -1,0 +1,19 @@
+# A miss still runs the later command.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      match a pattern
+        search
+        "ok"
+        "zz"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

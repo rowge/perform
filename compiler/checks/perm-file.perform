@@ -1,0 +1,5 @@
+# The path is a file.
+
+find files by permission
+  "compiler/checks/perm-place/read.txt"
+  owner can read

@@ -1,0 +1,9 @@
+# Mark the invite used.
+
+change a row
+  "the invite database"
+  "invites"
+  "code"
+  "the code"
+  "status"
+  "used"

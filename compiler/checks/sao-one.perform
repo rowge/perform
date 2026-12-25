@@ -1,0 +1,5 @@
+# A single start still leaves the command running.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"

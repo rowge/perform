@@ -1,0 +1,7 @@
+# One day after 2020-02-29 UTC.
+
+change a time
+  read a written time
+    "2020-02-29"
+  add
+  "1 day"

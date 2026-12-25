@@ -1,0 +1,19 @@
+# A fraction is not a count of letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      random token
+        "1.5"
+        "ab"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-token-write-fraction-mark"
+write a file
+  "compiler/checks/at-once-order-reject-token-write-fraction.txt"
+  last

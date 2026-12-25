@@ -1,0 +1,11 @@
+# A quote pair around the move lines is not part of them.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    "the paths that changed"
+    move, copy, or delete
+      "move"
+      "the path"
+      "compiler/checks/watch-move-quoted-dst"

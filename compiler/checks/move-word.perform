@@ -1,0 +1,6 @@
+# The word is not move, copy, or delete.
+
+move, copy, or delete
+  "rename"
+  "compiler/checks/move-place/plain.txt"
+  "compiler/checks/move-place/other.txt"

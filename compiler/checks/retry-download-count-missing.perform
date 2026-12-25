@@ -1,0 +1,8 @@
+# A count tries a missing address three times.
+
+retry a step
+  "3"
+  download to a file
+    "http://127.0.0.1:18765/nope"
+    "compiler/checks/retry-download-count-missing-out.txt"
+    "1"

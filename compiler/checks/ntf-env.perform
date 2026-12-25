@@ -1,0 +1,16 @@
+# Environment under the notify command stays.
+
+run a command
+  "notify-send"
+  "House check needs you"
+  environment
+    DISPLAY
+    XDG_RUNTIME_DIR
+    DBUS_SESSION_BUS_ADDRESS
+choose
+  "the notification command failed"
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing

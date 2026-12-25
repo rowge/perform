@@ -1,0 +1,10 @@
+# A span of zero on the outer change is rejected.
+
+change a time
+  change a time
+    read a written time
+      "2020-01-01"
+    add
+    "1 day"
+  add
+  "0 days"

@@ -1,0 +1,11 @@
+# Count among other steps still writes nothing.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+count
+  "count of kept lines"
+hand back a result
+  "later"

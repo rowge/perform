@@ -1,0 +1,10 @@
+# One request with a header and a JSON file stays the program already built.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18767/user"
+  "5"
+  "X-Emby-Token"
+  "stand-in"
+  read JSON
+    "compiler/checks/http-two.json"

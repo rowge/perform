@@ -1,0 +1,11 @@
+# Start, stop, another step, and a new start.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+stop a running command
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

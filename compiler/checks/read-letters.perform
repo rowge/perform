@@ -1,0 +1,7 @@
+# A path that is not a stored name stays the letters.
+
+name a value
+  problems
+  "disk failed"
+read a file
+  "compiler/checks/read-file.txt"

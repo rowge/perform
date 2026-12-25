@@ -1,0 +1,6 @@
+# One file, then one field, still writes that field.
+
+read JSON
+  "/tmp/json-474-one.json"
+get one field
+  "library"

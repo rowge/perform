@@ -1,0 +1,31 @@
+# Both paths are a choose. This still writes nothing.
+
+choose
+  compare
+    "1"
+    "1"
+    equal
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    hand back a result
+      "left"
+    ---
+    hand back a result
+      "left"
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    hand back a result
+      "right"
+    ---
+    hand back a result
+      "right"

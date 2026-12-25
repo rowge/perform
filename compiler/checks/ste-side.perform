@@ -1,0 +1,6 @@
+# A stop with one other step and no start still rejects that stop.
+
+stop a running command
+  "the running command"
+hand back a result
+  "left-alone"

@@ -1,0 +1,19 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      download to a file
+        "http://127.0.0.1:1/no"
+        "compiler/checks/at-once-order-reject-download-write-one-down.txt"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-download-write-one-mark"
+write a file
+  "compiler/checks/at-once-order-reject-download-write-one-out.txt"
+  last

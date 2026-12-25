@@ -1,0 +1,16 @@
+# An empty last command writes no bytes.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/bin/true"
+write a file
+  "compiler/checks/at-once-order-write-empty.txt"
+  last

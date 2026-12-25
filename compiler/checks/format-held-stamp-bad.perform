@@ -1,0 +1,10 @@
+# A zone the system cannot read still fails in current time.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"
+name a value
+  stamp
+format a time
+  stamp

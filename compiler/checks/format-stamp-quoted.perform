@@ -1,0 +1,7 @@
+# A quote pair around the name is not part of the name.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp

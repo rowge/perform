@@ -1,0 +1,8 @@
+# A tick during the wait is skipped.
+
+clock
+  every 1 second
+  wait
+    "1.5"
+  hand back a result
+    "morning"

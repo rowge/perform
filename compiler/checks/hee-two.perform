@@ -1,0 +1,14 @@
+# Two search lines. The kept lines sit between the other lines.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'ok\nErr: disk\nE: Failed to fetch foo\n'"
+search text
+  "Err:"
+  "E: Failed to fetch"
+append
+  "compiler/checks/hee-two-log"
+  "----- head -----"
+  "the Err and E lines"
+  "----- end -----"

@@ -1,0 +1,25 @@
+# Each matching line gets the label.
+
+run a command as cmd_out
+  "/bin/printf"
+  "%s\n"
+  "FAIL one"
+  "FAIL two"
+  environment
+    HOME
+search text
+  "FAIL"
+  name a value
+    the_failure
+    label "angelwatch: {}"
+choose
+  compare
+    count
+      "count of FAIL lines"
+    "2"
+    equal
+  ---
+  fail with a short message
+    cmd_out
+  ---
+  nothing

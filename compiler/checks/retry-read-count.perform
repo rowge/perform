@@ -1,0 +1,6 @@
+# A file that is there is read once, even when the count is 3.
+
+retry a step
+  "3"
+  read a file
+    "compiler/checks/read-file.txt"

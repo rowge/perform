@@ -1,0 +1,7 @@
+# A write followed by another step is not this tree.
+
+write a file
+  "compiler/checks/write-among.txt"
+  "no"
+hand back a result
+  "no"

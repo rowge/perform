@@ -1,0 +1,5 @@
+# Reads a file, then reads that text as one JSON value.
+
+read a file
+  "compiler/checks/json-place/one.json"
+read JSON

@@ -1,0 +1,5 @@
+# read the text of a web page rejects inf. D304.
+
+read the text of a web page
+  "the page address"
+  "inf"

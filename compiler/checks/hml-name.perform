@@ -1,0 +1,22 @@
+# A one-line name is not printed.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'alpha\nbeta FAIL\n'"
+search text as matches
+  "FAIL"
+  name a value
+    problems
+choose
+  compare
+    count
+      from matches
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

@@ -1,0 +1,9 @@
+# The old block is not in the file.
+
+read a file
+  "compiler/checks/replace-absent.txt"
+replace text
+  in place
+  "missing"
+  ---
+  "other"

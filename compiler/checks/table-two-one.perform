@@ -1,0 +1,8 @@
+# One write of the names.
+
+write a table
+  columns
+  "/tmp/table-470-one.csv"
+  "library"
+  "path"
+  "ext"

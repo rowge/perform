@@ -1,0 +1,7 @@
+# A bad zone on every 1 second is not read.
+
+clock
+  every 1 second
+  "Not/AZone"
+  hand back a result
+    "morning"

@@ -1,0 +1,6 @@
+# Download bytes into a file.
+
+download to a file
+  "http://127.0.0.1:18765/ok"
+  "compiler/checks/got.bin"
+  "60"

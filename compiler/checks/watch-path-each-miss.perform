@@ -1,0 +1,9 @@
+# A missing path is still the watch failure.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-each-miss"
+  repeat
+    last
+    hand back a result
+      this item

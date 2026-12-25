@@ -1,0 +1,14 @@
+# The command can see the named value beside three other steps.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf %s \"$HOME\" > /tmp/perform-m3o-home"
+  environment
+    HOME
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+hand back a result
+  "again"

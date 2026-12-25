@@ -1,0 +1,14 @@
+# rpw-groups
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  the groups
+  read a file
+    this item
+  replace text
+    in place
+    "old"
+    ---
+    "new"

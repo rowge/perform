@@ -1,0 +1,5 @@
+# write a table has columns and a file, and no column name. Piece 5 rejects this.
+
+write a table
+  columns
+  "the files table"

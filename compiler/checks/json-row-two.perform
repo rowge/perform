@@ -1,0 +1,8 @@
+# Two fields of one file still write the inner field.
+
+read JSON
+  "/tmp/json-474-two.json"
+get one field
+  "library"
+get one field
+  "name"

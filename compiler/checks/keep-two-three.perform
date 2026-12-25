@@ -1,0 +1,17 @@
+# Three pairs write nothing and do not keep lines.
+
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  last
+  "20"
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  first
+  "1"
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  last
+  "20"

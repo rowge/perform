@@ -1,0 +1,19 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-two-folder"
+        "compiler/checks/at-once-order-reject-zip-two-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-two-mark"
+hand back a result
+  last

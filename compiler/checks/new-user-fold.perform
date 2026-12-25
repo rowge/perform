@@ -1,0 +1,9 @@
+# A whole program whose name cannot be folded.
+
+name a value
+  taken
+  "other.name"
+new user id
+  "Ann"
+  "!"
+  taken

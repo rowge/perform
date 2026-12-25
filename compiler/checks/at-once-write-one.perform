@@ -1,0 +1,12 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-write-one-mark"
+write a file
+  "compiler/checks/at-once-write-one.txt"
+  last

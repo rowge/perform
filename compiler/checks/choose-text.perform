@@ -1,0 +1,13 @@
+# beta is greater than alpha as characters.
+
+choose
+  compare
+    "beta"
+    "alpha"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

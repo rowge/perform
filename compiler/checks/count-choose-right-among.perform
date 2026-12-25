@@ -1,0 +1,18 @@
+# This choose among other steps writes nothing.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    "0"
+    count
+      "count of Inst lines"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"
+hand back a result
+  "later"

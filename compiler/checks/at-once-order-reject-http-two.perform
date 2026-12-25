@@ -1,0 +1,19 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      HTTP request
+        GET
+        "http://127.0.0.1:1/no"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-http-two-mark"
+hand back a result
+  last

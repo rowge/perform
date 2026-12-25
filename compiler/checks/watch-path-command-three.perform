@@ -1,0 +1,15 @@
+# A third step inside the repeat still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-dst"
+    run a command
+      "/bin/true"
+    hand back a result
+      "ok"

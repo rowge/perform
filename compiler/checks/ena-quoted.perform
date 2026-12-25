@@ -1,0 +1,10 @@
+# Quotes around a name are not part of the name.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/ena-place/quoted-mark.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/ena-place/quoted.pid; exec sleep 30"
+  environment
+    PERFORM_START_MARK
+hand back a result
+  "left-alone"

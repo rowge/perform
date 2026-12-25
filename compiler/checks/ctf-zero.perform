@@ -1,0 +1,8 @@
+# The span is zero.
+
+change a time
+  "1577836800"
+  add
+  "0 days"
+format a time
+  "%Y-%m-%d"

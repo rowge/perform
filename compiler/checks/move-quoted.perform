@@ -1,0 +1,6 @@
+# Quotes around a path are not part of the path.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/quoted.txt"
+  "compiler/checks/move-place/quoted-moved.txt"

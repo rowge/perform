@@ -1,0 +1,10 @@
+# A step after the failed reply does not run.
+
+listen for HTTP
+  "18082"
+  GET
+  "/health"
+  fail with a short message
+    "no"
+hand back a result
+  "later"

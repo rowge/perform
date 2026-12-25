@@ -1,0 +1,4 @@
+# This process cannot read the file.
+
+read JSON
+  "compiler/checks/json-place/closed.json"

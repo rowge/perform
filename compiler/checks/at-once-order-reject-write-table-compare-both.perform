@@ -1,0 +1,30 @@
+# Both members write a table into a directory.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir -p compiler/checks/at-once-order-reject-write-table-compare-both-file"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-compare-both-file"
+        "library"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-table-compare-both-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

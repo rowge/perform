@@ -1,0 +1,9 @@
+# A line that was never stored stays the letters beside a name.
+
+name a value
+  problems
+  "disk failed"
+hand back a result
+  "head"
+  problems
+  "tail"

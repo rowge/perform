@@ -1,0 +1,6 @@
+# a** is an extended regular expression. C139.
+
+match a pattern
+  search
+  "a**"
+  "aa"

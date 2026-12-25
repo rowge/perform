@@ -1,0 +1,10 @@
+# skw-list-missing
+
+list a directory
+  "compiler/checks/skw-no-list"
+repeat
+  last
+  read a file
+    this item
+  search text
+    "red"

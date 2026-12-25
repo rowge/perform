@@ -1,0 +1,6 @@
+# The directory name has a space.
+
+find files by age
+  "compiler/checks/age space"
+  older than
+  "1 days"

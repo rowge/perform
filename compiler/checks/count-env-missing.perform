@@ -1,0 +1,8 @@
+# A command that cannot start exits 1 and does not write a count.
+
+run a command
+  "compiler/checks/no-such-count-env"
+  environment
+    HOME
+count
+  "count of kept lines"

@@ -1,0 +1,33 @@
+# A status that is not 0 takes the other path.
+
+find files by name
+  "compiler/checks/csw-false-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

@@ -1,0 +1,13 @@
+# -1 is greater than -3.
+
+choose
+  compare
+    "-1"
+    "-3"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

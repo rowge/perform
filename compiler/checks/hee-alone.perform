@@ -1,0 +1,5 @@
+# No search has run. The letters stay.
+
+append
+  "compiler/checks/hee-alone-log"
+  the Err and E lines

@@ -1,0 +1,29 @@
+# A quote mark inside the path stays.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fcn-place/FAIL\"x.txt"
+search text
+  "FAIL"
+read a file
+  "compiler/checks/fcn-place/FAIL\"x.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

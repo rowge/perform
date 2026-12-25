@@ -1,0 +1,19 @@
+# A wrong name starts sleep, leaves an empty file, and writes three error lines.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running
+        "/bin/sleep"
+        "90"
+      stop a running command
+        "other"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-stop-write-bad-mark"
+write a file
+  "compiler/checks/at-once-order-reject-stop-write-bad.txt"
+  last

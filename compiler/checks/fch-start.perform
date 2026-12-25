@@ -1,0 +1,30 @@
+# A missing command does not search.
+
+run a command
+  "perform-no-such-fch"
+  "compiler/checks/fch-place/quiet.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ran"
+  ---
+  hand back a result
+    "ran"

@@ -1,0 +1,6 @@
+# A span at the top of the whole-number range.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "9223372036854775807 days"

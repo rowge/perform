@@ -1,0 +1,7 @@
+# Runs echo, then keeps the line that contains FAIL.
+
+run a command
+  "/bin/echo"
+  "alpha FAIL beta"
+search text
+  "FAIL"

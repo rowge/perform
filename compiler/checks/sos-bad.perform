@@ -1,0 +1,7 @@
+# A different stop line, then a start.
+
+stop a running command
+  "sleep"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

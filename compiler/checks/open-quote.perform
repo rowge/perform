@@ -1,0 +1,17 @@
+# A quoted stamp is the same name.
+
+working directory
+  "."
+name a value
+  problems
+name a value
+  warnings
+name a value
+  pending
+current time
+format a time
+  "%Y-%m-%d %H:%M %Z"
+name a value
+  stamp
+hand back a result
+  "stamp"

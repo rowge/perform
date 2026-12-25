@@ -1,0 +1,11 @@
+# Text already in the file stays.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'Err: new\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-old-log"
+  "the Err and E lines"

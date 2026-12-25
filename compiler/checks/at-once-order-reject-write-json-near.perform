@@ -1,0 +1,19 @@
+# A line that is not exactly the results stays the letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-near"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-near-out"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-near-mark"
+hand back a result
+  "see the results"

@@ -1,0 +1,10 @@
+# The at once step alone stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-only-mark"

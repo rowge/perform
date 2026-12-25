@@ -1,0 +1,5 @@
+# Read one setting from the homeserver YAML.
+
+read a config file
+  "the homeserver config"
+  "registration_shared_secret"

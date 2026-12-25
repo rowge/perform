@@ -1,0 +1,11 @@
+# A join with no one-line name before the append is not this tree.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  problems
+  "tail"
+append
+  "compiler/checks/append-gap-out.txt"
+  problems

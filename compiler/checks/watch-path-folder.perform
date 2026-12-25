@@ -1,0 +1,8 @@
+# A folder that can be listed still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-folder"
+  write a file
+    "compiler/checks/watch-path-mark"
+    "changed"

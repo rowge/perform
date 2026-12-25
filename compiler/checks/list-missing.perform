@@ -1,0 +1,4 @@
+# A missing directory is not created.
+
+list a directory
+  "compiler/checks/list-missing"

@@ -1,0 +1,9 @@
+# A hand back of a different name stays quiet.
+
+repeat
+  "one"
+  name a value
+    problems
+    "host: apt update failed"
+hand back a result
+  "warnings"

@@ -1,0 +1,6 @@
+# A missing command does not run the later words.
+
+run a command
+  "notify-send"
+  "title"
+  the lines

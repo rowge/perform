@@ -1,0 +1,14 @@
+# The other path is nothing.
+
+run a command
+  "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "no"
+  ---
+  nothing

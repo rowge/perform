@@ -1,0 +1,14 @@
+# The first body file is missing. The later request does not run.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18767/user"
+  "5"
+  "X-Emby-Token"
+  "stand-in"
+  read JSON
+    "compiler/checks/http-two-missing.json"
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

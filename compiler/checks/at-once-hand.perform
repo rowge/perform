@@ -1,0 +1,12 @@
+# Two members each keep ok and hand back writes both.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/echo"
+      "ok"
+hand back a result
+  last

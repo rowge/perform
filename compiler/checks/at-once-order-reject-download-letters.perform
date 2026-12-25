@@ -1,0 +1,19 @@
+# A hand back that is not the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      download to a file
+        "http://127.0.0.1:1/no"
+        "compiler/checks/at-once-order-reject-download-letters-out.txt"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-download-letters-mark"
+hand back a result
+  "ok"

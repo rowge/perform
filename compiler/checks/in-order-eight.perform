@@ -1,0 +1,27 @@
+# The eight commands run in order and the screen stays empty.
+
+do several in order and stop at the first failure
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-one"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-two"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-three"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-four"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-five"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-six"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-seven"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-eight"

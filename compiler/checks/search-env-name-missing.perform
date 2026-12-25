@@ -1,0 +1,10 @@
+# A missing command still fails to start. The name is not kept.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "kept-mark"
+  name a value
+    the_failure

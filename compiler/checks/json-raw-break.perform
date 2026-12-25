@@ -1,0 +1,4 @@
+# This read is rejected when it runs.
+
+read JSON
+  "compiler/checks/json-place/raw-break.json"

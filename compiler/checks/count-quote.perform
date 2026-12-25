@@ -1,0 +1,8 @@
+# A quote pair around the line is not part of the line.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+count
+  "count of Inst lines"

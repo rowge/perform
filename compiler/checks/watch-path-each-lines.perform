@@ -1,0 +1,10 @@
+# Two lines under the hand back still end at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    hand back a result
+      this item
+      "ok"

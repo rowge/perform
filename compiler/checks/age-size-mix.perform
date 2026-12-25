@@ -1,0 +1,12 @@
+# An age find, a size find, and an age find. This page writes nothing.
+
+find files by age
+  "."
+  older than
+  "7 days"
+find files by size
+  larger than
+  "1 bytes"
+find files by age
+  older than
+  "0 days"

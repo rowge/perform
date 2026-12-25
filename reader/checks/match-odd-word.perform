@@ -1,0 +1,6 @@
+# match a pattern has a word other than search or whole. Piece 5 rejects this.
+
+match a pattern
+  "find"
+  "[Ss](\d+)[Ee](\d+)"
+  "the file"

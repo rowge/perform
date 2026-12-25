@@ -1,0 +1,4 @@
+# One JSON file still writes the file bytes.
+
+read JSON
+  "/tmp/json-473-one.json"

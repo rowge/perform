@@ -1,0 +1,21 @@
+# Three lines under the name. The checker rejects this.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+  name a value
+    "problems"
+    "angelwatch: the matching line"
+    "extra"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

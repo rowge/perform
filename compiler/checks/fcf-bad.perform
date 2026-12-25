@@ -1,0 +1,9 @@
+# The zone name is not a zone.
+
+change a time
+  current time
+    "Not/AZone"
+  add
+  "1 second"
+format a time
+  "%Y"

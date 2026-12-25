@@ -1,0 +1,6 @@
+# A move that is the whole program still moves and ends.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-watch-plain-src"
+  "compiler/checks/move-watch-plain-dst"

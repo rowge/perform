@@ -1,0 +1,8 @@
+# A value is not a second line.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/sen-place/value-mark.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/sen-place/value.pid; exec sleep 30"
+  environment
+    PERFORM_START_MARK="other"

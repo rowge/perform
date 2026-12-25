@@ -1,0 +1,8 @@
+# An empty body is a finished download.
+
+retry a step
+  "3"
+  download to a file
+    "http://127.0.0.1:18765/empty"
+    "compiler/checks/retry-download-empty-out.txt"
+    "60"

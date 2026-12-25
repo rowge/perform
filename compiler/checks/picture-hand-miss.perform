@@ -1,0 +1,9 @@
+# The original is missing. The new file is not written.
+
+resize an image
+  "compiler/checks/picture-hand-missing.png"
+  "compiler/checks/picture-hand-miss.png"
+  "40"
+  "40"
+hand back a result
+  last

@@ -1,0 +1,23 @@
+# A label with no slot is kept once for the match.
+
+run a command as cmd_out
+  "/bin/echo"
+  "ran"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    the_failure
+    "angelwatch:"
+choose
+  compare
+    count
+      "count of ran lines"
+    "1"
+    equal
+  ---
+  fail with a short message
+    cmd_out
+  ---
+  nothing

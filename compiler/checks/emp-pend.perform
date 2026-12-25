@@ -1,0 +1,13 @@
+# No lines under pending equals empty.
+
+choose
+  compare
+    "pending"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

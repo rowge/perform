@@ -1,0 +1,8 @@
+# The clock plus one second, in the machine's zone.
+
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

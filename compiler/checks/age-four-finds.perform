@@ -1,0 +1,15 @@
+# Four finds by age. This page writes nothing and does not search.
+
+find files by age
+  "missing-age-dir"
+  older than
+  "7 days"
+find files by age
+  newer than
+  "36 hours"
+find files by age
+  older than
+  "0 days"
+find files by age
+  older than
+  "1 days"

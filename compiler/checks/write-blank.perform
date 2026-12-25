@@ -1,0 +1,8 @@
+# A stored line with no bytes is a blank line.
+
+name a value
+  problems
+  ""
+write a file
+  "compiler/checks/write-blank-out.txt"
+  problems

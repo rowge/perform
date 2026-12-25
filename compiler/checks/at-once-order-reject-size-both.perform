@@ -1,0 +1,19 @@
+# Both members stop and the hand back reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by size
+        "compiler/checks/at-once-order-reject-size-both"
+        larger than
+        "20 KB"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-size-both-mark"
+hand back a result
+  last

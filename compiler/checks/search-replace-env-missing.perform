@@ -1,0 +1,15 @@
+# A command that cannot start does not search, read, or replace.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "kept-mark"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"

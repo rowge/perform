@@ -1,0 +1,10 @@
+# A directory is not a table.
+
+read a table
+  "/tmp"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

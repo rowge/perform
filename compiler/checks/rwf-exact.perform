@@ -1,0 +1,9 @@
+# One day after 15:04:05 UTC on 2020-01-01.
+
+change a time
+  read a written time
+    "2020-01-01 15:04:05"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d %H:%M:%S"

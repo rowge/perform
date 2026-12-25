@@ -1,0 +1,7 @@
+# A zone that is not a zone file.
+
+change a time
+  current time
+    "Not/AZone"
+  add
+  "1 second"

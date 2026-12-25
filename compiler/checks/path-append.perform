@@ -1,0 +1,8 @@
+# Adds more at the path held under place.
+
+name a value
+  place
+  "compiler/checks/path-append-out.txt"
+append
+  place
+  "more"

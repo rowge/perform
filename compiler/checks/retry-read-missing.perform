@@ -1,0 +1,5 @@
+# A missing file is one failed try.
+
+retry a step
+  read a file
+    "compiler/checks/retry-read-absent.txt"

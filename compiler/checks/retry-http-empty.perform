@@ -1,0 +1,8 @@
+# An empty body is the status line.
+
+retry a step
+  "3"
+  HTTP request
+    GET
+    "http://127.0.0.1:18765/empty"
+    "60"

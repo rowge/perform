@@ -1,0 +1,9 @@
+# the groups stays unread.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  the groups
+  hand back a result
+    this item

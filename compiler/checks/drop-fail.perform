@@ -1,0 +1,19 @@
+# A hidden path that cannot be removed stops after the clean name is in place.
+
+watch a path
+  "1"
+  "/tmp/drop-fail-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/drop-fail-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "rm -f \"$1\" && mkdir \"$1\" && printf 'new\n' > \"$2\""
+      "sh"
+      this item
+      "the finished file"

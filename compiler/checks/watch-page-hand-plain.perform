@@ -1,0 +1,7 @@
+# Hand back the new page from an unquoted line.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  hand back a result
+    last

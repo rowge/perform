@@ -1,0 +1,7 @@
+# The first directory is missing. The later find does not run.
+
+find files by permission
+  "missing-perm-dir"
+  others can write
+find files by permission
+  owner can read

@@ -1,0 +1,11 @@
+# One exact destination still takes a zero-byte file.
+
+watch a path
+  "1"
+  "/tmp/zero-exact-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "/tmp/zero-exact-dst"

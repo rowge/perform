@@ -1,0 +1,10 @@
+# A quote pair around changed is not part of the line.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  write a file
+    "compiler/checks/watch-page-both-quoted-mark"
+    "changed"
+  hand back a result
+    "the new text"

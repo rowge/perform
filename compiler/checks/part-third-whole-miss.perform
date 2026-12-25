@@ -1,0 +1,8 @@
+# A whole miss keeps no third part.
+
+match a pattern
+  whole
+  "([0-9]+)-([0-9]+)-([0-9]+)"
+  "Show 2020-01-02 extra"
+hand back a result
+  last.3

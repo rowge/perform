@@ -1,0 +1,9 @@
+# Two percent signs are one percent sign. The failure writes that percent.
+
+current time
+format a time
+  "%%"
+name a value
+  stamp
+fail with a short message
+  stamp

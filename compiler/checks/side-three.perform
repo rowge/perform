@@ -1,0 +1,11 @@
+# Three starts still reject the second.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+start a command and leave it running
+  "/bin/sleep"
+  "40"
+start a command and leave it running
+  "/bin/sleep"
+  "50"

@@ -1,0 +1,7 @@
+# Downloads a local file under retry.
+
+retry a step
+  download to a file
+    "http://127.0.0.1:18765/ok"
+    "compiler/checks/retry-download-out.txt"
+    "60"

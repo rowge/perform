@@ -1,0 +1,20 @@
+# The paths that changed stay unread.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  the paths that changed
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

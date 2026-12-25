@@ -1,0 +1,8 @@
+# Nothing is listening on this address.
+
+HTTP request
+  GET
+  "http://127.0.0.1:1/no"
+  "5"
+  "X-Emby-Token"
+  "secret"

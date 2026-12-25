@@ -1,0 +1,29 @@
+# The phrase on the right is still the one kept line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-find-compare-right-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-find-compare-right-place"
+      find files by name
+        "compiler/checks/at-once-order-reject-find-compare-right-place"
+        "note.txt"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    "ok"
+    last
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

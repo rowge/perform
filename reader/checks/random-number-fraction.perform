@@ -1,0 +1,4 @@
+# random number has a limit that is not a whole number. Piece 5 rejects this.
+
+random number
+  "1.5"

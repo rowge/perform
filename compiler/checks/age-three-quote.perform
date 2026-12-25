@@ -1,0 +1,12 @@
+# Three finds by age. A quote pair around a whole line is not part of the line.
+
+find files by age
+  "."
+  older than
+  "7 days"
+find files by age
+  newer than
+  "36 hours"
+find files by age
+  older than
+  "0 days"

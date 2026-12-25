@@ -1,0 +1,19 @@
+# Two lines under the search stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by age
+        older than
+        "7 days"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-age-write-here-mark"
+write a file
+  "compiler/checks/at-once-order-reject-age-write-here-out.txt"
+  last

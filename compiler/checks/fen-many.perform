@@ -1,0 +1,35 @@
+# More than one kept line is not joined.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "compiler/checks/fen-place/a-FAIL.txt"
+  "compiler/checks/fen-place/b-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/false"
+    environment
+      PERFORM_SEARCH_MARK
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

@@ -1,0 +1,20 @@
+# Both members read a PDF from a directory.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir -p compiler/checks/at-once-order-reject-pdf-write-both-file"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-write-both-file"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pdf-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-pdf-write-both.txt"
+  last

@@ -1,0 +1,5 @@
+# Lines as the whole program still write each value, then a line break.
+
+read JSON
+  lines
+  "/tmp/json-473-only-lines.json"

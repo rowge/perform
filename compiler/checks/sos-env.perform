@@ -1,0 +1,8 @@
+# Environment under the start, then a stop, still asks that command to stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+stop a running command

@@ -1,0 +1,11 @@
+# The whole kept line is the path.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/mid FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

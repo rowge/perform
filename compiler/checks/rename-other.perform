@@ -1,0 +1,29 @@
+# A different search line still does not read the file.
+
+find files by name
+  "*.py"
+repeat
+  last
+  choose
+    search text
+      "OtherWord"
+    ---
+    replace text
+      "OtherWord"
+      ---
+      "StillOther"
+    ---
+    nothing
+run a command as cmd_out
+  "the test command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

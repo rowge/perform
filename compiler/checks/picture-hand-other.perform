@@ -1,0 +1,9 @@
+# A line that is not the picture stays those letters.
+
+resize an image
+  "compiler/checks/wide.png"
+  "compiler/checks/picture-hand-other.png"
+  "40"
+  "40"
+hand back a result
+  "hello"

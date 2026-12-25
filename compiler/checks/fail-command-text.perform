@@ -1,0 +1,4 @@
+# A failure line that is the command text stays those letters when no command has finished.
+
+fail with a short message
+  the command text

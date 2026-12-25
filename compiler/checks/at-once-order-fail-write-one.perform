@@ -1,0 +1,26 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      do several in order and stop at the first failure
+        run a command
+          "/bin/true"
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        fail with a short message
+          "stopped"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-fail-write-one-mark"
+write a file
+  "compiler/checks/at-once-order-fail-write-one.txt"
+  last

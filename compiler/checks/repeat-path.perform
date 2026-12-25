@@ -1,0 +1,7 @@
+# The path is the list line for that pass.
+
+repeat
+  "left"
+  "right"
+  hand back a result
+    this item

@@ -1,0 +1,10 @@
+# Log names from A to Z, then whole numbers from Z to A.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "numbers.txt"
+sort lines
+  z to a

@@ -1,0 +1,8 @@
+split and join lines
+  "the line to remove"
+  "the next line to remove"
+  "kept"
+replace text
+  "the line to remove"
+  "the next line to remove"
+  ---

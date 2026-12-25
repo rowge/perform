@@ -1,0 +1,5 @@
+# Reads one JSON value on each line.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-two.json"

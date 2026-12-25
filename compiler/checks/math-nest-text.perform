@@ -1,0 +1,9 @@
+# The inner value is not a whole number.
+
+math
+  math
+    "hello"
+    "1"
+    add
+  "2"
+  subtract

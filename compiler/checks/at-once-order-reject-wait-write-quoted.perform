@@ -1,0 +1,18 @@
+# Quotes around the pause are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        "0.05"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-wait-write-quoted.txt"
+  last

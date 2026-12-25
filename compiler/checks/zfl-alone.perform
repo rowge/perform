@@ -1,0 +1,4 @@
+# A read with no name still opens the letters.
+
+read a file
+  "failure_file_literal"

@@ -1,0 +1,8 @@
+# The clock plus one day, in the machine's zone.
+
+change a time
+  current time
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d %H:%M:%S"

@@ -1,0 +1,15 @@
+# A last command that prints nothing adds no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/bin/true"
+hand back a result
+  last

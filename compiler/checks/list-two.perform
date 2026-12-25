@@ -1,0 +1,5 @@
+# Two lines are rejected. No binary is written.
+
+list a directory
+  "compiler/checks/list-place"
+  "extra"

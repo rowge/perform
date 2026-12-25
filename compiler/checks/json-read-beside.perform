@@ -1,0 +1,5 @@
+# A file read, then an empty read JSON, still writes those bytes.
+
+read a file
+  "/tmp/json-473-beside.json"
+read JSON

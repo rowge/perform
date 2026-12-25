@@ -1,0 +1,7 @@
+# A command that has already ended still finishes.
+
+start a command and leave it running
+  "/bin/false"
+  environment
+    PERFORM_START_MARK
+stop a running command

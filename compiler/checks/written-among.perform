@@ -1,0 +1,6 @@
+# A written time and then another step. This still writes nothing.
+
+read a written time
+  "2020-01-01"
+hand back a result
+  "kept"

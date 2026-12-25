@@ -1,0 +1,33 @@
+# A bad later status does not hand back 0.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  do several in order and stop at the first failure
+    run a command
+      "/bin/false"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "0"
+    ---
+    fail with a short message
+      "stop"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-choose-hand-stop-mark"

@@ -1,0 +1,6 @@
+# An empty directory.
+
+find files by size
+  "compiler/checks/size-empty"
+  larger than
+  "0 bytes"

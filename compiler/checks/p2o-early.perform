@@ -1,0 +1,8 @@
+# A stop and two other steps, with no start.
+
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+stop a running command
+  "the running command"

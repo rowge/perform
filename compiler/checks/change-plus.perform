@@ -1,0 +1,6 @@
+# A leading plus is not a whole number.
+
+change a time
+  "+1"
+  add
+  "1 second"

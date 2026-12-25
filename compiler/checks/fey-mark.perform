@@ -1,0 +1,35 @@
+# A quote mark inside the kept path stays.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fey-place/FAIL\"x.txt"
+  environment
+    HOME
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/true"
+    environment
+      PERFORM_SEARCH_MARK
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

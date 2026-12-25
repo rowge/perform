@@ -1,0 +1,13 @@
+retry a step as report
+  3
+  run a command
+    "cat"
+    "report.txt"
+choose
+  command status
+  ---
+  hand back a result
+    report
+  ---
+  fail with a short message
+    "Report unavailable"

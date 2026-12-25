@@ -1,0 +1,12 @@
+# An empty lines file adds nothing after the state value and the command value.
+
+read JSON
+  "/tmp/json-473-empty-state.json"
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '{\n  \"probe\": \"a b\"\n}\n'; touch /tmp/json-473-empty-ran"
+read JSON
+read JSON
+  lines
+  "/tmp/json-473-empty-lines.json"

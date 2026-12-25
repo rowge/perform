@@ -1,0 +1,6 @@
+# This process cannot read the file.
+
+write a table
+  "compiler/checks/write-place/closed.csv"
+  "a"
+  "b"

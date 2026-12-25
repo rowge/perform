@@ -1,0 +1,8 @@
+# Quotes around the port, the path, and the line are not part of them.
+
+listen for HTTP
+  "18080"
+  GET
+  "/health"
+  hand back a result
+    "morning"

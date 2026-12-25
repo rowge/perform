@@ -1,0 +1,6 @@
+# No output writes nothing for that hand-back line.
+
+run a command
+  "/bin/true"
+hand back a result
+  last

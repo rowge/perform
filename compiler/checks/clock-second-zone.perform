@@ -1,0 +1,7 @@
+# A zone line stays unperformed.
+
+clock
+  every 1 second
+  "UTC"
+  hand back a result
+    "morning"

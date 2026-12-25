@@ -1,0 +1,13 @@
+# The folder is not there. The row does not run.
+
+write a table
+  columns
+  "/tmp/table-470-no-such-dir/out.csv"
+  "library"
+  "path"
+  "ext"
+write a table
+  "/tmp/table-470-no-such-dir/out.csv"
+  "not-written"
+  "not-written"
+  "not-written"

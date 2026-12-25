@@ -1,0 +1,6 @@
+# Files larger than zero bytes.
+
+find files by size
+  "compiler/checks/size-place"
+  larger than
+  "0 bytes"

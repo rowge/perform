@@ -1,0 +1,6 @@
+# A step where the word belongs.
+
+change a time
+  "0"
+  current time
+  "1 day"

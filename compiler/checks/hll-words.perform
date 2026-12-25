@@ -1,0 +1,9 @@
+# A line that is not the phrase stays those letters.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'nope\n'"
+append
+  "compiler/checks/hll-words-log"
+  "the last lines"

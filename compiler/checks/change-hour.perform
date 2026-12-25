@@ -1,0 +1,6 @@
+# One hour added to one hour.
+
+change a time
+  "3600"
+  add
+  "1 hour"

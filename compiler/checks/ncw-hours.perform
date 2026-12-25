@@ -1,0 +1,10 @@
+# Thirty-six hours before 2020-01-01, then one day later.
+
+change a time
+  change a time
+    read a written time
+      "2020-01-01"
+    subtract
+    "36 hours"
+  add
+  "1 day"

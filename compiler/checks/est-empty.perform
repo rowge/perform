@@ -1,0 +1,9 @@
+# The stop line is empty.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+stop a running command
+  ""

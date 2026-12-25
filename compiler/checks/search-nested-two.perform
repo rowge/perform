@@ -1,0 +1,29 @@
+# A match on any search line counts.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "alpha ran"
+  "beta"
+search text
+  "ran"
+  "nope"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    fail with a short message
+      "no"
+  ---
+  nothing

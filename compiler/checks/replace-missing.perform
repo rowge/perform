@@ -1,0 +1,9 @@
+# The path is not a file on disk.
+
+read a file
+  "compiler/checks/replace-no-such.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"

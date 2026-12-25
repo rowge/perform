@@ -1,0 +1,9 @@
+# The zone name is a folder, not a zone file.
+
+change a time
+  current time
+    "America"
+  add
+  "1 second"
+format a time
+  "%Y"

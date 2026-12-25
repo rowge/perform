@@ -1,0 +1,18 @@
+# A hand back that is not the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-letters"
+        others can read
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-permission-letters-mark"
+hand back a result
+  "ok"

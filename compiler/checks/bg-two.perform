@@ -1,0 +1,7 @@
+# Two steps.
+
+start a command and leave it running
+  "/bin/true"
+  environment
+    HOME
+  current time

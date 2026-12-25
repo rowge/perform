@@ -1,0 +1,8 @@
+# A step under environment.
+
+start a command and leave it running as running_cmd
+  "/bin/true"
+  environment
+    current time
+stop a running command
+  running_cmd

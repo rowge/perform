@@ -1,0 +1,4 @@
+# Only the names.
+
+read a table
+  "compiler/checks/table-place/only-names.csv"

@@ -1,0 +1,20 @@
+# Both members stop and the file stays empty.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by size
+        "compiler/checks/at-once-order-reject-size-write-both"
+        larger than
+        "20 KB"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-size-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-size-write-both.txt"
+  last

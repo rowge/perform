@@ -1,0 +1,7 @@
+# A find followed by another step is not this tree.
+
+find files by name
+  "compiler/checks/find-no-such"
+  "*.py"
+hand back a result
+  "no"

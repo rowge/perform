@@ -1,0 +1,6 @@
+# A count that does not fit is not a time value.
+
+change a time
+  "9223372036854775808"
+  add
+  "1 second"

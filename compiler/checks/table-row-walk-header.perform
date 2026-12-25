@@ -1,0 +1,8 @@
+# A file whose only row is the column names writes nothing.
+
+read a table
+  "compiler/checks/table-row-walk-header.csv"
+repeat
+  last
+  hand back a result
+    this item

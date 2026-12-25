@@ -1,0 +1,10 @@
+# The text line is not the name.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  "other"

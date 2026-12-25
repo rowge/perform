@@ -1,0 +1,40 @@
+# Both paths are a choose. This still writes nothing.
+
+run a command
+  "/bin/echo"
+  "ran"
+  environment
+    HOME
+search text
+  "ran"
+  name a value
+    problems
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    hand back a result
+      "left"
+    ---
+    hand back a result
+      "left"
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    hand back a result
+      "right"
+    ---
+    hand back a result
+      "right"

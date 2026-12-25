@@ -1,0 +1,7 @@
+# Copy when the new path is already there.
+
+how long something took
+  move, copy, or delete
+    copy
+    "compiler/checks/timed-place/keep-copy.txt"
+    "compiler/checks/timed-place/keep-copy-dest.txt"

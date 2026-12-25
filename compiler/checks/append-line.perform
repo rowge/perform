@@ -1,0 +1,5 @@
+# Adds one line at the end of a file. The path is quoted.
+
+append
+  "compiler/checks/append-line.txt"
+  "more"

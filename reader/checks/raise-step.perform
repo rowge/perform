@@ -1,0 +1,5 @@
+# raise privileges has a step under it. Piece 5 rejects this.
+
+raise privileges
+  run a command
+    "the setup command"

@@ -1,0 +1,4 @@
+# split and join lines has one line and no dashes. Piece 3 rejects this.
+
+split and join lines
+  "only one"

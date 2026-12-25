@@ -1,0 +1,21 @@
+# Whole numbers decide the order.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "exit 10"
+search text
+  "yes"
+  name a value
+    the_failure
+choose
+  compare
+    command status
+    "2"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

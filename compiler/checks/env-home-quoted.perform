@@ -1,0 +1,7 @@
+# Quotes around the name are not part of the name.
+
+run a command
+  "/usr/bin/printenv"
+  "HOME"
+  environment
+    HOME

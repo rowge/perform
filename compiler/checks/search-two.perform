@@ -1,0 +1,10 @@
+# Prints two lines. The search keeps the one that matches.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "ok"
+  "FAIL"
+search text
+  "BAD"
+  "FAIL"

@@ -1,0 +1,4 @@
+# A one-line name a value has no step before it. Piece 6 rejects this.
+
+name a value
+  stamp

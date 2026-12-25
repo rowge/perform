@@ -1,0 +1,19 @@
+# A path that is the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      append
+        "compiler/checks/at-once-order-reject-append-write-path/note"
+        "ok"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-append-write-path-mark"
+write a file
+  last
+  "note"

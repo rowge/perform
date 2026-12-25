@@ -1,0 +1,10 @@
+# A and a are different groups.
+
+read a file
+  "compiler/checks/count-group-case.txt"
+count each group
+repeat
+  last
+  hand back a result
+    "the group"
+    "the count"

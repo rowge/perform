@@ -1,0 +1,7 @@
+# A random token and then another step. This still writes nothing.
+
+random token
+  "4"
+  "ab"
+hand back a result
+  "kept"

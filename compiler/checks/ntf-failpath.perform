@@ -1,0 +1,11 @@
+# A fail on the hold path writes its line.
+
+run a command
+  "notify-send"
+choose
+  "the notification command failed"
+  ---
+  fail with a short message
+    "no"
+  ---
+  nothing

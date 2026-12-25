@@ -1,0 +1,9 @@
+# Negative seven modulo two, then plus zero, is negative one.
+
+math
+  math
+    "-7"
+    "2"
+    modulo
+  "0"
+  add

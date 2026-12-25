@@ -1,0 +1,12 @@
+# The last 20 lines of a file, and the first 5.
+
+read a file
+  "report.txt"
+keep lines
+  last
+  "20"
+read a file
+  "report.txt"
+keep lines
+  first
+  "5"

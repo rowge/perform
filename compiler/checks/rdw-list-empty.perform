@@ -1,0 +1,8 @@
+# rdw-list-empty
+
+list a directory
+  "."
+repeat
+  last
+  read a file
+    this item

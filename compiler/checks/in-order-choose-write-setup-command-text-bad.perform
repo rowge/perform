@@ -1,0 +1,41 @@
+# An empty command output adds no fail line.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/mkdir"
+      "compiler/checks/in-order-choose-write-setup-command-text-bad-place"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-setup-command-text-bad-place"
+  write a file
+    "note"
+    "one"
+    "two"
+  write a file
+    "src"
+    "start"
+  do several in order and stop at the first failure
+    run a command
+      "/bin/false"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "0"
+    ---
+    fail with a short message
+      "the setup failed"
+      last

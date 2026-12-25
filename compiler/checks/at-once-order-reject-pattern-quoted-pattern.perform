@@ -1,0 +1,19 @@
+# Quotes around the pattern are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      match a pattern
+        search
+        "(?P<name>ok)"
+        "zz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pattern-quoted-pattern-mark"
+hand back a result
+  last

@@ -1,0 +1,5 @@
+# Name a value has a step under it. Piece 2 rejects this.
+
+name a value
+  hand back a result
+    "0"

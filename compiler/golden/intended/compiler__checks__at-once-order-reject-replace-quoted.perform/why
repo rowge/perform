@@ -1,0 +1,1 @@
+D317 and D381. A quoted line is ordinary text, and the command after the read clears the live file source so replace text does not write the removed file.

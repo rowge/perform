@@ -1,0 +1,7 @@
+# A start with environment and no stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME

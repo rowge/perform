@@ -1,0 +1,7 @@
+# Reads the file held under place.
+
+name a value
+  place
+  "compiler/checks/read-file.txt"
+read a file
+  place

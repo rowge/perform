@@ -1,0 +1,14 @@
+# A step after these four stays quiet.
+
+read JSON
+  "/tmp/json-472-later-state.json"
+write JSON
+  "/tmp/json-472-later-state.json"
+read JSON
+  lines
+  "/tmp/json-472-later-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-later-lines.json"
+hand back a result
+  "should-show"

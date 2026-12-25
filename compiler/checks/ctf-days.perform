@@ -1,0 +1,8 @@
+# One day later. The span says days.
+
+change a time
+  "1577836800"
+  add
+  "1 days"
+format a time
+  "%Y-%m-%d"

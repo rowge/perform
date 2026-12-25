@@ -1,0 +1,10 @@
+# Four other steps, with no start and no stop.
+
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"
+hand back a result
+  "again"
+fail with a short message
+  "later"

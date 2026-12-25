@@ -1,0 +1,13 @@
+# A leading plus is not a whole number.
+
+choose
+  compare
+    "+2"
+    "2"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

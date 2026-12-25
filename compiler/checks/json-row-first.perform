@@ -1,0 +1,9 @@
+# A first row with no delete field stops before the later row.
+
+read JSON
+  lines
+  "/tmp/json-474-first.json"
+repeat
+  last
+  get one field
+    "delete"

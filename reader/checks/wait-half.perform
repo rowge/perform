@@ -1,0 +1,4 @@
+# A positive fraction still pauses. D304.
+
+wait
+  "0.5"

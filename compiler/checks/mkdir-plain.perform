@@ -1,0 +1,12 @@
+# A folder move with no command still refuses a missing folder.
+
+watch a path
+  "1"
+  "/tmp/mkdir-plain-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/mkdir-plain-lib"

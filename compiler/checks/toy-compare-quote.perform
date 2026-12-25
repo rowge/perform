@@ -1,0 +1,13 @@
+# Quotes around a whole line are not part of the line.
+
+program arguments
+  "-c --color"
+  value as color
+  "-d --dance"
+  yes or no as dance
+  "--label"
+  value as flag_label
+compare
+  "the value of -d"
+  "yes"
+  equal

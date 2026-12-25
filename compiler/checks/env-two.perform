@@ -1,0 +1,9 @@
+# Two lines are two names.
+
+run a command
+  "/usr/bin/printenv"
+  "HOME"
+  "PATH"
+  environment
+    HOME
+    PATH

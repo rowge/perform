@@ -1,0 +1,7 @@
+# Stop before the start. This still writes nothing.
+
+stop a running command
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo $$ > compiler/checks/stop-place/order.pid; exec sleep 30"

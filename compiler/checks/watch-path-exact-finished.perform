@@ -1,0 +1,17 @@
+# An exact destination still passes the letters the finished file.
+
+watch a path
+  "1"
+  "compiler/checks/watch-finished-exact-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-finished-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf '%s\n' \"$1\" > compiler/checks/watch-exact-finished-log"
+      "sh"
+      "the finished file"

@@ -1,0 +1,10 @@
+# The letters the file match neither pattern.
+
+match a pattern
+  search
+  "[Ss]([0-9]+)[Ee]([0-9]+)"
+  "the file"
+match a pattern
+  whole
+  "[a-fA-F0-9]{32}\.mkv"
+  "the file"

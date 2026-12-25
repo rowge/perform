@@ -1,0 +1,8 @@
+# A port already opened uses the listen sentence.
+
+listen for HTTP
+  "18083"
+  GET
+  "/health"
+  hand back a result
+    "morning"

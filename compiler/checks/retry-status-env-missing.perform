@@ -1,0 +1,18 @@
+# A command that cannot start does not choose.
+
+retry a step
+  run a command
+    "perform-no-such-command"
+    environment
+      HOME
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ran"
+  ---
+  hand back a result
+    "ran"

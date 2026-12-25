@@ -1,0 +1,4 @@
+# One read writes the data rows.
+
+read a table
+  "/tmp/power-471-one.csv"

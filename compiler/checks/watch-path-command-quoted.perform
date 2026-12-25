@@ -1,0 +1,15 @@
+# A quote pair around the command lines is not part of them.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    "the paths that changed"
+    move, copy, or delete
+      "move"
+      "the path"
+      "compiler/checks/watch-command-quoted-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "echo ran >> compiler/checks/watch-command-quoted-log"

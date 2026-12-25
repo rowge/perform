@@ -1,0 +1,15 @@
+# A clean command takes the hold path.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

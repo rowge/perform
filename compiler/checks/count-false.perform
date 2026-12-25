@@ -1,0 +1,6 @@
+# A finished command still counts.
+
+run a command
+  "/bin/false"
+count
+  "count of Inst lines"

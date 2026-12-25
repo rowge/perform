@@ -1,0 +1,8 @@
+# A folder that cannot be listed cannot be watched.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-closed"
+  write a file
+    "compiler/checks/watch-path-mark"
+    "changed"

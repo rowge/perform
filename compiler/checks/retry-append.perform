@@ -1,0 +1,6 @@
+# Adds one line under retry.
+
+retry a step
+  append
+    "compiler/checks/retry-append-out.txt"
+    "kept line"

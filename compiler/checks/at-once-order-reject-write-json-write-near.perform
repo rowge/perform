@@ -1,0 +1,20 @@
+# A nearby line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-write-near"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-write-near-out"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-write-near-mark"
+write a file
+  "compiler/checks/at-once-order-reject-write-json-write-near-out.txt"
+  "see the results"

@@ -1,0 +1,8 @@
+# The word and is not a word to find.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+count
+  "count of and lines"

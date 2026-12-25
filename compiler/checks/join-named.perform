@@ -1,0 +1,12 @@
+# Stores two lines, then joins those names and one word.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"

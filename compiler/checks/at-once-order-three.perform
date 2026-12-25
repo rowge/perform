@@ -1,0 +1,17 @@
+# Three commands stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      run a command
+        "/bin/true"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-three-mark"
+hand back a result
+  last

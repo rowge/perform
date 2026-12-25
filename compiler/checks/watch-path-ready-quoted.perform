@@ -1,0 +1,8 @@
+# A quote pair around changed is not part of it.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  write a file
+    "compiler/checks/watch-ready-mark"
+    "changed"

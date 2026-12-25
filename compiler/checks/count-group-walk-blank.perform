@@ -1,0 +1,10 @@
+# A blank line is its own group.
+
+read a file
+  "compiler/checks/count-group-blank.txt"
+count each group
+repeat
+  last
+  hand back a result
+    "the group"
+    "the count"

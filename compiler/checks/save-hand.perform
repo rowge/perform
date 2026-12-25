@@ -1,0 +1,11 @@
+# Hands back the id a save kept.
+
+save a row
+  "compiler/checks/save-hand.db"
+  "invites"
+  "name"
+  "Ada"
+  "note"
+  "hello"
+hand back a result
+  last

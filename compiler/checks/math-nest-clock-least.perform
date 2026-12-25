@@ -1,0 +1,9 @@
+# The smaller of the clock and zero is zero.
+
+math
+  math
+    current time
+    "0"
+    subtract
+  "0"
+  least

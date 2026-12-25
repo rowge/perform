@@ -1,0 +1,6 @@
+# One new user id drops an apostrophe.
+
+new user id
+  "O'Brien"
+  "Doe"
+  "the taken names"

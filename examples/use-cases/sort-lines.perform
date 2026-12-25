@@ -1,0 +1,10 @@
+# Sort log names from A to Z, and names from a file from Z to A.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "names.txt"
+sort lines
+  z to a

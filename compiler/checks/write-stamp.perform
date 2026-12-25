@@ -1,0 +1,10 @@
+# The name stamp after format a time is not this tree.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-stamp-out.txt"
+  stamp

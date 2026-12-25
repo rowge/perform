@@ -1,0 +1,18 @@
+# An empty wait line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        ""
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-wait-write-empty-mark"
+write a file
+  "compiler/checks/at-once-order-reject-wait-write-empty.txt"
+  last

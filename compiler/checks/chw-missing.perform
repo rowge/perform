@@ -1,0 +1,20 @@
+# A missing directory is still that step's rejection.
+
+find files by name
+  "compiler/checks/chw-no-such"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

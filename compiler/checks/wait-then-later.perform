@@ -1,0 +1,10 @@
+# A third step stays quiet.
+
+wait
+  "0.3"
+run a command
+  "/bin/sh"
+  "-c"
+  "echo visible; touch /tmp/wait-469-later"
+hand back a result
+  "should-show"

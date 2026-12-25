@@ -1,0 +1,10 @@
+# Hands back the three parts a match kept.
+
+match a pattern
+  search
+  "([0-9]+)-([0-9]+)-([0-9]+)"
+  "2020-01-02"
+hand back a result
+  last.1
+  last.2
+  last.3

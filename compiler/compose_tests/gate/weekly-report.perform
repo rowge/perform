@@ -1,0 +1,77 @@
+# Weekly report: count done and open tasks, work out the percentage, list who
+# still has open work, date the report, and write it to a file.
+
+read a written time
+  "2026-12-18"
+format a time
+  "%A %d %B %Y"
+name a value
+  weekending
+change a time
+  read a written time
+    "2026-12-18"
+  add
+  "7 days"
+format a time
+  "%Y-%m-%d"
+name a value
+  nextdue
+read a table
+  "weekly-report/tasks.csv"
+count
+  "count of done lines"
+name a value
+  donecount
+read a table
+  "weekly-report/tasks.csv"
+count
+  "count of open lines"
+name a value
+  opencount
+math
+  donecount
+  opencount
+  add
+name a value
+  total
+math
+  math
+    donecount
+    "100"
+    multiply
+  total
+  divide
+name a value
+  pct
+read a table
+  "weekly-report/tasks.csv"
+search text
+  ",open"
+take a field
+  ","
+  "2"
+drop repeated lines
+sort lines
+  a to z
+name a value
+  openowners
+write a file
+  "weekly-report/report.txt"
+  "Team status report"
+  "Week ending:"
+  weekending
+  "Tasks done:"
+  donecount
+  "Tasks open:"
+  opencount
+  "Percent done:"
+  pct
+  "Owners with open tasks:"
+  openowners
+  "Next report due:"
+  nextdue
+append
+  "weekly-report/report.txt"
+  "-- end of report --"
+read a file
+  "weekly-report/report.txt"

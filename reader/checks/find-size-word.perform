@@ -1,0 +1,5 @@
+# find files by size has a word that is not larger than or smaller than.
+
+find files by size
+  "bigger than"
+  "20 KB"

@@ -1,0 +1,9 @@
+# rpw-work
+
+find files by name
+  "compiler/checks/rpw-place"
+  "*.txt"
+repeat
+  last
+  fail with a short message
+    "nope"

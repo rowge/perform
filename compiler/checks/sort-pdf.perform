@@ -1,0 +1,6 @@
+# Sorts the lines of one PDF from a to z.
+
+read the text of a PDF
+  "compiler/checks/hello.pdf"
+sort lines
+  a to z

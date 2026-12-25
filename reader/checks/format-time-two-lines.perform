@@ -1,0 +1,5 @@
+# format a time has two lines. Piece 4 rejects this.
+
+format a time
+  "%Y-%m-%d %H:%M %Z"
+  "UTC"

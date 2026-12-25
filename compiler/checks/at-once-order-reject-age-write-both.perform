@@ -1,0 +1,20 @@
+# Both members stop and the file stays empty.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by age
+        "compiler/checks/at-once-order-reject-age-write-both"
+        older than
+        "7 days"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-age-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-age-write-both.txt"
+  last

@@ -1,0 +1,10 @@
+# Two text lines under the failure are not this tree.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+fail with a short message
+  stamp
+  "extra"

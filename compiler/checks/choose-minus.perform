@@ -1,0 +1,13 @@
+# A lone minus is ordered as characters.
+
+choose
+  compare
+    "-"
+    "0"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

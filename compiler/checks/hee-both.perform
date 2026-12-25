@@ -1,0 +1,12 @@
+# The command text keeps the reading it already has.
+
+run a command as cmd_out
+  "/bin/sh"
+  "-c"
+  "printf 'one\nErr: two\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-both-log"
+  cmd_out
+  "the Err and E lines"

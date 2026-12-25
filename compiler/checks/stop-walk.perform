@@ -1,0 +1,19 @@
+# With no video arguments only the summary runs.
+
+program arguments as videos
+repeat
+  videos
+  choose
+    compare
+      "files handled this run"
+      "the max"
+      greater than or equal
+    ---
+    stop
+    ---
+    run a command
+      "/usr/bin/touch"
+      "stop-encode-mark"
+run a command
+  "/usr/bin/touch"
+  "stop-summary-mark"

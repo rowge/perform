@@ -1,0 +1,22 @@
+# The letters command status are not a kept status.
+
+choose
+  compare
+    "2"
+    "3"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "same"
+    ---
+    hand back a result
+      "letters"

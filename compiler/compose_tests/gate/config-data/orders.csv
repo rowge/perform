@@ -1,0 +1,7 @@
+order_id,customer,status,amount
+1001,umbrella,paid,250
+1002,globex,pending,90
+1003,acme,paid,120
+1004,initech,refunded,40
+1005,globex,paid,310
+1006,acme,paid,75

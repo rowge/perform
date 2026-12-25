@@ -1,0 +1,23 @@
+# One member resizes a picture and the write stores one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-picture-write-file && true || { test -e compiler/checks/at-once-order-reject-picture-write-file && rm -f compiler/checks/at-once-order-reject-picture-write-file && mkdir compiler/checks/at-once-order-reject-picture-write-file || /bin/cp compiler/checks/wide.png compiler/checks/at-once-order-reject-picture-write-file; }"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-write-file"
+        "compiler/checks/at-once-order-reject-picture-write-new.png"
+        "40"
+        "40"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-picture-write.txt"
+  last

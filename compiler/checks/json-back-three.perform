@@ -1,0 +1,16 @@
+# A third pair stays quiet.
+
+read JSON
+  "/tmp/json-472-three-a.json"
+write JSON
+  "/tmp/json-472-three-a.json"
+read JSON
+  lines
+  "/tmp/json-472-three-b.json"
+write JSON
+  lines
+  "/tmp/json-472-three-b.json"
+read JSON
+  "/tmp/json-472-three-c.json"
+write JSON
+  "/tmp/json-472-three-c.json"

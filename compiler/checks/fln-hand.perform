@@ -1,0 +1,13 @@
+# A hand-back after this read still writes nothing.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/pre-FAIL-post.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+hand back a result
+  "hi"

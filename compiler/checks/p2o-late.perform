@@ -1,0 +1,10 @@
+# A start, then a stop, then two other steps.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+stop a running command
+hand back a result
+  "left-alone"
+fail with a short message
+  "nope"

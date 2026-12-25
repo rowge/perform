@@ -1,0 +1,10 @@
+# A short row has no cell for this column.
+
+read a table
+  "/tmp/power-471-short.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

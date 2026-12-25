@@ -1,0 +1,5 @@
+# count has two lines. Piece 4 rejects this.
+
+count
+  "count of a"
+  "count of b"

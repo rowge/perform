@@ -1,0 +1,7 @@
+# A different line stays the letters.
+
+name a value
+  code
+  "0"
+hand back a result
+  "the codes"

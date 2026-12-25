@@ -1,0 +1,16 @@
+# Ten minus three is equal to seven. The hold path runs.
+
+choose
+  compare
+    math
+      "10"
+      "3"
+      subtract
+    "7"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

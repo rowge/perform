@@ -1,0 +1,13 @@
+# No lines under previous equals empty.
+
+choose
+  compare
+    "previous"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

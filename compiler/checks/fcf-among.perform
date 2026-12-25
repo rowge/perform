@@ -1,0 +1,10 @@
+# This pair, then another step. This still writes nothing.
+
+change a time
+  current time
+  add
+  "1 second"
+format a time
+  "%Y"
+hand back a result
+  "kept"

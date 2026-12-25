@@ -1,0 +1,7 @@
+# Zero lines under environment.
+
+start a command and leave it running as running_cmd
+  "/bin/true"
+  environment
+stop a running command
+  running_cmd

@@ -1,0 +1,8 @@
+# A missing folder is a failed save. The folder is not created.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/append-no-such-dir/named.txt"
+  problems

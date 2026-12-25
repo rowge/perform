@@ -1,0 +1,4 @@
+# Names a command that is not on this machine.
+
+run a command
+  "perform-no-such-command"

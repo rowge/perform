@@ -1,0 +1,12 @@
+# One minute later, one second earlier, then fifty-nine seconds earlier.
+
+change a time
+  change a time
+    change a time
+      "1577836800"
+      add
+      "1 minute"
+    subtract
+    "1 second"
+  subtract
+  "59 seconds"

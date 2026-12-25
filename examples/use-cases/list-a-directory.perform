@@ -1,0 +1,4 @@
+# List one season folder. The media cleanup reads the names in that folder, one level.
+
+list a directory
+  "the season folder"

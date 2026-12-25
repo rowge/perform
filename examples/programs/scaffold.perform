@@ -1,0 +1,43 @@
+# 7. Scaffolding and boilerplate
+# Create the project folder. If that fails, say so and stop.
+# Write the starting files in that folder. A write that cannot write
+# stops the program with its own message. It does not report success.
+# Run the setup command inside the block. "0" is written only when that block works.
+# If the block fails, say so. The test is block failed.
+# This is not one of the four programs.
+
+run a command
+  "mkdir"
+  "the new project"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  working directory
+    "the new project"
+  write a file
+    "README"
+    "the project name"
+    "what it is for"
+  write a file
+    "the source file"
+    "the starting program"
+  do several in order and stop at the first failure
+    run a command
+      "the setup command"
+    hand back a result
+      "0"
+  choose
+    block failed
+    ---
+    fail with a short message
+      "the setup failed"
+      last
+    ---
+    nothing
+  ---
+  fail with a short message
+    "the project folder was not created"
+    last

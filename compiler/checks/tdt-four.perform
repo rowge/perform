@@ -1,0 +1,15 @@
+# Four changes deep. This still writes nothing.
+
+change a time
+  change a time
+    change a time
+      change a time
+        "1577836800"
+        add
+        "1 day"
+      subtract
+      "1 second"
+    add
+    "1 second"
+  add
+  "1 second"

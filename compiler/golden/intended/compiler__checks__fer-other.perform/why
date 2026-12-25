@@ -1,0 +1,1 @@
+D188 and D342. The replace is not the last step, so it writes nothing. PERFORM_SEARCH_MARK is not set, so the command does not start and the earlier command status is cleared. The choose does not hold. The fail writes its two lines.

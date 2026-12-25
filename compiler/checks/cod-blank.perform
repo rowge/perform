@@ -1,0 +1,6 @@
+# Zero lines make the argument empty.
+
+run a command
+  "notify-send"
+  "House check warning"
+  the lines

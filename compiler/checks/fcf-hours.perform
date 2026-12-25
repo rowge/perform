@@ -1,0 +1,8 @@
+# The clock minus thirty-six hours, in the machine's zone.
+
+change a time
+  current time
+  subtract
+  "36 hours"
+format a time
+  "%Y-%m-%d %H:%M:%S"

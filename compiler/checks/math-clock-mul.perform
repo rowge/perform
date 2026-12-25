@@ -1,0 +1,6 @@
+# The clock times two.
+
+math
+  current time
+  "2"
+  multiply

@@ -1,0 +1,17 @@
+# An exact destination still passes the letters the moved file.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-dst"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf '%s\n' \"$1\" > compiler/checks/watch-exact-moved-log"
+      "sh"
+      this item

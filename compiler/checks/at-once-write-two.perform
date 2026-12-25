@@ -1,0 +1,13 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-write-two-mark"
+write a file
+  "compiler/checks/at-once-write-two.txt"
+  last

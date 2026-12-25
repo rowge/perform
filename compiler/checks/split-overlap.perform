@@ -1,0 +1,6 @@
+# The next search starts after the mark that was found.
+
+split and join lines
+  "aaa"
+  ---
+  "aa"

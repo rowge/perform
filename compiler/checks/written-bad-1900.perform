@@ -1,0 +1,4 @@
+# 1900 is not a leap year. The checker lets the shape through.
+
+read a written time
+  "1900-02-29"

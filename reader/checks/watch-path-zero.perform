@@ -1,0 +1,9 @@
+# watch a path has a wait of zero. D200 rejects this.
+
+watch a path
+  "0"
+  "the inbox"
+  repeat
+    last
+    run a command
+      "/bin/true"

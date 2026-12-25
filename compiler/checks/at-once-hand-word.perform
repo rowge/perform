@@ -1,0 +1,12 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "many"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/at-once-hand-word-mark"
+hand back a result
+  last

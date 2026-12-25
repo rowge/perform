@@ -1,0 +1,7 @@
+# A directory is the same rejection as a missing directory.
+
+retry a step
+  "3"
+  write a file
+    "compiler/checks"
+    "kept line"

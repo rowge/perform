@@ -1,0 +1,5 @@
+# The folder on the path is not there.
+
+append
+  "compiler/checks/append-no-such-dir/file.txt"
+  "no"

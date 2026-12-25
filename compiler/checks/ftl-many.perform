@@ -1,0 +1,36 @@
+# More than one kept line rejects before the replace.
+
+run a command
+  "/bin/printf"
+  "%s\n%s\n"
+  "/tmp/ftl-place/one-FAIL.txt"
+  "/tmp/ftl-place/two-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/printf"
+    "%s\n%s\n"
+    "/tmp/ftl-place/one-FAIL.txt"
+    "/tmp/ftl-place/two-FAIL.txt"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

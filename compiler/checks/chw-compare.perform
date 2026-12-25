@@ -1,0 +1,22 @@
+# A choose whose test is not this search still writes nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    compare
+      "2"
+      "2"
+      equal
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

@@ -1,0 +1,11 @@
+# Two steps inside the repeat still end at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  repeat
+    last
+    hand back a result
+      this item
+    hand back a result
+      "ok"

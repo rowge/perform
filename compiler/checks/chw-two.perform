@@ -1,0 +1,21 @@
+# Any one search line holds. The matching lines are not written.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+      "blue"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "green"
+    ---
+    nothing

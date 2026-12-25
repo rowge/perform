@@ -1,0 +1,24 @@
+# No matching line takes the other path.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "no marker"
+choose
+  search text
+    "HOUSECHECK_UPDATE_EXIT"
+  ---
+  choose
+    compare
+      "update exit"
+      "0"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "bad"
+  ---
+  hand back a result
+    "miss"

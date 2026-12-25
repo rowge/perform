@@ -1,0 +1,6 @@
+# Adds two lines at the end of a file.
+
+append
+  "compiler/checks/append-two.txt"
+  "one"
+  "two"

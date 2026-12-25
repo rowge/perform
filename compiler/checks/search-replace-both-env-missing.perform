@@ -1,0 +1,21 @@
+# A command that cannot start does not search, read, replace, or retry.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "kept-mark"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_SEARCH_MARK"
+    environment
+      PERFORM_SEARCH_MARK

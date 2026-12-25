@@ -1,0 +1,7 @@
+# Hands back one stored line. There is no join.
+
+name a value
+  problems
+  "disk failed"
+hand back a result
+  problems

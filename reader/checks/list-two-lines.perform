@@ -1,0 +1,5 @@
+# list a directory has two lines. Piece 5 rejects this.
+
+list a directory
+  "the season folder"
+  "the extra folder"

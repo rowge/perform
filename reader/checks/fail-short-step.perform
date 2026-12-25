@@ -1,0 +1,5 @@
+# Fail with a short message has a step under it. Piece 2 rejects this.
+
+fail with a short message
+  run a command
+    "the command"

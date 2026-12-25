@@ -1,0 +1,8 @@
+# Finds the files in the folder held under place.
+
+name a value
+  place
+  "compiler/checks/find-place"
+find files by name
+  place
+  "*.py"

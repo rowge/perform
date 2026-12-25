@@ -1,0 +1,9 @@
+# One minute earlier, then one minute later.
+
+change a time
+  change a time
+    current time
+    subtract
+    "1 minute"
+  add
+  "1 minute"

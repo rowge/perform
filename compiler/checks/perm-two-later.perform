@@ -1,0 +1,9 @@
+# Two finds by permission, then a hand back. This page writes nothing.
+
+find files by permission
+  "."
+  others can write
+find files by permission
+  owner can read
+hand back a result
+  "later"

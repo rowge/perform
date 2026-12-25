@@ -1,0 +1,8 @@
+# A word is not a count. The step does not run.
+
+retry a step
+  "times"
+  download to a file
+    "http://127.0.0.1:18765/ok"
+    "compiler/checks/retry-download-word-out.txt"
+    "60"

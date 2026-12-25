@@ -1,0 +1,11 @@
+# skw-missing
+
+find files by name
+  "compiler/checks/skw-no-such"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  search text
+    "red"

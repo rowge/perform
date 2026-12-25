@@ -1,0 +1,12 @@
+# Ten minus three, minus one, minus zero, is six.
+
+math
+  math
+    math
+      "10"
+      "3"
+      subtract
+    "1"
+    subtract
+  "0"
+  subtract

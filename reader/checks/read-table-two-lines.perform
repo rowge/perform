@@ -1,0 +1,5 @@
+# read a table has two lines. Piece 5 rejects this.
+
+read a table
+  "the gpu log"
+  "power_draw_w"

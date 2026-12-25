@@ -1,0 +1,8 @@
+# The wait is one second. The listener is slower than that.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18766/slow"
+  "1"
+  "X-Emby-Token"
+  "secret"

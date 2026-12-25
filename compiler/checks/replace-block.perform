@@ -1,0 +1,10 @@
+# Replaces two whole lines with one line.
+
+read a file
+  "compiler/checks/replace-block.txt"
+replace text
+  in place
+  "alpha"
+  "beta"
+  ---
+  "gamma"

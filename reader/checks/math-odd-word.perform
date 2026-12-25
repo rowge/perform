@@ -1,0 +1,6 @@
+# math uses a word that belongs on compare. Piece 5 rejects this.
+
+math
+  "the hours"
+  "36"
+  "greater than"

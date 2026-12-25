@@ -1,0 +1,13 @@
+# 3 is not greater than or equal to 10.
+
+choose
+  compare
+    "3"
+    "10"
+    greater than or equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

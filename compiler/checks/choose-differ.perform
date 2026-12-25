@@ -1,0 +1,13 @@
+# 2 and 3 are not equal. The other path runs.
+
+choose
+  compare
+    "2"
+    "3"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

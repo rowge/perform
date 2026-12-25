@@ -1,0 +1,7 @@
+# A file that is appended is changed once, even when the count is 3.
+
+retry a step
+  "3"
+  append
+    "compiler/checks/retry-append-count-out.txt"
+    "kept line"

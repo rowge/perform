@@ -1,0 +1,9 @@
+# The first directory is missing. The later find does not run.
+
+find files by size
+  "missing-size-dir"
+  larger than
+  "10 bytes"
+find files by size
+  smaller than
+  "100 bytes"

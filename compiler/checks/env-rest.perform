@@ -1,0 +1,7 @@
+# PATH stays even though the named value is HOME.
+
+run a command
+  "/usr/bin/printenv"
+  "PATH"
+  environment
+    HOME

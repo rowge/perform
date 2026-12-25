@@ -1,0 +1,7 @@
+# Four lines.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "1 days"
+  "extra"

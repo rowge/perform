@@ -1,0 +1,8 @@
+# POST is written once.
+
+retry a step
+  "3"
+  HTTP request
+    POST
+    "http://127.0.0.1:18765/ok"
+    "60"

@@ -1,0 +1,5 @@
+# environment has a step under it. Piece 4 rejects this.
+
+environment
+  run a command
+    "echo"

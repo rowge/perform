@@ -1,0 +1,7 @@
+# The name mark holds the formatted line.
+
+current time
+format a time
+  "%Y"
+name a value
+  mark

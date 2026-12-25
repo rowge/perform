@@ -1,0 +1,29 @@
+# The nothing path writes nothing further.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fch-place/nothing-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  nothing

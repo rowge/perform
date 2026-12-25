@@ -1,0 +1,5 @@
+# Counts each distinct line.
+
+read a file
+  "compiler/checks/count-copies.txt"
+count each group

@@ -1,0 +1,14 @@
+# Two lines match. The name holds both.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "kept-mark one"
+  "ok"
+  "kept-mark two"
+  environment
+    HOME
+search text
+  "kept-mark"
+  name a value
+    the_failure

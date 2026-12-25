@@ -1,0 +1,19 @@
+# A zone the system cannot read still fails in current time.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"
+name a value
+  stamp
+choose
+  compare
+    stamp
+    "2026"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

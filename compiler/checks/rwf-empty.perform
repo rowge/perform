@@ -1,0 +1,9 @@
+# The format has no bytes.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 day"
+format a time
+  ""

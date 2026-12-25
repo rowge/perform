@@ -1,0 +1,9 @@
+# A second root step is not this tree.
+
+retry a step
+  download to a file
+    "http://127.0.0.1:18765/ok"
+    "compiler/checks/retry-download-after-out.txt"
+    "60"
+hand back a result
+  "hello"

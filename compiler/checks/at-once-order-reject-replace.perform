@@ -1,0 +1,27 @@
+# One member replaces text and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-replace-place || mkdir compiler/checks/at-once-order-reject-replace-place; printf '%s\n' old > compiler/checks/at-once-order-reject-replace-place/note"
+      read a file
+        "compiler/checks/at-once-order-reject-replace-place/note"
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-replace-mark && rm -rf compiler/checks/at-once-order-reject-replace-place || touch compiler/checks/at-once-order-reject-replace-mark"
+      replace text
+        "old"
+        ---
+        "new"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

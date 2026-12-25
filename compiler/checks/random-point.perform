@@ -1,0 +1,4 @@
+# A decimal point makes this a bad whole-number limit. Reject at compile time.
+
+random number
+  "2.0"

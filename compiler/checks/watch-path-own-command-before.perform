@@ -1,0 +1,14 @@
+# A command before the folder move still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-own-box"
+  repeat
+    last
+    run a command
+      "/bin/true"
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-own-dir"

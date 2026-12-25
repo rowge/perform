@@ -1,0 +1,6 @@
+# Move a link. The link moves. The file it names stays.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/link.txt"
+  "compiler/checks/move-place/link-moved.txt"

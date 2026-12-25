@@ -1,0 +1,18 @@
+# A quote pair around the moved file is not part of the line.
+
+watch a path
+  "1"
+  "compiler/checks/watch-moved-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-moved-quoted-dir"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf '%s\n' \"$1\" > compiler/checks/watch-moved-quoted-log"
+      "sh"
+      "the moved file"

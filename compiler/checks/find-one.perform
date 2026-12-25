@@ -1,0 +1,4 @@
+# One line looks in the folder where the program was started.
+
+find files by name
+  "find-piece15-*.txt"

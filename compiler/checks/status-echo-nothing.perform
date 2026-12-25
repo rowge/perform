@@ -1,0 +1,15 @@
+# The command output is written when the path is nothing.
+
+run a command
+  "/bin/echo"
+  "ran"
+choose
+  compare
+    command status
+    "1"
+    equal
+  ---
+  fail with a short message
+    "no"
+  ---
+  nothing

@@ -1,0 +1,4 @@
+# A quote pair around the directory is not part of the path.
+
+list a directory
+  "compiler/checks/list-place"

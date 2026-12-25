@@ -1,0 +1,8 @@
+# One second before the epoch, in UTC.
+
+change a time
+  "0"
+  subtract
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S"

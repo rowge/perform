@@ -1,0 +1,8 @@
+# A POST route with a fixed line stays unperformed.
+
+listen for HTTP
+  "18080"
+  POST
+  "/health"
+  hand back a result
+    "morning"

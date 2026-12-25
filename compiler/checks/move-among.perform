@@ -1,0 +1,8 @@
+# Move and then another step. This still writes nothing and does not move.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/among.txt"
+  "compiler/checks/move-place/among-moved.txt"
+hand back a result
+  "kept"

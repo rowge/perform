@@ -1,0 +1,16 @@
+# A line that says empty is still a line.
+
+name a value
+  problems
+  "empty"
+choose
+  compare
+    problems
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

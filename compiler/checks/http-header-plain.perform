@@ -1,0 +1,6 @@
+# Three lines. The older request.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18766/plain"
+  "5"

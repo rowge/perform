@@ -1,0 +1,6 @@
+# The same JSON file cannot be replaced when its folder refuses the write.
+
+read JSON
+  "compiler/checks/json-same-deny.json"
+write JSON
+  "compiler/checks/json-same-deny.json"

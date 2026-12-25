@@ -1,0 +1,1 @@
+D342 and D383. The retry still does not start, the later compare still writes yes, and that compare does not read command status.

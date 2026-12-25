@@ -1,0 +1,8 @@
+# An unset name is not given a value. The try finishes.
+
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_NO_SUCH_ENV"
+    environment
+      PERFORM_NO_SUCH_ENV

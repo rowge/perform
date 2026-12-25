@@ -1,0 +1,6 @@
+# Every second, hand back one line, and keep going.
+
+clock
+  every 1 second
+  hand back a result
+    "morning"

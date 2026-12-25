@@ -1,0 +1,9 @@
+# Math with a change a time as one value. This still writes nothing.
+
+math
+  change a time
+    "1577836800"
+    add
+    "1 day"
+  "0"
+  add

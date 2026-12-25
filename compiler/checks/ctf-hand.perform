@@ -1,0 +1,8 @@
+# A change a time and then hand back a result. This still writes nothing.
+
+change a time
+  "1577836800"
+  add
+  "1 day"
+hand back a result
+  "kept"

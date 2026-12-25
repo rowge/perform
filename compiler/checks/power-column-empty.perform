@@ -1,0 +1,10 @@
+# An empty cell.
+
+read a table
+  "/tmp/power-471-empty.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

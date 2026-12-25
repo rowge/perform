@@ -1,0 +1,6 @@
+# A decimal point is not a whole number.
+
+math
+  "1.5"
+  "1"
+  add

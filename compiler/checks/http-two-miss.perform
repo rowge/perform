@@ -1,0 +1,10 @@
+# The first address is closed. The later request does not run.
+
+HTTP request
+  GET
+  "http://127.0.0.1:1/no"
+  "5"
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

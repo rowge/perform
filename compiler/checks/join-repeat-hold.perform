@@ -1,0 +1,10 @@
+# Listing the stored name twice writes those lines twice.
+
+name a value
+  problems
+  "disk"
+split and join lines
+  problems
+  problems
+name a value
+  current

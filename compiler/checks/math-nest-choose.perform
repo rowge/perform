@@ -1,0 +1,19 @@
+# Ten minus three, then minus one, is six. The hold path runs.
+
+choose
+  compare
+    math
+      math
+        "10"
+        "3"
+        subtract
+      "1"
+      subtract
+    "6"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

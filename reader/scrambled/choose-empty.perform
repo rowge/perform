@@ -1,0 +1,9 @@
+# A choose with an empty branch.
+
+choose
+  hand back a result
+    "yes"
+  ---
+  ---
+  hand back a result
+    "no"

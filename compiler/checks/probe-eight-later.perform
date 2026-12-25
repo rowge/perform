@@ -1,0 +1,11 @@
+# A step after the block stays quiet.
+
+do several at once
+  "8"
+  repeat
+    "the video files"
+    run a command
+      "/usr/bin/touch"
+      "probe-eight-later-mark"
+hand back a result
+  "shown"

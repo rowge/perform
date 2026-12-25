@@ -1,0 +1,19 @@
+# Seven is greater than two. The order is numeric.
+
+choose
+  compare
+    math
+      "10"
+      "3"
+      subtract
+    math
+      "4"
+      "2"
+      subtract
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

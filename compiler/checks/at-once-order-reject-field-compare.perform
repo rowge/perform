@@ -1,0 +1,30 @@
+# One member takes a field and the compare reads one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-field-compare-file && printf '%s' '{}' > compiler/checks/at-once-order-reject-field-compare-file || printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-field-compare-file"
+      read JSON
+        "compiler/checks/at-once-order-reject-field-compare-file"
+      get one field
+        "library"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

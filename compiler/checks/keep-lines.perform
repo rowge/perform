@@ -1,0 +1,7 @@
+# Keeps the first lines of one file.
+
+read a file
+  "compiler/checks/keep-letters.txt"
+keep lines
+  first
+  "2"

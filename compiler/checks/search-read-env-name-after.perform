@@ -1,0 +1,15 @@
+# A fourth step keeps this tree unperformed.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "kept-mark"
+  name a value
+    the_failure
+read a file
+  "compiler/checks/read-file.txt"
+hand back a result
+  "later"

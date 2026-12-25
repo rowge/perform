@@ -1,0 +1,8 @@
+# A bad JSON line does not create the other file.
+
+read JSON
+  lines
+  "compiler/checks/json-lines-bad-src.json"
+write JSON
+  lines
+  "compiler/checks/json-lines-bad-out.json"

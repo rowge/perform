@@ -1,0 +1,12 @@
+# A step after these four writes nothing.
+
+find files by name
+  "*.log"
+sort lines
+  a to z
+read a file
+  "names.txt"
+sort lines
+  z to a
+hand back a result
+  "should-show"

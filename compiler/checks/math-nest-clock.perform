@@ -1,0 +1,9 @@
+# The clock minus zero, then minus one, is one less than the seconds.
+
+math
+  math
+    current time
+    "0"
+    subtract
+  "1"
+  subtract

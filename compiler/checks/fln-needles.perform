@@ -1,0 +1,12 @@
+# A match on any search line counts.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/pre-FAIL-post.txt"
+search text
+  "MISS"
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

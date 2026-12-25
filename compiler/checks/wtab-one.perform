@@ -1,0 +1,6 @@
+# One name.
+
+write a table
+  columns
+  "compiler/checks/write-place/one.csv"
+  "only"

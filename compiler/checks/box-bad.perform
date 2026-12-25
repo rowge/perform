@@ -1,0 +1,18 @@
+# A status other than 0 leaves both files.
+
+watch a path
+  "1"
+  "/tmp/box-bad-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/box-bad-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "printf 'side\n' > \"$1\"; exit 1"
+      "sh"
+      "the finished file"

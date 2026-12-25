@@ -1,0 +1,11 @@
+# A shorter test line stays quiet.
+
+run a command
+  "notify-send"
+choose
+  "the notification command"
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing

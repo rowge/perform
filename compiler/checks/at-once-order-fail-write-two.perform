@@ -1,0 +1,27 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      do several in order and stop at the first failure
+        run a command
+          "/bin/true"
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        fail with a short message
+          "stopped"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-fail-write-two-mark"
+write a file
+  "compiler/checks/at-once-order-fail-write-two.txt"
+  last

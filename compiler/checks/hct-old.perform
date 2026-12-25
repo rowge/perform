@@ -1,0 +1,9 @@
+# Text already in the file stays.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'new\n'"
+append
+  "compiler/checks/hct-old-log"
+  last

@@ -1,0 +1,5 @@
+# The start is a link to a directory.
+
+find files by permission
+  "compiler/checks/perm-link"
+  others can read

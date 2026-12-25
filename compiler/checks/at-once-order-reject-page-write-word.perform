@@ -1,0 +1,19 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "one"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a web page
+        "http://127.0.0.1:1/no"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-page-write-word-mark"
+write a file
+  "compiler/checks/at-once-order-reject-page-write-word.txt"
+  last

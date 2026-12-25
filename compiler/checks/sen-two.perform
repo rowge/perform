@@ -1,0 +1,10 @@
+# Environment under the start, and then another step.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo started > /home/rowge/grok/perform/compiler/checks/sen-place/two.txt; echo $$ > /home/rowge/grok/perform/compiler/checks/sen-place/two.pid; exec sleep 30"
+  environment
+    HOME
+hand back a result
+  "left-alone"

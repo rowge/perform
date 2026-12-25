@@ -1,0 +1,8 @@
+# Hands back the PDF text after a hash.
+
+read the text of a PDF
+  "compiler/checks/hello.pdf"
+hash
+  "compiler/checks/hash-empty.txt"
+hand back a result
+  last

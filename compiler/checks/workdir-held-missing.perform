@@ -1,0 +1,7 @@
+# A missing held directory is not created.
+
+name a value
+  place
+  "compiler/checks/workdir-no-such-held"
+working directory
+  place

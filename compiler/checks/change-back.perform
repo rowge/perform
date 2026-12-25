@@ -1,0 +1,6 @@
+# One second before the start of 1970.
+
+change a time
+  "0"
+  subtract
+  "1 second"

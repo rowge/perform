@@ -1,0 +1,9 @@
+# The clock plus one second, in America/Los_Angeles.
+
+change a time
+  current time
+    "America/Los_Angeles"
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

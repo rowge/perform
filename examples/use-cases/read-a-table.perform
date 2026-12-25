@@ -1,0 +1,10 @@
+# Read the gpu log and take the power column from each sample.
+
+read a table
+  "the gpu log"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

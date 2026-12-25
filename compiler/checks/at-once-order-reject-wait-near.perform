@@ -1,0 +1,17 @@
+# A nearby hand-back line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      wait
+        "0.05"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-wait-near-mark"
+hand back a result
+  "see the results"

@@ -1,0 +1,13 @@
+# More than one kept line stays the letters on the page.
+
+run a command
+  "/bin/printf"
+  "%s\n%s\n"
+  "compiler/checks/fln-place/one-FAIL.txt"
+  "compiler/checks/fln-place/two-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

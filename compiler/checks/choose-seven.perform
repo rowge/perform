@@ -1,0 +1,13 @@
+# 007 and 7 are the same whole number.
+
+choose
+  compare
+    "007"
+    "7"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

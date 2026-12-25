@@ -1,0 +1,28 @@
+# Both members stop and the file keeps no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir -p compiler/checks/at-once-order-reject-replace-write-both-place && printf '%s\n' old > compiler/checks/at-once-order-reject-replace-write-both-place/note"
+      read a file
+        "compiler/checks/at-once-order-reject-replace-write-both-place/note"
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-replace-write-both-place"
+      replace text
+        "old"
+        ---
+        "new"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-replace-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-replace-write-both.txt"
+  last

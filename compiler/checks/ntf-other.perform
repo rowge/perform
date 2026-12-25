@@ -1,0 +1,12 @@
+# A command that is not notify-send stays quiet.
+
+run a command
+  "/bin/echo"
+  "ran"
+choose
+  "the notification command failed"
+  ---
+  hand back a result
+    "failed"
+  ---
+  nothing

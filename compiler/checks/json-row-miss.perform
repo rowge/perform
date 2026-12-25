@@ -1,0 +1,9 @@
+# A later row with no delete field stops.
+
+read JSON
+  lines
+  "/tmp/json-474-miss.json"
+repeat
+  last
+  get one field
+    "delete"

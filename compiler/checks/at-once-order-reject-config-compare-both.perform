@@ -1,0 +1,29 @@
+# Both members stop and the compare reads an empty line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "rm -rf compiler/checks/at-once-order-reject-config-compare-both-file && mkdir compiler/checks/at-once-order-reject-config-compare-both-file"
+      read a config file
+        "compiler/checks/at-once-order-reject-config-compare-both-file"
+        "port"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-config-compare-both-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

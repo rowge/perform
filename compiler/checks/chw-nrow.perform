@@ -1,0 +1,20 @@
+# A search line and a replace line that are the row are the current member.
+
+find files by name
+  "compiler/checks/chw-self"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      this item
+    ---
+    replace text
+      in place
+      this item
+      ---
+      "gone"
+    ---
+    nothing

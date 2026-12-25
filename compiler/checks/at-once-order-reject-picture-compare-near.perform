@@ -1,0 +1,29 @@
+# A nearby line is folded before the members run.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-compare-skip-file"
+        "compiler/checks/at-once-order-reject-picture-compare-skip-new.png"
+        "40"
+        "40"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-picture-compare-near-mark"
+choose
+  compare
+    "see the results"
+    "p"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

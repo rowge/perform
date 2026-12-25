@@ -1,0 +1,28 @@
+# The phrase on both sides reads both lines.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      match a pattern
+        search
+        "zz"
+        "zz"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    last
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

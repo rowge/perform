@@ -1,0 +1,79 @@
+# Backup audit: hash every text file into a manifest, pack the folder, unpack it
+# somewhere else, hash the restored copies, and check that nothing changed.
+
+write a table
+  columns
+  "backup-audit/manifest.csv"
+  "path"
+  "sha256"
+find files by name as found_files
+  "backup-audit/src"
+  "*.txt"
+count
+  "count of .txt lines"
+name a value
+  filecount
+repeat
+  found_files
+  hash
+    this item
+  write a table
+    "backup-audit/manifest.csv"
+    this item
+    last
+zip and unzip
+  zip
+  "backup-audit/src"
+  "backup-audit/src.tgz"
+zip and unzip
+  unzip
+  "backup-audit/restore"
+  "backup-audit/src.tgz"
+write a table
+  columns
+  "backup-audit/restored.csv"
+  "path"
+  "sha256"
+find files by name
+  "backup-audit/restore"
+  "*.txt"
+repeat
+  last
+  hash
+    this item
+  write a table
+    "backup-audit/restored.csv"
+    this item
+    last
+read a table
+  "backup-audit/manifest.csv"
+take a field
+  ","
+  "2"
+name a value
+  orighashes
+read a table
+  "backup-audit/restored.csv"
+take a field
+  ","
+  "2"
+name a value
+  restoredhashes
+choose
+  compare
+    orighashes
+    restoredhashes
+    equal
+  ---
+  hand back a result
+    "Files backed up:"
+    filecount
+    "Restore verified: every hash matches"
+  ---
+  fail with a short message
+    "Restore check failed: hashes differ"
+move, copy, or delete
+  delete
+  "backup-audit/restore"
+read a file
+  "backup-audit/manifest.csv"

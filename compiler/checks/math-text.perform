@@ -1,0 +1,6 @@
+# A word is not a whole number.
+
+math
+  "hello"
+  "1"
+  add

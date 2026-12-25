@@ -1,0 +1,19 @@
+# Capital letters in the original ending become small letters.
+
+watch a path
+  "1"
+  "/tmp/hold-upper-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-upper-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "case \"$1\" in */.foo.mkv.incoming) printf 'new\n' > \"$2\" ;; *) exit 1 ;; esac"
+      "sh"
+      this item
+      "the finished file"

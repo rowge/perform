@@ -1,0 +1,4 @@
+# A read of the phrase, with no search, opens those letters.
+
+read a file
+  "failure_file_literal"

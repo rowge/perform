@@ -1,0 +1,11 @@
+# A two-line name is not this tree.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+  "extra"
+write a file
+  "compiler/checks/write-held-out.txt"
+  stamp

@@ -1,0 +1,9 @@
+# Replaces one whole line and does not search inside the new text.
+
+read a file
+  "compiler/checks/replace-once.txt"
+replace text
+  in place
+  "a"
+  ---
+  "ab"

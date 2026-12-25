@@ -1,0 +1,16 @@
+# A held name matches the letters of its stored line.
+
+name a value
+  problems
+  "disk failed"
+choose
+  compare
+    problems
+    "disk failed"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

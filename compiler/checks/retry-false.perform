@@ -1,0 +1,5 @@
+# A finished command with a bad status is still one success.
+
+retry a step
+  run a command
+    "/bin/false"

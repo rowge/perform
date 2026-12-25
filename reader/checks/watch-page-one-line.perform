@@ -1,0 +1,6 @@
+# watch a page has one line. D200 rejects this.
+
+watch a page
+  "https://example.com/notes"
+  hand back a result
+    "the new text"

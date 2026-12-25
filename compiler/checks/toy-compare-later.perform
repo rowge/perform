@@ -1,0 +1,15 @@
+# A step after the compare writes nothing.
+
+program arguments
+  "-c --color"
+  value as color
+  "-d --dance"
+  yes or no as dance
+  "--label"
+  value as flag_label
+compare
+  dance
+  "yes"
+  equal
+hand back a result
+  "later"

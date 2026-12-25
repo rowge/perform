@@ -1,0 +1,8 @@
+# A port that cannot be opened ends with the listen sentence.
+
+listen for HTTP
+  "99999"
+  GET
+  "/health"
+  hand back a result
+    "morning"

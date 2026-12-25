@@ -1,0 +1,6 @@
+# One day after midnight at the start of 2020-01-01 UTC.
+
+change a time
+  "1577836800"
+  add
+  "1 day"

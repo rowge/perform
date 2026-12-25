@@ -1,0 +1,20 @@
+# A finished command still lets choose read the status.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_NO_SUCH_ENV"
+search text
+  "PERFORM_NO_SUCH_ENV"
+  name a value
+    the_failure
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

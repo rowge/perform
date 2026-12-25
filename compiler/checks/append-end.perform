@@ -1,0 +1,5 @@
+# Adds text after a file that has no line break at the end.
+
+append
+  "compiler/checks/append-end.txt"
+  "more"

@@ -1,0 +1,10 @@
+# Two group lines are not this walk.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  "alpha"
+  "beta"
+  hand back a result
+    this item

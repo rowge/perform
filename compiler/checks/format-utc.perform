@@ -1,0 +1,6 @@
+# Writes the same moment in UTC.
+
+current time
+  "UTC"
+format a time
+  "%Y-%m-%d %H:%M %Z"

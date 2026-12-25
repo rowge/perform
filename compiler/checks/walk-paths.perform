@@ -1,0 +1,9 @@
+# the paths that changed stays unread.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  the paths that changed
+  hand back a result
+    this item

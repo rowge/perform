@@ -1,0 +1,15 @@
+# 00 is the whole number 0.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    "00"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,20 @@
+# Two names stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      write a table
+        columns
+        "compiler/checks/at-once-order-reject-write-table-names-file"
+        "library"
+        "shelf"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-table-names-mark"
+hand back a result
+  last

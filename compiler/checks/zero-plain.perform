@@ -1,0 +1,12 @@
+# A folder move with no command still takes a zero-byte file.
+
+watch a path
+  "1"
+  "/tmp/zero-plain-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/zero-plain-lib"

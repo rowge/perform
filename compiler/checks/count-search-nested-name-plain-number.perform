@@ -1,0 +1,21 @@
+# One is greater than zero. The hold path runs.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+  name a value
+    problems
+choose
+  compare
+    count
+      "count of ran lines"
+    "0"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

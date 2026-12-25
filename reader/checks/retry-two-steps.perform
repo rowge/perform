@@ -1,0 +1,7 @@
+# retry a step has two steps. Piece 4 rejects this.
+
+retry a step
+  run a command
+    "one"
+  run a command
+    "two"

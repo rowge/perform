@@ -1,0 +1,28 @@
+# A hold line that is the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      match a pattern
+        search
+        "zz"
+        "zz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pattern-compare-hold-mark"
+choose
+  compare
+    last
+    "ok"
+    equal
+  ---
+  hand back a result
+    last
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,7 @@
+# Find one row.
+
+find a row
+  "compiler/checks/find-rows.db"
+  "invites"
+  "note"
+  "hello"

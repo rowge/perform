@@ -1,0 +1,7 @@
+# Every two seconds in UTC, hand back one line, and keep going.
+
+clock
+  every 2 seconds
+  "UTC"
+  hand back a result
+    "morning"

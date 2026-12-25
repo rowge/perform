@@ -1,0 +1,8 @@
+# A GET line that is the request text stays unperformed.
+
+listen for HTTP
+  "18080"
+  GET
+  "/health"
+  hand back a result
+    last

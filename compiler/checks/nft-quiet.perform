@@ -1,0 +1,16 @@
+# A plain compare after find is not this tree.
+
+find files by name
+  "lists"
+  "*.txt"
+choose
+  compare
+    "a"
+    "b"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

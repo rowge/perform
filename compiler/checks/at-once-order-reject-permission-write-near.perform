@@ -1,0 +1,19 @@
+# A nearby line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-write-near"
+        others can read
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-permission-write-near-mark"
+write a file
+  "compiler/checks/at-once-order-reject-permission-write-near-out.txt"
+  "see the results"

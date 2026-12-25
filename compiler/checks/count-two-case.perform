@@ -1,0 +1,11 @@
+# A and a stay different groups.
+
+read a file
+  "compiler/checks/count-two-case.txt"
+count each group
+read a file
+  "compiler/checks/count-two-columns.txt"
+take a field
+  ","
+  "3"
+count each group

@@ -1,0 +1,7 @@
+# Copy a path that is not there.
+
+how long something took
+  move, copy, or delete
+    copy
+    "compiler/checks/timed-place/no-such-copy"
+    "compiler/checks/timed-place/no-such-copied"

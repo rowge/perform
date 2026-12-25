@@ -1,0 +1,23 @@
+# A count of one runs the block once and writes the message once.
+
+retry a step
+  "1"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-one-tries','a').write('try\n'); raise SystemExit(1)"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/retry-order-one-mark"

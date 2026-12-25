@@ -1,0 +1,8 @@
+# A line break at the end does not add an empty line.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'a\nb\n'"
+hand back a result
+  last

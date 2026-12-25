@@ -1,0 +1,6 @@
+# Wait and then another step. This still writes nothing.
+
+wait
+  "2"
+hand back a result
+  "kept"

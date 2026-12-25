@@ -1,0 +1,38 @@
+# A try that passes every choose does not run the block again.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-again-ok-tries','a').write('one\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "open('compiler/checks/retry-order-again-ok-tries','a').write('two\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "stop"
+    run a command
+      "/usr/bin/touch"
+      "compiler/checks/retry-order-again-ok-mark"

@@ -1,0 +1,5 @@
+# A line of spaces is the column row.
+
+write a table
+  "compiler/checks/write-place/spaces.csv"
+  "x"

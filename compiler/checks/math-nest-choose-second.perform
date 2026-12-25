@@ -1,0 +1,22 @@
+# The right nested value is not a whole number. No path runs.
+
+choose
+  compare
+    math
+      "2"
+      "2"
+      add
+    math
+      math
+        "hello"
+        "1"
+        add
+      "0"
+      add
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,8 @@
+# A missing command still fails to start. The search does not run.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "kept-mark"

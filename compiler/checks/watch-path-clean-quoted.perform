@@ -1,0 +1,12 @@
+# A quote pair around the folder lines is not part of the cleaned name.
+
+watch a path
+  "1"
+  "compiler/checks/watch-clean-box"
+  repeat
+    "the paths that changed"
+    move, copy, or delete
+      "move"
+      "the path"
+      "the folder"
+      "compiler/checks/watch-clean-quoted-dir"

@@ -1,0 +1,10 @@
+# A count line that does not start with count of still writes nothing.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+search text
+  "count office lines"
+count

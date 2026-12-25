@@ -1,0 +1,19 @@
+# List, then the same choose. A directory name is rejected on the read.
+
+list a directory
+  "."
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

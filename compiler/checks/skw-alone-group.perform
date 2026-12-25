@@ -1,0 +1,8 @@
+# skw-alone-group
+
+repeat
+  each file that was found
+  read a file
+    this item
+  search text
+    "red"

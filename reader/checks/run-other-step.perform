@@ -1,0 +1,6 @@
+# run a command is followed by a step other than environment. Piece 4 rejects this.
+
+run a command
+  "the test command"
+  fail with a short message
+    "the command failed"

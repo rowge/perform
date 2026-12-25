@@ -1,0 +1,21 @@
+# A command that cannot start does not search or choose.
+
+run a command
+  "perform-no-such-command"
+  environment
+    HOME
+search text
+  "kept-mark"
+  name a value
+    the_failure
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ran"
+  ---
+  hand back a result
+    "ran"

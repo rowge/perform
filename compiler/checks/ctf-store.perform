@@ -1,0 +1,11 @@
+# A stored name, then a change and a format. This still writes nothing.
+
+name a value
+  problems
+  "disk failed"
+change a time
+  "1577836800"
+  add
+  "1 day"
+format a time
+  problems

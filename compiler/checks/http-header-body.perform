@@ -1,0 +1,8 @@
+# A JSON file and no header pairs.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18766/body"
+  "5"
+  read JSON
+    "compiler/checks/http-header.json"

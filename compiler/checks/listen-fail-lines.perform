@@ -1,0 +1,9 @@
+# Two lines under the fail stay unperformed.
+
+listen for HTTP
+  "18082"
+  GET
+  "/health"
+  fail with a short message
+    "no"
+    "later"

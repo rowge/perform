@@ -1,0 +1,13 @@
+# A one-line name under the search is not this program.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'Err: named\n'"
+search text
+  "Err:"
+  name a value
+    warnings
+append
+  "compiler/checks/hee-name-log"
+  "the Err and E lines"

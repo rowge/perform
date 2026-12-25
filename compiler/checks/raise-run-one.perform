@@ -1,0 +1,4 @@
+# One startable command asks pkexec.
+
+raise privileges
+  "/bin/true"

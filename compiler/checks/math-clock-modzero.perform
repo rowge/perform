@@ -1,0 +1,6 @@
+# The clock modulo zero is rejected.
+
+math
+  current time
+  "0"
+  modulo

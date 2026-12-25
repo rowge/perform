@@ -1,0 +1,6 @@
+# A span written with leading zeros is seven days.
+
+change a time
+  "0"
+  add
+  "007 days"

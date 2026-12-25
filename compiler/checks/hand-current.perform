@@ -1,0 +1,16 @@
+# Hands back the lines held under current.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+hand back a result
+  current

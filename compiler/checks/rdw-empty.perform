@@ -1,0 +1,9 @@
+# rdw-empty
+
+find files by name
+  "compiler/checks/rdw-place"
+  "*.nope"
+repeat
+  last
+  read a file
+    this item

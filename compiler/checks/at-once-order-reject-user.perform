@@ -1,0 +1,19 @@
+# Both folded names hand back ok.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      new user id
+        "Jane"
+        "Doe"
+        "people"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

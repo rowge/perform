@@ -1,0 +1,7 @@
+# One other step, then a start, still starts.
+
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "/bin/sleep"
+  "30"

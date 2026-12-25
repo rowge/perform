@@ -1,0 +1,4 @@
+# A directory reached by a link is read. The link itself is the path.
+
+list a directory
+  "compiler/checks/list-linkdir"

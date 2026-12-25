@@ -1,0 +1,11 @@
+# Count each distinct line, and each distinct third column.
+
+read a file
+  "names.txt"
+count each group
+read a file
+  "report.csv"
+take a field
+  ","
+  "3"
+count each group

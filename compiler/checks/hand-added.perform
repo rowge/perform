@@ -1,0 +1,10 @@
+# The same name again adds another line.
+
+name a value
+  problems
+  "disk"
+name a value
+  problems
+  "fan"
+hand back a result
+  problems

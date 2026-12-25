@@ -1,0 +1,9 @@
+# The hand-back walk still writes each name.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item

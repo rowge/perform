@@ -1,0 +1,9 @@
+# A later name keeps this tree quiet.
+
+name a value
+  current
+  "one"
+hand back a result
+  "the lines"
+name a value
+  later

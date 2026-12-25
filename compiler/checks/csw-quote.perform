@@ -1,0 +1,33 @@
+# A quote pair around the whole line is not part of the line.
+
+find files by name
+  "compiler/checks/csw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "the file"
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/true"
+choose
+  compare
+    "command status"
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

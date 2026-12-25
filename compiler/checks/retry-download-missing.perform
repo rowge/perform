@@ -1,0 +1,7 @@
+# A missing address is one failed try.
+
+retry a step
+  download to a file
+    "http://127.0.0.1:18765/nope"
+    "compiler/checks/retry-download-missing-out.txt"
+    "60"

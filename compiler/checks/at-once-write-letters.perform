@@ -1,0 +1,5 @@
+# Write of the results with no at once step stays the letters.
+
+write a file
+  "compiler/checks/at-once-write-letters.txt"
+  the results

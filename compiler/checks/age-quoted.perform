@@ -1,0 +1,6 @@
+# Quotes are not part of the path.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "1 days"

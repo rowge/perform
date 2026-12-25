@@ -1,0 +1,9 @@
+# The right value is not a whole number. The seconds are not written.
+
+math
+  math
+    current time
+    "0"
+    subtract
+  "hello"
+  add

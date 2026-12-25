@@ -1,0 +1,8 @@
+# Two permission steps. This still writes nothing.
+
+find files by permission
+  "compiler/checks/perm-no-such"
+  others can read
+find files by permission
+  "compiler/checks/perm-place"
+  owner can read

@@ -1,0 +1,9 @@
+# One day later, written as 1 days.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 days"
+format a time
+  "%Y-%m-%d"

@@ -1,0 +1,9 @@
+# A quote pair is not part of the hand-back line.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    "the file"

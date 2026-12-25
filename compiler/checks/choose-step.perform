@@ -1,0 +1,14 @@
+# One thing being compared is a step.
+
+choose
+  compare
+    hand back a result
+      "side"
+    "side"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,28 @@
+# A command after this write stays unperformed.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-later-tries'; open(p,'a').write('try\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "/perform/compiler/checks/retry-order-write-later-place"
+    write a file
+      "missing/note"
+      "hello"
+    run a command
+      "/usr/bin/touch"
+      "mark"

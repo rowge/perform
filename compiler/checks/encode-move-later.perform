@@ -1,0 +1,30 @@
+# A step after the block stays quiet.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    move, copy, or delete
+      delete
+      "encode-later-temp"
+    fail with a short message
+      "ffmpeg failed"
+      "the file"
+  move, copy, or delete
+    move
+    "encode-later-source"
+    "encode-later-backup"
+  move, copy, or delete
+    move
+    "encode-later-temp"
+    "encode-later-source"
+hand back a result
+  "shown"

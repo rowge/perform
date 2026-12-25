@@ -1,0 +1,23 @@
+# Built programs. The compiler names each binary after the listing and gives
+# it no ending. Checks leave those binaries in this folder.
+/*
+!/.gitignore
+!/LICENSE
+!/perform
+!/*.md
+!/*.txt
+!/compiler/
+!/reader/
+!/examples/
+!/discovery/
+!/spider/
+
+/web grok use cases.txt
+
+# Generated files
+__pycache__/
+*.pyc
+*.ll
+*.o
+*.log
+!compiler/compose_tests/gate/**/*.log

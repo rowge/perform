@@ -1,0 +1,18 @@
+# The other path can be nothing.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    PERFORM_COUNT_MARK
+choose
+  compare
+    count
+      "count of kept lines"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  nothing

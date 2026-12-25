@@ -1,0 +1,19 @@
+# The file is replaced, then the retried command cannot start.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "kept-mark"
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+retry a step
+  run a command
+    "perform-no-such-command"
+    environment
+      HOME

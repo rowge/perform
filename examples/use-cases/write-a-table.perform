@@ -1,0 +1,13 @@
+# Write the column names, then append one row.
+
+write a table
+  columns
+  "the files table"
+  "library"
+  "path"
+  "ext"
+write a table
+  "the files table"
+  "the library"
+  "the path"
+  "the ext"

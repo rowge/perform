@@ -1,0 +1,9 @@
+# A command that cannot start does not append.
+
+run a command
+  "perform-no-such-hee"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-start-log"
+  "the Err and E lines"

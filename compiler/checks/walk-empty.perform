@@ -1,0 +1,9 @@
+# An empty list writes no hand-back lines.
+
+find files by name
+  "compiler/checks/walk-empty"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item

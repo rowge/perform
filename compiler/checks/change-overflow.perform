@@ -1,0 +1,6 @@
+# One second past the largest whole number of seconds.
+
+change a time
+  "9223372036854775807"
+  add
+  "1 second"

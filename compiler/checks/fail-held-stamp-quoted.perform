@@ -1,0 +1,9 @@
+# A quote pair around the name and the failure line is not part of them.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+fail with a short message
+  "stamp"

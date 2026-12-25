@@ -1,0 +1,3 @@
+compiler/checks/find-place/.hidden.py
+compiler/checks/find-place/alpha.py
+compiler/checks/find-place/link.py

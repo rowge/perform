@@ -1,0 +1,11 @@
+# The other step comes first.
+
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/ena-place/early-mark.txt; printf '%s' \"$HOME\" > /home/rowge/grok/perform/compiler/checks/ena-place/early-home.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/ena-place/early.pid; exec sleep 30"
+  environment
+    PERFORM_START_MARK
+    HOME

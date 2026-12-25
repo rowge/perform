@@ -1,0 +1,7 @@
+# Remove one invite by its id.
+
+delete a row
+  "the invite database"
+  "invites"
+  "id"
+  "the id"

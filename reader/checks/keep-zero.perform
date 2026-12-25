@@ -1,0 +1,7 @@
+# keep lines asks for zero lines.
+
+read a file
+  "report.txt"
+keep lines
+  last
+  "0"

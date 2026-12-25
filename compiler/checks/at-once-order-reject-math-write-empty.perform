@@ -1,0 +1,20 @@
+# An empty value stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      math
+        ""
+        "1"
+        add
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-math-write-empty-mark"
+write a file
+  "compiler/checks/at-once-order-reject-math-write-empty.txt"
+  last

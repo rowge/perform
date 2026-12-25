@@ -1,0 +1,8 @@
+# replace text has a step where the new text goes. Piece 3 rejects this.
+
+replace text
+  from "text"
+  "the old line"
+  ---
+  read a file
+    "the file"

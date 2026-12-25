@@ -1,0 +1,13 @@
+# A different name stays the letters.
+
+choose
+  compare
+    "code"
+    "empty"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

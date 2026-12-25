@@ -1,0 +1,7 @@
+# One second after the clock, zone UTC.
+
+change a time
+  current time
+    "UTC"
+  add
+  "1 second"

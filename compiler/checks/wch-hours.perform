@@ -1,0 +1,7 @@
+# Thirty-six hours before midnight at the start of 2020-01-01 UTC.
+
+change a time
+  read a written time
+    "2020-01-01"
+  subtract
+  "36 hours"

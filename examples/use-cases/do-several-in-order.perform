@@ -1,0 +1,27 @@
+# Encode one video. A failed step deletes the temp file and skips the later moves.
+# The moves stay in the block. The choose sits after the block.
+# block failed holds when the encode or a move stopped the block.
+
+do several in order and stop at the first failure
+  run a command
+    "ffmpeg"
+    "the file"
+  move, copy, or delete
+    move
+    "the source"
+    "the backup"
+  move, copy, or delete
+    move
+    "the temp file"
+    "the source"
+choose
+  block failed
+  ---
+  move, copy, or delete
+    delete
+    "the temp file"
+  fail with a short message
+    "block failed"
+    "the file"
+  ---
+  nothing

@@ -1,0 +1,8 @@
+# Reads one JSON file, then asks for an inner field that is not there.
+
+read JSON
+  "compiler/checks/json-field-two.json"
+get one field
+  "library"
+get one field
+  "title"

@@ -1,0 +1,7 @@
+# The time is some other step. This form still writes nothing.
+
+change a time
+  hand back a result
+    "kept"
+  add
+  "1 second"

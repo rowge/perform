@@ -1,0 +1,14 @@
+# Hands back the code and the lines.
+
+name a value
+  code
+  "0"
+name a value
+  current
+  "one"
+name a value
+  current
+  "two"
+hand back a result
+  "the code"
+  "the lines"

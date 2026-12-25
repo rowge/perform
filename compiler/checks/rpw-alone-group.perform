@@ -1,0 +1,11 @@
+# rpw-alone-group
+
+repeat
+  each file that was found
+  read a file
+    this item
+  replace text
+    in place
+    "old"
+    ---
+    "new"

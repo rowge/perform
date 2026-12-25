@@ -1,0 +1,19 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by age
+        "compiler/checks/at-once-order-reject-age-two"
+        older than
+        "7 days"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-age-two-mark"
+hand back a result
+  last

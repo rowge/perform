@@ -1,0 +1,9 @@
+# The clock minus zero, then times two.
+
+math
+  math
+    current time
+    "0"
+    subtract
+  "2"
+  multiply

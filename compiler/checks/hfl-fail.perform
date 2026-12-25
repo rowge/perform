@@ -1,0 +1,4 @@
+# A fail of the phrase, alone, stays those letters.
+
+fail with a short message
+  "the failing lines"

@@ -1,0 +1,12 @@
+# A line that is not exactly the results stays the letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/echo"
+      "ok"
+hand back a result
+  "see the results"

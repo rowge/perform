@@ -1,0 +1,10 @@
+# A stored name sits between two lines of letters.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/append-mixed-out.txt"
+  "head"
+  problems
+  "tail"

@@ -1,0 +1,6 @@
+# The new path is the path the file already has.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/same.txt"
+  "compiler/checks/move-place/same.txt"

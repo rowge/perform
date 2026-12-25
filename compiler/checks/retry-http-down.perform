@@ -1,0 +1,7 @@
+# An address that cannot be reached is rejected once.
+
+retry a step
+  HTTP request
+    GET
+    "http://127.0.0.1:1/no"
+    "1"

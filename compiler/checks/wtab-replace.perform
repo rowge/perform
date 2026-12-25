@@ -1,0 +1,7 @@
+# New names replace the old rows.
+
+write a table
+  columns
+  "compiler/checks/write-place/rows.csv"
+  "c"
+  "d"

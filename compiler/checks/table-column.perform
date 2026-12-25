@@ -1,0 +1,6 @@
+# The column form is not this piece.
+
+read a table
+  column
+  "power_draw_w"
+  "2020-01-01,120,ok"

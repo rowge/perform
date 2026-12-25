@@ -1,0 +1,26 @@
+# A different phrase is not this tree.
+
+find files by name
+  "lists"
+  "*.txt"
+choose
+  find files by name
+    "a newest file"
+  ---
+  choose
+    compare
+      math
+        current time
+        "the oldest file time"
+        subtract
+      "36 hours"
+      greater than
+    ---
+    hand back a result
+      "stale"
+    ---
+    hand back a result
+      "fresh"
+  ---
+  hand back a result
+    "none"

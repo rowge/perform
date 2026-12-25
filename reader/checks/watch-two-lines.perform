@@ -1,0 +1,5 @@
+# watch a path's first line is not a quoted number of seconds. Piece 5 rejects this.
+
+watch a path
+  "the inbox"
+  "the other inbox"

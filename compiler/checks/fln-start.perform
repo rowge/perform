@@ -1,0 +1,10 @@
+# A command that cannot start stops before the read.
+
+run a command
+  "perform-no-such-fln"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

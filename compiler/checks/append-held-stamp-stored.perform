@@ -1,0 +1,14 @@
+# A store before the four steps is not this tree.
+
+name a value
+  place
+  "UTC"
+current time
+  place
+format a time
+  "%Y"
+name a value
+  stamp
+append
+  "compiler/checks/append-held-out.txt"
+  stamp

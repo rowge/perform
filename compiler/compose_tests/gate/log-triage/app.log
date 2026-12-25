@@ -1,0 +1,10 @@
+2026-12-14 08:00:01 INFO api request served
+2026-12-14 08:00:05 ERROR auth bad signature
+2026-12-14 08:01:10 WARN auth token near expiry
+2026-12-14 08:02:00 ERROR db connection refused
+2026-12-14 08:02:30 ERROR db connection refused
+2026-12-14 08:03:12 INFO db pool resized
+2026-12-14 08:04:44 ERROR api upstream timeout
+2026-12-14 08:05:00 WARN api slow response
+2026-12-14 08:06:21 ERROR db deadlock detected
+2026-12-14 08:07:00 INFO auth login ok

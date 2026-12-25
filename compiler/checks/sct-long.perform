@@ -1,0 +1,16 @@
+# A long value word still holds, and the fail line stays the letters.
+
+program arguments
+  "-c"
+  value as c
+choose
+  compare
+    c
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    equal
+  ---
+  fail with a short message
+    the command text
+  ---
+  fail with a short message
+    "no"

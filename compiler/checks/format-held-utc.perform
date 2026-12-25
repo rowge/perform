@@ -1,0 +1,9 @@
+# The zone is the letters UTC. The format is the one line held under place.
+
+name a value
+  place
+  "%Y-%m-%d %H:%M %Z"
+current time
+  "UTC"
+format a time
+  place

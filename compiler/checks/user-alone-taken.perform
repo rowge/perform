@@ -1,0 +1,9 @@
+# A stored taken name still skips the plain username.
+
+name a value
+  taken
+  "jane.doe"
+new user id
+  "Jane"
+  "Doe"
+  taken

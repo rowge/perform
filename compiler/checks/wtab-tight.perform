@@ -1,0 +1,6 @@
+# The names have no line break.
+
+write a table
+  "compiler/checks/write-place/tight.csv"
+  "a"
+  "b"

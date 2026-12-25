@@ -1,0 +1,6 @@
+# A space is not a whole number.
+
+math
+  "1 0"
+  "1"
+  add

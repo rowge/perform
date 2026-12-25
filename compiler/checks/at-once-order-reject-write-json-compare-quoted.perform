@@ -1,0 +1,30 @@
+# Quotes around the phrase are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-write-json-compare-quoted-file && true || { test -e compiler/checks/at-once-order-reject-write-json-compare-quoted-file && rm -f compiler/checks/at-once-order-reject-write-json-compare-quoted-file && mkdir compiler/checks/at-once-order-reject-write-json-compare-quoted-file || printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-write-json-compare-quoted-src; }"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-quoted-src"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-compare-quoted-file"
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    "the results"
+    "ok"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

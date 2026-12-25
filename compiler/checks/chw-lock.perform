@@ -1,0 +1,20 @@
+# A file that cannot be saved keeps the reason replace already writes.
+
+find files by name
+  "compiler/checks/chw-lock"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "old"
+    ---
+    replace text
+      in place
+      "old"
+      ---
+      "new"
+    ---
+    nothing

@@ -1,0 +1,102 @@
+# Config and data: pull settings from JSON and YAML, summarise paid orders from a CSV,
+# and write everything into one summary CSV.
+
+read JSON
+  "config-data/service.json"
+get one field
+  "service"
+get one field
+  "name"
+name a value
+  svcname
+read JSON
+  "config-data/service.json"
+get one field
+  "service"
+get one field
+  "port"
+name a value
+  svcport
+read JSON
+  "config-data/service.json"
+get one field
+  "owner"
+name a value
+  svcowner
+read a config file
+  "config-data/settings.yaml"
+  "region"
+name a value
+  cfgregion
+read a config file
+  "config-data/settings.yaml"
+  "label"
+name a value
+  cfglabel
+math
+  read a config file
+    "config-data/settings.yaml"
+    "timeout"
+  "1000"
+  multiply
+name a value
+  timeoutms
+read a table
+  "config-data/orders.csv"
+count
+  "count of paid lines"
+name a value
+  paidcount
+read a table
+  "config-data/orders.csv"
+search text
+  ",paid,"
+take a field
+  ","
+  "2"
+drop repeated lines
+sort lines
+  a to z
+name a value
+  paying
+write a table
+  columns
+  "config-data/summary.csv"
+  "setting"
+  "value"
+write a table
+  "config-data/summary.csv"
+  "service"
+  svcname
+write a table
+  "config-data/summary.csv"
+  "port"
+  svcport
+write a table
+  "config-data/summary.csv"
+  "owner"
+  svcowner
+write a table
+  "config-data/summary.csv"
+  "region"
+  cfgregion
+write a table
+  "config-data/summary.csv"
+  "label"
+  cfglabel
+write a table
+  "config-data/summary.csv"
+  "timeout_ms"
+  timeoutms
+write a table
+  "config-data/summary.csv"
+  "paid_orders"
+  paidcount
+repeat
+  paying
+  write a table
+    "config-data/summary.csv"
+    "customer"
+    this item
+read a file
+  "config-data/summary.csv"

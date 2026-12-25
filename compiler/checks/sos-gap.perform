@@ -1,0 +1,8 @@
+# A stop, another step, and a start still reject the stop.
+
+stop a running command
+hand back a result
+  "left-alone"
+start a command and leave it running
+  "/bin/sleep"
+  "40"

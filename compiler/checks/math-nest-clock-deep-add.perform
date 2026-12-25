@@ -1,0 +1,12 @@
+# The clock plus zero, then plus one, then plus one, is two more than the seconds.
+
+math
+  math
+    math
+      current time
+      "0"
+      add
+    "1"
+    add
+  "1"
+  add

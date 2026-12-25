@@ -1,0 +1,6 @@
+# Zero plus zero is zero.
+
+math
+  "0"
+  "0"
+  add

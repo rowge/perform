@@ -1,0 +1,7 @@
+# Move with three paths.
+
+move, copy, or delete
+  move
+  "compiler/checks/move-place/plain.txt"
+  "compiler/checks/move-place/other.txt"
+  "compiler/checks/move-place/third.txt"

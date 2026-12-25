@@ -1,0 +1,12 @@
+# The other path is nothing.
+
+choose
+  compare
+    "2"
+    "3"
+    equal
+  ---
+  hand back a result
+    "no"
+  ---
+  nothing

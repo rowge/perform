@@ -1,0 +1,9 @@
+# The mark is written. The search text is not in it.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+  environment
+    PERFORM_SEARCH_MARK
+search text
+  "FAIL"

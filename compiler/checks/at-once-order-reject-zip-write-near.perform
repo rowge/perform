@@ -1,0 +1,20 @@
+# A nearby line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-write-near-folder"
+        "compiler/checks/at-once-order-reject-zip-write-near-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-write-near-mark"
+write a file
+  "compiler/checks/at-once-order-reject-zip-write-near.txt"
+  "see the results"

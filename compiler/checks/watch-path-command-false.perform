@@ -1,0 +1,13 @@
+# A finished command with a bad status keeps the watch going.
+
+watch a path
+  "1"
+  "compiler/checks/watch-command-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-command-false-dst"
+    run a command
+      "/bin/false"

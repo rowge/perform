@@ -1,0 +1,13 @@
+# Three seconds after the clock in America/Los_Angeles.
+
+change a time
+  change a time
+    change a time
+      current time
+        "America/Los_Angeles"
+      add
+      "1 second"
+    add
+    "1 second"
+  add
+  "1 second"

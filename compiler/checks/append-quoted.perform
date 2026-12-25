@@ -1,0 +1,5 @@
+# Adds the text 2. The quotes are the spelling.
+
+append
+  "compiler/checks/append-quoted.txt"
+  "2"

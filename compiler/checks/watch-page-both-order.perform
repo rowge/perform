@@ -1,0 +1,10 @@
+# The hand back first, then the write, stays unperformed.
+
+watch a page
+  "1"
+  "http://127.0.0.1:18767/page"
+  hand back a result
+    "the new text"
+  write a file
+    "compiler/checks/watch-page-both-order-mark"
+    "changed"

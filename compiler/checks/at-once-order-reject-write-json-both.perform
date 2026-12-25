@@ -1,0 +1,21 @@
+# Both members stop and the hand back reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "printf '%s' '{\"library\":\"shows\"}' > compiler/checks/at-once-order-reject-write-json-both-src && mkdir -p compiler/checks/at-once-order-reject-write-json-both"
+      read JSON
+        "compiler/checks/at-once-order-reject-write-json-both-src"
+      write JSON
+        "compiler/checks/at-once-order-reject-write-json-both"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-write-json-both-mark"
+hand back a result
+  last

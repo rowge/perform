@@ -1,0 +1,6 @@
+# The clock modulo two is the remainder.
+
+math
+  current time
+  "2"
+  modulo

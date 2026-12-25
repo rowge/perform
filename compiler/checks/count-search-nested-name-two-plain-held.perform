@@ -1,0 +1,21 @@
+# The failing lines are the labeled lines.
+
+run a command as cmd_out
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+  name a value
+    the_failure
+    label "angelwatch: {}"
+choose
+  compare
+    count
+      "count of ran lines"
+    "1"
+    equal
+  ---
+  fail with a short message
+    cmd_out
+  ---
+  nothing

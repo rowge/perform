@@ -1,0 +1,5 @@
+# The command cannot start.
+
+retry a step
+  run a command
+    "perform-no-such-command"

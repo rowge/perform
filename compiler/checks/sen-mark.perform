@@ -1,0 +1,10 @@
+# Named values this run can already see.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "printf '%s' \"$PERFORM_START_MARK\" > /home/rowge/grok/perform/compiler/checks/sen-place/main-mark.txt; printf '%s' \"$HOME\" > /home/rowge/grok/perform/compiler/checks/sen-place/main-home.txt; if [ -z \"${PERFORM_START_MISSING+x}\" ]; then printf '%s' unset; else printf '%s' set; fi > /home/rowge/grok/perform/compiler/checks/sen-place/main-missing.txt; echo leaked; echo $$ > /home/rowge/grok/perform/compiler/checks/sen-place/main.pid; exec sleep 30"
+  environment
+    PERFORM_START_MARK
+    HOME
+    PERFORM_START_MISSING

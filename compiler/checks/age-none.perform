@@ -1,0 +1,6 @@
+# No file is thirty days old.
+
+find files by age
+  "compiler/checks/age-place"
+  older than
+  "30 days"

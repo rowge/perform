@@ -1,0 +1,12 @@
+# One day later, one second earlier, then one second later.
+
+change a time
+  change a time
+    change a time
+      "1577836800"
+      add
+      "1 days"
+    subtract
+    "1 second"
+  add
+  "1 second"

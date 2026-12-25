@@ -1,0 +1,10 @@
+# One line is the member. The other line stays the letters.
+
+find files by name
+  "compiler/checks/walk-place"
+  "*.txt"
+repeat
+  last
+  hand back a result
+    this item
+    "kept"

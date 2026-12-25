@@ -1,0 +1,20 @@
+# A long value switch keeps its word beside the other two.
+
+program arguments
+  "-c --color"
+  value as color
+  "-d --dance"
+  yes or no as dance
+  "--label"
+  value as flag_label
+choose
+  compare
+    flag_label
+    "red"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  fail with a short message
+    "no"

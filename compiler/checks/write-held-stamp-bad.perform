@@ -1,0 +1,11 @@
+# A zone the system cannot read fails before the write.
+
+current time
+  "Not/AZone"
+format a time
+  "%Y"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  stamp

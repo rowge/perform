@@ -1,0 +1,10 @@
+# The names and no data rows.
+
+read a table
+  "/tmp/power-471-header.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

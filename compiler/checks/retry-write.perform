@@ -1,0 +1,6 @@
+# Writes one line under retry.
+
+retry a step
+  write a file
+    "compiler/checks/retry-write-out.txt"
+    "kept line"

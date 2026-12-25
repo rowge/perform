@@ -1,0 +1,18 @@
+# A command that cannot start does not search.
+
+run a command
+  "perform-no-such-hml"
+search text as matches
+  "FAIL"
+choose
+  compare
+    count
+      from matches
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

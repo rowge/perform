@@ -1,0 +1,11 @@
+# An empty file adds nothing.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fln-place/empty-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure

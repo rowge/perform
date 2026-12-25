@@ -1,0 +1,5 @@
+# Read one setting.
+
+read a config file
+  "compiler/checks/config-port.yaml"
+  "port"

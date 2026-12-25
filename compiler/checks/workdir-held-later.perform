@@ -1,0 +1,9 @@
+# A step after working directory is not this tree.
+
+name a value
+  place
+  "compiler/checks"
+working directory
+  place
+hand back a result
+  "no"

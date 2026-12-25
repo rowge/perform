@@ -1,0 +1,20 @@
+# A path that is not a member name is that same path for every member.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    "compiler/checks/chw-place/a.txt"
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

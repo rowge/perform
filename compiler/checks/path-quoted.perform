@@ -1,0 +1,8 @@
+# Use the saved one-line path.
+
+name a value
+  place
+  "compiler/checks/path-quoted-out.txt"
+write a file
+  place
+  "tail"

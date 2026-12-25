@@ -1,0 +1,4 @@
+# wait rejects inf. D304.
+
+wait
+  "inf"

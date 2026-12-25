@@ -1,0 +1,35 @@
+# More than one kept line leaves the path as the letters.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' \"$PERFORM_A\" \"$PERFORM_B\""
+  environment
+    PERFORM_A
+    PERFORM_B
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

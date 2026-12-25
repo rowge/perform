@@ -1,0 +1,11 @@
+# A read and then a different step still write nothing.
+
+find files by name
+  "compiler/checks/chw-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  fail with a short message
+    "nope"

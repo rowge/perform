@@ -1,0 +1,15 @@
+# A different name does nothing.
+
+choose
+  read a file
+    "gone-state"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    v_last
+    ""
+hand back a result
+  "previous"

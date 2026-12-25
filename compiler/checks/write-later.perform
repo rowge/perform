@@ -1,0 +1,10 @@
+# A step after the write is not this tree.
+
+name a value
+  problems
+  "disk failed"
+write a file
+  "compiler/checks/write-later-out.txt"
+  problems
+hand back a result
+  "no"

@@ -1,0 +1,41 @@
+# The quoted test is literal even when the stamp is readable.
+
+repeat
+  "one"
+  run a command
+    "ssh -F ssh/config"
+    "the stamp command"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    choose
+      compare
+        "the time in the stamp was readable"
+        "yes"
+        equal
+      ---
+      read a written time as stamp_time
+        last
+      choose
+        compare
+          math
+            current time
+            stamp_time
+            subtract
+          93600
+          greater than
+        ---
+        hand back a result
+          "stale"
+        ---
+        hand back a result
+          "fresh"
+      ---
+      hand back a result
+        "bad"
+    ---
+    hand back a result
+      "miss"

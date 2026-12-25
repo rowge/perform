@@ -1,0 +1,29 @@
+# A compare by greater than writes no.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-permission-compare-long-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-permission-compare-long-place"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-compare-long-place"
+        others can read
+      run a command
+        "/bin/echo"
+        "ok"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

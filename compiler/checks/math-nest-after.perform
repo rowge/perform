@@ -1,0 +1,11 @@
+# Nested math among other steps stays later.
+
+math
+  math
+    "10"
+    "3"
+    subtract
+  "1"
+  subtract
+hand back a result
+  "later"

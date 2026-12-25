@@ -1,0 +1,5 @@
+# watch a page has no step under it.
+
+watch a page
+  "60"
+  "https://example.com/notes"

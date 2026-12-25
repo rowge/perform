@@ -1,0 +1,8 @@
+# A missing command, then a start and a stop.
+
+start a command and leave it running
+  "perform-no-such-command"
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+stop a running command

@@ -1,0 +1,12 @@
+# No lines takes the nothing path.
+
+choose
+  compare
+    "problems"
+    "empty"
+    equal
+  ---
+  nothing
+  ---
+  hand back a result
+    "no"

@@ -1,0 +1,10 @@
+# A one-line name between the store and current time is not this tree.
+
+name a value
+  place
+  "UTC"
+name a value
+  current
+  ""
+current time
+  place

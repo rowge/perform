@@ -1,0 +1,11 @@
+# A quoted line is the same phrase.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'Err: q\n'"
+search text
+  "Err:"
+append
+  "compiler/checks/hee-quote-log"
+  "the Err and E lines"

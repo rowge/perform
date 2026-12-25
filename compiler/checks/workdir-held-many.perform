@@ -1,0 +1,10 @@
+# Two held lines stay the letters of the name.
+
+name a value
+  place
+  "compiler"
+name a value
+  place
+  "checks"
+working directory
+  place

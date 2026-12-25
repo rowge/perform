@@ -1,0 +1,34 @@
+# A list, then the same hand back, reads the command output.
+
+list a directory
+  "compiler/checks/hfl-place"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/sh"
+  "-c"
+  "printf 'listed\n'; exit 1"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

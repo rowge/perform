@@ -1,0 +1,26 @@
+# Two fail lines before a write stay unperformed.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-two-tries'; open(p,'a').write('try\n')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+        "more"
+    working directory
+      "/perform/compiler/checks/retry-order-write-two-place"
+    write a file
+      "missing/note"
+      "hello"

@@ -1,0 +1,28 @@
+# One member uses a pattern the C language rejects.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      match a pattern
+        search
+        "(?P<name>ok)"
+        "zz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pattern-compare-bad-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

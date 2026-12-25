@@ -1,0 +1,17 @@
+# Quotes around the stop line are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running
+        "/bin/true"
+      stop a running command
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-stop-write-quoted.txt"
+  "the results"

@@ -1,0 +1,13 @@
+# Three seconds after the clock, quoted zone UTC.
+
+change a time
+  change a time
+    change a time
+      current time
+        "UTC"
+      add
+      "1 second"
+    add
+    "1 second"
+  add
+  "1 second"

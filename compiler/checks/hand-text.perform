@@ -1,0 +1,6 @@
+# Hands back the text of one PDF.
+
+read the text of a PDF
+  "compiler/checks/hello.pdf"
+hand back a result
+  last

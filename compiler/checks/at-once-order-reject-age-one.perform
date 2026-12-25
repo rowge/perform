@@ -1,0 +1,18 @@
+# One member stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by age
+        "compiler/checks/at-once-order-reject-age-one"
+        older than
+        "7 days"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-age-one-mark"
+hand back a result
+  last

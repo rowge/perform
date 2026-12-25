@@ -1,0 +1,4 @@
+# The return stays on the line.
+
+read a table
+  "compiler/checks/table-place/crlf.csv"

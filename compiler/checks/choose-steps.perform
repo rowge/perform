@@ -1,0 +1,15 @@
+# The hold path has two steps.
+
+choose
+  compare
+    "2"
+    "2"
+    equal
+  ---
+  hand back a result
+    "ok"
+  hand back a result
+    "also"
+  ---
+  fail with a short message
+    "no"

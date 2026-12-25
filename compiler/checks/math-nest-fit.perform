@@ -1,0 +1,9 @@
+# The inner sum does not fit.
+
+math
+  math
+    "9223372036854775807"
+    "1"
+    add
+  "0"
+  add

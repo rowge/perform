@@ -1,0 +1,7 @@
+# A zone the system cannot read still fails.
+
+name a value
+  place
+  "Not/AZone"
+current time
+  place

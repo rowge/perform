@@ -1,0 +1,20 @@
+# An earlier hand back stops the later command.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/true"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "0"
+    ---
+    fail with a short message
+      "no"
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-choose-hand-early-mark"

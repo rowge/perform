@@ -1,0 +1,4 @@
+# The ending does not matter.
+
+read a table
+  "compiler/checks/table-place/rows.txt"

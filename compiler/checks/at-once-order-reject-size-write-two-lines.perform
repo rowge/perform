@@ -1,0 +1,21 @@
+# Two outer text lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by size
+        "compiler/checks/at-once-order-reject-size-write-two-lines"
+        larger than
+        "20 KB"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-size-write-two-lines-mark"
+write a file
+  "compiler/checks/at-once-order-reject-size-write-two-lines-out.txt"
+  last
+  "again"

@@ -1,0 +1,6 @@
+# One command under the block is legal. The command runs. Decided in D344.
+
+do several in order and stop at the first failure
+  run a command
+    "/usr/bin/touch"
+    "compiler/checks/in-order-mark-one"

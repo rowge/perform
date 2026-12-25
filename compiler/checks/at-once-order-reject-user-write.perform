@@ -1,0 +1,20 @@
+# Both folded names store ok.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      new user id
+        "Jane"
+        "Doe"
+        "people"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-user-write.txt"
+  last

@@ -1,0 +1,1 @@
+D351. The output saved from 2eccd27 listed the live working directory. This page has no folder line, so the check runs it inside compiler/checks/fixed-find. Others can read keeps fresh.txt, old.log, and open.tmp. secret.bin is mode 600, so it stays out.

@@ -1,0 +1,6 @@
+# A quoted path is the same path.
+
+retry a step
+  append
+    "compiler/checks/retry-append-quoted-out.txt"
+    "kept line"

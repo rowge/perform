@@ -1,0 +1,15 @@
+# A missing file is the read's own rejection.
+
+choose
+  read a file
+    "gone-state"
+  --- on success
+  name a value
+    previous
+    last
+  --- on missing
+  name a value
+    previous
+    ""
+hand back a result
+  previous

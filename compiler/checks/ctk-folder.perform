@@ -1,0 +1,7 @@
+# A zone that names a folder.
+
+change a time
+  current time
+    "America"
+  add
+  "1 second"

@@ -1,0 +1,9 @@
+# A repeat among other steps stays unperformed.
+
+repeat
+  "alpha"
+  "beta"
+  hand back a result
+    this item
+hand back a result
+  "after"

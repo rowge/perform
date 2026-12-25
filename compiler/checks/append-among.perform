@@ -1,0 +1,7 @@
+# An append followed by another step is not this tree.
+
+append
+  "compiler/checks/append-among.txt"
+  "more"
+hand back a result
+  "no"

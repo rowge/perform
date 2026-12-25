@@ -1,0 +1,6 @@
+# A fail under the clock stays unperformed.
+
+clock
+  every 1 second
+  fail with a short message
+    "no"

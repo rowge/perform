@@ -1,0 +1,8 @@
+# A hand back of this phrase stays the letters.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'one\ntwo\n'"
+hand back a result
+  last

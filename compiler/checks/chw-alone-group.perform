@@ -1,0 +1,17 @@
+# One group line with no step before it still writes nothing.
+
+repeat
+  each file that was found
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing

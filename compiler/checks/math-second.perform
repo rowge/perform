@@ -1,0 +1,6 @@
+# The second value is not a whole number.
+
+math
+  "1"
+  "hello"
+  add

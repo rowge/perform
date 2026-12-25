@@ -1,0 +1,8 @@
+# Environment stays later.
+
+start a command and leave it running
+  "/bin/sh"
+  "-c"
+  "echo $$ > compiler/checks/bg-place/env.pid; exec sleep 30"
+  environment
+    HOME

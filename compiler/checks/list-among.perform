@@ -1,0 +1,6 @@
+# List a directory among other steps writes nothing.
+
+list a directory
+  "compiler/checks/list-place"
+hand back a result
+  "after"

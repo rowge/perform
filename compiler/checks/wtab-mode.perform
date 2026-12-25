@@ -1,0 +1,6 @@
+# Keep the file mode.
+
+write a table
+  "compiler/checks/write-place/mode.csv"
+  "1"
+  "2"

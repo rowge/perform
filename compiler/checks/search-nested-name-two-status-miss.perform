@@ -1,0 +1,19 @@
+# A finished command with a bad status takes nothing.
+
+run a command
+  "/bin/false"
+search text
+  "ran"
+  name a value
+    problems
+    label "angelwatch: {}"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  nothing

@@ -1,0 +1,21 @@
+# Quotes around the phrase are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-permission-write-quoted-place 2>/dev/null || rm -rf compiler/checks/at-once-order-reject-permission-write-quoted-place"
+      find files by permission
+        "compiler/checks/at-once-order-reject-permission-write-quoted-place"
+        others can read
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-permission-write-quoted.txt"
+  "the results"

@@ -1,0 +1,14 @@
+# A step after these two writes nothing.
+
+read a file
+  "compiler/checks/take-two-comma.txt"
+take a field
+  ","
+  "3"
+read a file
+  "compiler/checks/take-two-spaces.txt"
+take a field
+  spaces
+  "1"
+hand back a result
+  "should-show"

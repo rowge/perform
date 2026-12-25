@@ -1,0 +1,6 @@
+# A file that is not one JSON value stays as it was.
+
+read JSON
+  "compiler/checks/json-same-bad.json"
+write JSON
+  "compiler/checks/json-same-bad.json"

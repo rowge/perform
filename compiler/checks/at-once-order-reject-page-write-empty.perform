@@ -1,0 +1,19 @@
+# An empty address stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a web page
+        ""
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-page-write-empty-mark"
+write a file
+  "compiler/checks/at-once-order-reject-page-write-empty.txt"
+  last

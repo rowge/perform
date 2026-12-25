@@ -1,0 +1,7 @@
+# A join among other steps is not this tree.
+
+split and join lines
+  "alpha"
+  "beta"
+hand back a result
+  "no"

@@ -1,0 +1,19 @@
+# The last command keeps its own line order.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/echo"
+        "skip"
+      run a command
+        "/bin/printf"
+        "%s\n"
+        "one"
+        "two"
+write a file
+  "compiler/checks/at-once-order-write-lines.txt"
+  last

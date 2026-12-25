@@ -1,0 +1,12 @@
+# The innermost time is current time. This form still writes nothing.
+
+change a time
+  change a time
+    change a time
+      current time
+      add
+      "1 second"
+    subtract
+    "1 second"
+  add
+  "1 second"

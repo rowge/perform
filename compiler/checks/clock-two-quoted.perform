@@ -1,0 +1,7 @@
+# A quoted zone is still UTC.
+
+clock
+  every 2 seconds
+  "UTC"
+  hand back a result
+    "morning"

@@ -1,0 +1,34 @@
+# The hold path reads the phrase the same way.
+
+find files by name
+  "compiler/checks/hfl-place"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "red"
+    ---
+    replace text
+      in place
+      "red"
+      ---
+      "blue"
+    ---
+    nothing
+run a command as cmd_out
+  "/bin/echo"
+  "ok"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    cmd_out
+  ---
+  hand back a result
+    "0"

@@ -1,0 +1,8 @@
+# The span is zero.
+
+change a time
+  current time
+  add
+  "0 days"
+format a time
+  "%Y"

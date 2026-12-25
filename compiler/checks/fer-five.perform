@@ -1,0 +1,20 @@
+# Five steps with environment on the retry still replace.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fer-place/five-FAIL.txt"
+search text
+  "FAIL"
+read a file
+  "compiler/checks/fer-place/five-FAIL.txt"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step
+  run a command
+    "/usr/bin/printenv"
+    "PERFORM_SEARCH_MARK"
+    environment
+      PERFORM_SEARCH_MARK

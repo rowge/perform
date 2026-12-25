@@ -1,0 +1,7 @@
+Files backed up:
+3
+Restore verified: every hash matches
+path,sha256
+backup-audit/src/alpha.txt,1f40b331b42a01daa488d0cbf49b4d5c278d0564a2aaddb382b5931b3719533f
+backup-audit/src/beta.txt,96d000abc748b2a417085d2d3d827d2b3039366a63cc900dc0563583348648d9
+backup-audit/src/gamma.txt,ae9a6306a205417afddd14316cc1d0d5e04a98f1be10865dce643925ee070ce2

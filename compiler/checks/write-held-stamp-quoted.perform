@@ -1,0 +1,10 @@
+# Quotes around the name, the text line, and the path.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  "stamp"

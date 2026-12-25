@@ -1,0 +1,6 @@
+# An empty current adds nothing beside the other line.
+
+append
+  "log.txt"
+  "mark"
+  the lines

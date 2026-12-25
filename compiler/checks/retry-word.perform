@@ -1,0 +1,7 @@
+# A count that is not a whole number is not performed.
+
+retry a step
+  "hello"
+  run a command
+    "/bin/echo"
+    "no"

@@ -1,0 +1,6 @@
+# Two negatives leave a negative remainder.
+
+math
+  "-7"
+  "-2"
+  modulo

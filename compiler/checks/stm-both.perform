@@ -1,0 +1,37 @@
+# The first member can be empty and the second still runs.
+
+repeat
+  "one"
+  "two"
+  run a command
+    "ssh -F ssh/config"
+    this item
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    choose
+      read a written time as stamp_time
+        last
+      --- on success
+      choose
+        compare
+          math
+            current time
+            stamp_time
+            subtract
+          93600
+          greater than
+        ---
+        hand back a result
+          "ran"
+        ---
+        nothing
+      --- on error
+      hand back a result
+        "bad"
+    ---
+    hand back a result
+      "miss"

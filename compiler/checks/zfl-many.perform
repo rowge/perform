@@ -1,0 +1,18 @@
+# More than one kept line rejects the read.
+
+run a command
+  "/bin/printf"
+  "%s\n%s\n"
+  "/tmp/zfl-place/one-FAIL.txt"
+  "/tmp/zfl-place/two-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_failure
+read a file
+  the_failure
+replace text
+  in place
+  "old"
+  ---
+  "new"

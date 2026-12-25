@@ -1,0 +1,7 @@
+# A compare whose first side is a step. Piece 1 accepts this.
+
+compare
+  run a command
+    "the test command"
+  "0"
+  equal

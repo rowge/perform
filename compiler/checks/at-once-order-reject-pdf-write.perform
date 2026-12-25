@@ -1,0 +1,20 @@
+# One member reads a PDF and the file keeps one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -d compiler/checks/at-once-order-reject-pdf-write-file && true || { test -e compiler/checks/at-once-order-reject-pdf-write-file && rm -f compiler/checks/at-once-order-reject-pdf-write-file && mkdir compiler/checks/at-once-order-reject-pdf-write-file || /bin/cp compiler/checks/hello.pdf compiler/checks/at-once-order-reject-pdf-write-file; }"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-write-file"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-pdf-write.txt"
+  last

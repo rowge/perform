@@ -1,0 +1,6 @@
+# Every try fails. One reason is written.
+
+retry a step
+  "3"
+  run a command
+    "perform-no-such-command"

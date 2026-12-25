@@ -1,0 +1,8 @@
+# The listener answers 404. That is still a reached address.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18766/miss"
+  "5"
+  "X-Emby-Token"
+  "secret"

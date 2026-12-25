@@ -1,0 +1,7 @@
+# take a field asks for field 0.
+
+read a file
+  "report.csv"
+take a field
+  ","
+  "0"

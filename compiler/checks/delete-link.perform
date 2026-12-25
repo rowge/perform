@@ -1,0 +1,5 @@
+# Delete a link. The file it names stays.
+
+move, copy, or delete
+  delete
+  "compiler/checks/move-place/link-del.txt"

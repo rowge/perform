@@ -1,0 +1,6 @@
+# Pack a folder into an archive.
+
+zip and unzip
+  zip
+  "compiler/checks/zip-place"
+  "compiler/checks/zip-place.tgz"

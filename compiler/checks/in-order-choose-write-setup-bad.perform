@@ -1,0 +1,28 @@
+# A bad status does not write the files or run the later command.
+
+do several in order and stop at the first failure
+  do several in order and stop at the first failure
+    run a command
+      "/bin/false"
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    nothing
+    ---
+    fail with a short message
+      "no"
+  working directory
+    "compiler/checks/in-order-choose-write-second-place"
+  write a file
+    "note"
+    "one"
+    "two"
+  write a file
+    "src"
+    "start"
+  run a command
+    "/usr/bin/touch"
+    "mark"

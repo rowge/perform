@@ -1,0 +1,18 @@
+# Three requests stay quiet.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"
+HTTP request
+  POST
+  "http://127.0.0.1:18767/user"
+  "5"
+  "X-Emby-Token"
+  "stand-in"
+  read JSON
+    "compiler/checks/http-two.json"
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

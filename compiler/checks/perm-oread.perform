@@ -1,0 +1,5 @@
+# Others can read.
+
+find files by permission
+  "compiler/checks/perm-place"
+  others can read

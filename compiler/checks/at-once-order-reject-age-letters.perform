@@ -1,0 +1,19 @@
+# A hand back that is not the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      find files by age
+        "compiler/checks/at-once-order-reject-age-letters"
+        older than
+        "7 days"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-age-letters-mark"
+hand back a result
+  "ok"

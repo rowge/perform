@@ -1,0 +1,19 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "one"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      zip and unzip
+        zip
+        "compiler/checks/at-once-order-reject-zip-word-folder"
+        "compiler/checks/at-once-order-reject-zip-word-archive.tgz"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-zip-word-mark"
+hand back a result
+  last

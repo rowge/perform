@@ -1,0 +1,61 @@
+# Retry and fallback: retry a flaky upload until it sticks, fall back to cached
+# exchange rates when the live feed is missing, and degrade cleanly when a
+# health check keeps failing.
+
+write a file
+  "retry-fallback/tries"
+  "0"
+retry a step
+  "5"
+  run a command
+    "/usr/bin/python3"
+    "-c"
+    "import pathlib; p=pathlib.Path('retry-fallback/tries'); n=int(p.read_text())+1; p.write_text(str(n)+'\n'); raise SystemExit(0 if n>=3 else 1)"
+read a file
+  "retry-fallback/tries"
+name a value
+  tries
+do several in order and stop at the first failure
+  read a file
+    "retry-fallback/live/rates.json"
+  write a file
+    "retry-fallback/current.json"
+    last
+choose
+  block failed
+  ---
+  read a file
+    "retry-fallback/cache/rates.json"
+  write a file
+    "retry-fallback/current.json"
+    last
+  hand back a result
+    "Live feed failed; using cached rates"
+  ---
+  hand back a result
+    "Using live rates"
+read JSON
+  "retry-fallback/current.json"
+get one field
+  "EUR"
+name a value
+  eur
+retry a step
+  "2"
+  run a command
+    "/bin/sh"
+    "-c"
+    "test -f retry-fallback/service.up"
+choose
+  command status
+  ---
+  hand back a result
+    "Service healthy"
+  ---
+  hand back a result
+    "Health check failed after 2 tries; service marked degraded"
+hand back a result
+  "Attempts needed for upload:"
+  tries
+  "EUR rate in use:"
+  eur

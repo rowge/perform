@@ -1,0 +1,7 @@
+# A command that finishes runs once, even when the count is 3.
+
+retry a step
+  "3"
+  run a command
+    "/bin/echo"
+    "once"

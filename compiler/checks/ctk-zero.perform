@@ -1,0 +1,6 @@
+# A span of zero under a clock is rejected.
+
+change a time
+  current time
+  add
+  "0 days"

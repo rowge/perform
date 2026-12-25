@@ -1,0 +1,15 @@
+# A count of two Inst lines replaces N packages.
+
+repeat
+  "one"
+  run a command
+    "/bin/sh"
+    "-c"
+    "printf '%s\n' 'Inst one' 'Inst two' plain"
+  count
+    "count of Inst lines"
+  name a value
+    pending
+    "host: N packages waiting"
+hand back a result
+  "pending"

@@ -1,0 +1,6 @@
+# Match a season and episode.
+
+match a pattern
+  search
+  "[Ss]([0-9]+)[Ee]([0-9]+)"
+  "Show S01E02 extra"

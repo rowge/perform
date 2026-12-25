@@ -1,0 +1,19 @@
+# A side that is not the phrase is not this compare.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf 'alpha\nbeta FAIL\n'"
+search text
+  "FAIL"
+choose
+  compare
+    "matching"
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

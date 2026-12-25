@@ -1,0 +1,8 @@
+# A missing path cannot be watched.
+
+watch a path
+  "1"
+  "compiler/checks/watch-path-no-such"
+  write a file
+    "compiler/checks/watch-path-mark"
+    "changed"

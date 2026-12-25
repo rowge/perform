@@ -1,0 +1,6 @@
+# The smallest whole number plus zero stays that number.
+
+math
+  "-9223372036854775808"
+  "0"
+  add

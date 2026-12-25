@@ -1,0 +1,6 @@
+# Quotes around the stop line are not part of the line.
+
+stop a running command
+start a command and leave it running
+  "/bin/sleep"
+  "30"

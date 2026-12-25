@@ -1,0 +1,11 @@
+# A folder that disappears after the first look still fails.
+
+watch a path
+  "1"
+  "compiler/checks/watch-move-gone"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      "compiler/checks/watch-move-dst"

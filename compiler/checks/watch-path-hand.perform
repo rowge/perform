@@ -1,0 +1,7 @@
+# A hand back under the watch still ends at once.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  hand back a result
+    "ok"

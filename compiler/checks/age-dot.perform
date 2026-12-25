@@ -1,0 +1,6 @@
+# The directory line is a dot.
+
+find files by age
+  "."
+  older than
+  "1 days"

@@ -1,0 +1,8 @@
+# Three written times. Each keeps its moment and writes nothing.
+
+read a written time
+  "2020-01-01"
+read a written time
+  "2020-01-01 15:04"
+read a written time
+  "2020-01-01 15:04:05"

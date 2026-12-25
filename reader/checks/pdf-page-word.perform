@@ -1,0 +1,6 @@
+# read the text of a PDF rejects a page that is not digits. D304.
+
+read the text of a PDF
+  "the document"
+  "1"
+  "five"

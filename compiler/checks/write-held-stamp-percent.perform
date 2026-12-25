@@ -1,0 +1,10 @@
+# Two percent signs are one percent sign. The write copies that percent.
+
+current time
+format a time
+  "%%"
+name a value
+  stamp
+write a file
+  "compiler/checks/write-held-out.txt"
+  stamp

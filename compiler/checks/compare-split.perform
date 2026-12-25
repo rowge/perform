@@ -1,0 +1,22 @@
+# A name after a split does not hold the pieces.
+
+name a value
+  problems
+  "disk failed"
+split and join lines
+  "disk,fan"
+  ---
+  ","
+name a value
+  current
+choose
+  compare
+    current
+    "disk"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

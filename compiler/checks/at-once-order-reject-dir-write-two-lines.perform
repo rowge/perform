@@ -1,0 +1,19 @@
+# Two outer text lines stay unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      working directory
+        "compiler/checks/at-once-order-reject-dir-write-two-lines"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-dir-write-two-lines-mark"
+write a file
+  "compiler/checks/at-once-order-reject-dir-write-two-lines-out.txt"
+  last
+  "again"

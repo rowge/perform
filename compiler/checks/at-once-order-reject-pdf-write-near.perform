@@ -1,0 +1,18 @@
+# A nearby text line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read the text of a PDF
+        "compiler/checks/at-once-order-reject-pdf-write-near-file"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-pdf-write-near-mark"
+write a file
+  "compiler/checks/at-once-order-reject-pdf-write-near.txt"
+  "see the results"

@@ -1,0 +1,12 @@
+# The first directory is missing. The later finds do not run.
+
+find files by age
+  "missing-age-dir"
+  older than
+  "7 days"
+find files by age
+  newer than
+  "36 hours"
+find files by age
+  older than
+  "0 days"

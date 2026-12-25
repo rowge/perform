@@ -1,0 +1,5 @@
+# Delete a path that is not there.
+
+move, copy, or delete
+  delete
+  "compiler/checks/move-place/no-such-delete"

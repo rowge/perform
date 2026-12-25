@@ -1,0 +1,6 @@
+# Every hour. A short run does not fire.
+
+clock
+  every 1 hour
+  hand back a result
+    "morning"

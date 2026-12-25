@@ -1,0 +1,9 @@
+# A line with none of those words stays quiet.
+
+repeat
+  "one"
+  name a value
+    problems
+    "apt update failed"
+hand back a result
+  "problems"

@@ -1,0 +1,19 @@
+# One member hashes a file and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-hash-file && rm -f compiler/checks/at-once-order-reject-hash-file || /usr/bin/touch compiler/checks/at-once-order-reject-hash-file"
+      hash
+        "compiler/checks/at-once-order-reject-hash-file"
+      run a command
+        "/bin/echo"
+        "ok"
+hand back a result
+  last

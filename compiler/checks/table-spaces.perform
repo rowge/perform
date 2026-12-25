@@ -1,0 +1,4 @@
+# A line of only spaces is a row.
+
+read a table
+  "compiler/checks/table-place/only-spaces.csv"

@@ -1,0 +1,11 @@
+# Search text that keeps a match is not this tree.
+
+run a command
+  "/bin/echo"
+  "alpha FAIL beta"
+search text
+  "FAIL"
+  name a value
+    the_failure
+working directory
+  the_failure

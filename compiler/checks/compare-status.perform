@@ -1,0 +1,16 @@
+# The words command status stay the letters when no command ran.
+
+name a value
+  problems
+  "disk failed"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

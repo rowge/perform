@@ -1,0 +1,12 @@
+# The outer right value is not a whole number. The inner results are not written.
+
+math
+  math
+    math
+      current time
+      "0"
+      subtract
+    "1"
+    subtract
+  "hello"
+  add

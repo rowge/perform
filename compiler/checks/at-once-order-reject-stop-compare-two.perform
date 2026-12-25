@@ -1,0 +1,25 @@
+# A count of 2 stays unperformed.
+
+do several at once
+  "2"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      start a command and leave it running
+        "/bin/true"
+      stop a running command
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-stop-compare-two-mark"
+choose
+  compare
+    last
+    "ok"
+    greater than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

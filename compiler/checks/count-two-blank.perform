@@ -1,0 +1,11 @@
+# A blank line stays its own group.
+
+read a file
+  "compiler/checks/count-two-blank.txt"
+count each group
+read a file
+  "compiler/checks/count-two-columns.txt"
+take a field
+  ","
+  "3"
+count each group

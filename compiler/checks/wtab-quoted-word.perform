@@ -1,0 +1,7 @@
+# Quotes around the word.
+
+write a table
+  "columns"
+  "compiler/checks/write-place/quoted-word.csv"
+  "library"
+  "path"

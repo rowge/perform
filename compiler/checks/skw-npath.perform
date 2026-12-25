@@ -1,0 +1,11 @@
+# skw-npath
+
+find files by name
+  "compiler/checks/skw-self"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  search text
+    this item

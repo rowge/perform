@@ -1,0 +1,13 @@
+# Without a command, the words stay characters.
+
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  fail with a short message
+    "read"
+  ---
+  hand back a result
+    "words"

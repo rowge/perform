@@ -1,0 +1,9 @@
+# The hand-back line is the held line.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+hand back a result
+  stamp

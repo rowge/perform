@@ -1,0 +1,11 @@
+# A member that keeps no lines adds none.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    run a command
+      "/bin/true"
+hand back a result
+  last

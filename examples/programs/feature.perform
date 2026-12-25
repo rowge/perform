@@ -1,0 +1,35 @@
+# 1. Implementing a feature
+# "Add rate limiting to the auth endpoints, using the existing Redis client."
+# Find those files, and in each one that already talks to Redis, wrap the handler.
+# Then run the tests and hand back the code, or the failing lines.
+
+find files by name
+  "*auth*"
+repeat
+  last
+  read a file
+    this item
+  choose
+    search text
+      "Redis"
+    ---
+    replace text
+      in place
+      "the auth handler"
+      ---
+      "the auth handler, wrapped so it checks a rate limit on that Redis client before it runs"
+    ---
+    nothing
+run a command as cmd_out
+  "the test command"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  hand back a result
+    cmd_out

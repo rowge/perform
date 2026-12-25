@@ -1,0 +1,18 @@
+# One is not less than zero. The other path runs.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed Get plain Ignore 'Hit the mark' pipelines 'and then'"
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

@@ -1,0 +1,11 @@
+# The body step is not one file. This stays later.
+
+HTTP request
+  POST
+  "http://127.0.0.1:18766/later"
+  "5"
+  "X-Emby-Token"
+  "secret"
+  read JSON
+    lines
+    "compiler/checks/http-header.json"

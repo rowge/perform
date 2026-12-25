@@ -1,0 +1,7 @@
+# Hand back the bare names that are ready.
+
+watch a path
+  "1"
+  "compiler/checks/watch-ready-box"
+  hand back a result
+    last

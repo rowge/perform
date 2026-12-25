@@ -1,0 +1,7 @@
+# A count of 0 does not write.
+
+retry a step
+  "0"
+  write a file
+    "compiler/checks/retry-write-zero-out.txt"
+    "kept line"

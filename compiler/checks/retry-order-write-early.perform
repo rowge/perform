@@ -1,0 +1,25 @@
+# A failed command does not write the file.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='/perform/compiler/checks/retry-order-write-early-tries'; open(p,'a').write('try\n'); raise SystemExit(1)"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "/perform/compiler/checks/retry-order-write-early-place"
+    write a file
+      "missing/note"
+      "hello"

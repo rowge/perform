@@ -1,0 +1,6 @@
+# Seven divided by negative two goes toward zero.
+
+math
+  "7"
+  "-2"
+  divide

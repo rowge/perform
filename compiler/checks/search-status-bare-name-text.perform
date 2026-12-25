@@ -1,0 +1,19 @@
+# Characters decide when a side is not a whole number.
+
+run a command
+  "/bin/true"
+search text
+  "yes"
+  name a value
+    the_failure
+choose
+  compare
+    command status
+    "0a"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

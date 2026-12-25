@@ -1,0 +1,8 @@
+# How long something took, then another step. This still writes nothing.
+
+how long something took
+  move, copy, or delete
+    delete
+    "compiler/checks/timed-place/after.txt"
+hand back a result
+  "kept"

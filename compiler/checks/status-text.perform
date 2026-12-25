@@ -1,0 +1,15 @@
+# A line that is not a whole number uses characters.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    "0a"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

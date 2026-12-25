@@ -1,0 +1,12 @@
+# Two change a time steps. This still writes nothing.
+
+change a time
+  read a written time
+    "2020-01-01"
+  add
+  "1 day"
+change a time
+  read a written time
+    "2020-01-01"
+  subtract
+  "1 second"

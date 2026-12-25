@@ -1,0 +1,7 @@
+# A folder move that is the whole program still ends at once.
+
+move, copy, or delete
+  move
+  "the path"
+  the folder
+  "compiler/checks/watch-own-dir"

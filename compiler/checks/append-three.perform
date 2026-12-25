@@ -1,0 +1,7 @@
+# Adds three lines at the end of a file.
+
+append
+  "compiler/checks/append-three.txt"
+  "a"
+  "b"
+  "c"

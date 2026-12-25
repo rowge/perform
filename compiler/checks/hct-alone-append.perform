@@ -1,0 +1,5 @@
+# No command leaves the append letters.
+
+append
+  "compiler/checks/hct-alone-log"
+  the command text

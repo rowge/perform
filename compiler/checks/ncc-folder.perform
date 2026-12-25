@@ -1,0 +1,10 @@
+# A zone that is a folder.
+
+change a time
+  change a time
+    current time
+      "America"
+    add
+    "1 second"
+  subtract
+  "1 second"

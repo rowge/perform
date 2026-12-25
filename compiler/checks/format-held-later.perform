@@ -1,0 +1,10 @@
+# A step after the pair is not this tree.
+
+name a value
+  place
+  "%Y"
+current time
+format a time
+  place
+hand back a result
+  "no"

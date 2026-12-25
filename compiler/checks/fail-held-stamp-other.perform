@@ -1,0 +1,9 @@
+# A failure line that is not the name is not this tree.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+fail with a short message
+  "other"

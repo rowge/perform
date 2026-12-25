@@ -1,0 +1,19 @@
+# The directory is the one line held under place.
+
+name a value
+  place
+  "compiler/checks"
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+working directory
+  place

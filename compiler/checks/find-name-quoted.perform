@@ -1,0 +1,8 @@
+# A quote pair around the name and the file name is not part of them.
+
+name a value
+  kind
+  "*.py"
+find files by name
+  "compiler/checks/find-place"
+  "kind"

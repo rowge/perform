@@ -1,0 +1,7 @@
+# A second root step is not this tree.
+
+retry a step
+  read a file
+    "compiler/checks/read-file.txt"
+hand back a result
+  "hello"

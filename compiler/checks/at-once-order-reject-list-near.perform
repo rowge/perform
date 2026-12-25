@@ -1,0 +1,17 @@
+# A line that is not exactly the results stays the letters.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      list a directory
+        "compiler/checks/at-once-order-reject-list-near"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-list-near-mark"
+hand back a result
+  "see the results"

@@ -1,0 +1,6 @@
+# A negative division goes toward zero.
+
+math
+  "-7"
+  "2"
+  divide

@@ -1,0 +1,9 @@
+# Two seconds after the clock.
+
+change a time
+  change a time
+    current time
+    add
+    "1 second"
+  add
+  "1 second"

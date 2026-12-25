@@ -1,0 +1,6 @@
+# Every day at 07:00:05. A short run does not fire.
+
+clock
+  every day at 07:00:05
+  hand back a result
+    "morning"

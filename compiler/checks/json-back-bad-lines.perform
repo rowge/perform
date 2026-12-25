@@ -1,0 +1,12 @@
+# A bad lines file stays after the one-line form is already written.
+
+read JSON
+  "/tmp/json-472-badlines-state.json"
+write JSON
+  "/tmp/json-472-badlines-state.json"
+read JSON
+  lines
+  "/tmp/json-472-badlines-lines.json"
+write JSON
+  lines
+  "/tmp/json-472-badlines-lines.json"

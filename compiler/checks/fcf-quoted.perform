@@ -1,0 +1,9 @@
+# Quotes around the zone and the format are not part of them.
+
+change a time
+  current time
+    "UTC"
+  add
+  "1 second"
+format a time
+  "%Y-%m-%d %H:%M:%S %Z"

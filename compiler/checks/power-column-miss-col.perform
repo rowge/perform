@@ -1,0 +1,10 @@
+# The column name is not in the file.
+
+read a table
+  "/tmp/power-471-miss-col.csv"
+repeat
+  last
+  read a table
+    column
+    "power_draw_w"
+    this item

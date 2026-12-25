@@ -1,0 +1,9 @@
+# The day is not a real day.
+
+change a time
+  read a written time
+    "2020-02-30"
+  add
+  "1 day"
+format a time
+  "%Y-%m-%d"

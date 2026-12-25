@@ -1,0 +1,18 @@
+# An unset name is not given a value.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_NO_SUCH_ENV"
+  environment
+    PERFORM_NO_SUCH_ENV
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  hand back a result
+    "no"

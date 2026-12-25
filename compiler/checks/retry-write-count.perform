@@ -1,0 +1,7 @@
+# A file that is written is replaced once, even when the count is 3.
+
+retry a step
+  "3"
+  write a file
+    "compiler/checks/retry-write-count-out.txt"
+    "kept line"

@@ -1,0 +1,35 @@
+# A compare that does not use the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      do several in order and stop at the first failure
+        run a command
+          "/bin/true"
+      choose
+        compare
+          command status
+          "0"
+          equal
+        ---
+        nothing
+        ---
+        fail with a short message
+          "stopped"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-fail-compare-plain-mark"
+choose
+  compare
+    "a"
+    "b"
+    less than
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

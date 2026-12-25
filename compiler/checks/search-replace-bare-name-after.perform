@@ -1,0 +1,18 @@
+# A fifth step keeps this tree unperformed.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_SEARCH_MARK"
+search text
+  "kept-mark"
+  name a value
+    the_failure
+read a file
+  "/tmp/perform-search-replace.txt"
+replace text
+  in place
+  "alpha"
+  ---
+  "beta"
+hand back a result
+  "later"

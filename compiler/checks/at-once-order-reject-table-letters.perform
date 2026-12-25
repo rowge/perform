@@ -1,0 +1,17 @@
+# A hand back that is not the phrase stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      read a table
+        "compiler/checks/at-once-order-reject-table-letters"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-table-letters-mark"
+hand back a result
+  "ok"

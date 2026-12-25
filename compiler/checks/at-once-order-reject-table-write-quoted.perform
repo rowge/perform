@@ -1,0 +1,20 @@
+# Quotes around the phrase are not part of it.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "test -e compiler/checks/at-once-order-reject-table-write-quoted-file && rm -f compiler/checks/at-once-order-reject-table-write-quoted-file || printf 'name\nada\n' > compiler/checks/at-once-order-reject-table-write-quoted-file"
+      read a table
+        "compiler/checks/at-once-order-reject-table-write-quoted-file"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-table-write-quoted.txt"
+  "the results"

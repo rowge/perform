@@ -1,0 +1,6 @@
+# Move one episode into its season folder.
+
+move, copy, or delete
+  move
+  "the episode file"
+  "Season 01/the episode file"

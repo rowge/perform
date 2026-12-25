@@ -1,0 +1,5 @@
+# Finds the Python files in one folder.
+
+find files by name
+  "compiler/checks/find-place"
+  "*.py"

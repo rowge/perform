@@ -1,0 +1,6 @@
+# The path is a file.
+
+find files by age
+  "compiler/checks/age-place/a.txt"
+  older than
+  "0 seconds"

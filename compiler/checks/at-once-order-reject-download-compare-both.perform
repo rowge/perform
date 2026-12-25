@@ -1,0 +1,28 @@
+# Both members stop and the compare reads no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      download to a file
+        "http://127.0.0.1:1/no"
+        "compiler/checks/at-once-order-reject-download-compare-both-out.txt"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-download-compare-both-mark"
+choose
+  compare
+    last
+    ""
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

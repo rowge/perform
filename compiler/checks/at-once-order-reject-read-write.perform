@@ -1,0 +1,20 @@
+# One member reads the file and the other member stops.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir compiler/checks/at-once-order-reject-read-write-place 2>/dev/null && printf 'ok\n' > compiler/checks/at-once-order-reject-read-write-place/note || rm -rf compiler/checks/at-once-order-reject-read-write-place"
+      read a file
+        "compiler/checks/at-once-order-reject-read-write-place/note"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-read-write.txt"
+  last

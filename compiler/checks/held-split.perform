@@ -1,0 +1,11 @@
+# A name after a split is not this tree.
+
+name a value
+  problems
+  "disk"
+split and join lines
+  "disk,fan"
+  ---
+  ","
+name a value
+  current

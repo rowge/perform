@@ -1,0 +1,8 @@
+# Writes tail at the path held under place.
+
+name a value
+  place
+  "compiler/checks/path-write-out.txt"
+write a file
+  place
+  "tail"

@@ -1,0 +1,20 @@
+# A count that is a word stays unperformed.
+
+do several at once
+  "many"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      download to a file
+        "http://127.0.0.1:1/no"
+        "compiler/checks/at-once-order-reject-download-write-word-down.txt"
+        "1"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-download-write-word-mark"
+write a file
+  "compiler/checks/at-once-order-reject-download-write-word-out.txt"
+  last

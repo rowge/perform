@@ -1,0 +1,7 @@
+# A missing folder is tried three times.
+
+retry a step
+  "3"
+  append
+    "compiler/checks/retry-append-absent/out.txt"
+    "kept line"

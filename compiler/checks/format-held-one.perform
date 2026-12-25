@@ -1,0 +1,11 @@
+# A one-line name with no join before the pair is not this tree.
+
+name a value
+  place
+  "%Y"
+name a value
+  current
+  ""
+current time
+format a time
+  place

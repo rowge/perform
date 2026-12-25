@@ -1,0 +1,24 @@
+# The letters command status are not a kept status.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    count
+      "count of Inst lines"
+    "0"
+    equal
+  ---
+  choose
+    compare
+      command status
+      "0"
+      equal
+    ---
+    hand back a result
+      "inner"
+    ---
+    hand back a result
+      "letters"
+  ---
+  nothing

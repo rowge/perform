@@ -1,0 +1,17 @@
+# An empty command line stays unperformed.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/true"
+      start a command and leave it running
+        ""
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-start-empty-mark"
+hand back a result
+  last

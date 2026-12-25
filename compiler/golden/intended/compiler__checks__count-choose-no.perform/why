@@ -1,0 +1,1 @@
+Count reads the command text. One Inst line is not 0, so the fail path writes no.

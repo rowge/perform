@@ -1,0 +1,7 @@
+# A zone folder cannot be read.
+
+clock
+  every 2 seconds
+  "America"
+  hand back a result
+    "morning"

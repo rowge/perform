@@ -1,0 +1,6 @@
+# The singular day with a count of two.
+
+change a time
+  "0"
+  add
+  "2 day"

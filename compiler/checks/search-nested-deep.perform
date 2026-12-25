@@ -1,0 +1,36 @@
+# A choose inside the inner choose. This still writes nothing.
+
+run a command
+  "/bin/echo"
+  "ran"
+search text
+  "ran"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "ok"
+  ---
+  choose
+    compare
+      "1"
+      "1"
+      equal
+    ---
+    choose
+      compare
+        "1"
+        "1"
+        equal
+      ---
+      hand back a result
+        "deep"
+      ---
+      fail with a short message
+        "no"
+    ---
+    fail with a short message
+      "no"

@@ -1,0 +1,33 @@
+# Another name leaves the fail line as the letters.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fen-place/echo-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_other
+read a file
+  "failure_file_literal"
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/false"
+    environment
+      PERFORM_SEARCH_MARK
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

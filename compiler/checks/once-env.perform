@@ -1,0 +1,10 @@
+# Environment under the first start still counts.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    HOME
+start a command and leave it running
+  "/bin/sleep"
+  "40"

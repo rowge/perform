@@ -1,0 +1,6 @@
+# A path and no further lines leave the file empty.
+
+retry a step
+  "3"
+  write a file
+    "compiler/checks/retry-write-empty-out.txt"

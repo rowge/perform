@@ -1,0 +1,10 @@
+# A count on the same page writes nothing.
+
+read a file
+  "compiler/checks/keep-two-lines.txt"
+keep lines
+  last
+  "20"
+read a file
+  "compiler/checks/keep-two-lines.txt"
+count each group

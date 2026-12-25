@@ -1,0 +1,8 @@
+# Every try fails. The reason is written once.
+
+retry a step
+  "3"
+  run a command
+    "perform-no-such-command"
+    environment
+      HOME

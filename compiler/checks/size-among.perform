@@ -1,0 +1,10 @@
+# Two size steps. This still writes nothing.
+
+find files by size
+  "compiler/checks/size-no-such"
+  larger than
+  "1 KB"
+find files by size
+  "compiler/checks/size-place"
+  larger than
+  "0 bytes"

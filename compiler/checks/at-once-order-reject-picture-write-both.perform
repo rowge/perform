@@ -1,0 +1,23 @@
+# Both members stop and the write stores no line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "mkdir -p compiler/checks/at-once-order-reject-picture-write-both-file"
+      resize an image
+        "compiler/checks/at-once-order-reject-picture-write-both-file"
+        "compiler/checks/at-once-order-reject-picture-write-both-new.png"
+        "40"
+        "40"
+      run a command
+        "/usr/bin/touch"
+        "compiler/checks/at-once-order-reject-picture-write-both-mark"
+write a file
+  "compiler/checks/at-once-order-reject-picture-write-both.txt"
+  last

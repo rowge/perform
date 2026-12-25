@@ -1,0 +1,8 @@
+# A comma inside a quoted cell stays on the line.
+
+read a table
+  "compiler/checks/table-row-walk-comma.csv"
+repeat
+  last
+  hand back a result
+    this item

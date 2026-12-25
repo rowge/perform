@@ -1,0 +1,23 @@
+# Ten is greater than two. The numbers decide.
+
+run a command
+  "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  choose
+    compare
+      "10"
+      "2"
+      greater than
+    ---
+    hand back a result
+      "yes"
+    ---
+    fail with a short message
+      "no"
+  ---
+  nothing

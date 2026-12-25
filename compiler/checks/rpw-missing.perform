@@ -1,0 +1,14 @@
+# rpw-missing
+
+find files by name
+  "compiler/checks/rpw-no-such"
+  "*.txt"
+repeat
+  last
+  read a file
+    this item
+  replace text
+    in place
+    "old"
+    ---
+    "new"

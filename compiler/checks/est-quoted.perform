@@ -1,0 +1,8 @@
+# Start with named settings, then ask that command to stop.
+
+start a command and leave it running
+  "/bin/sleep"
+  "30"
+  environment
+    PERFORM_START_MARK
+stop a running command

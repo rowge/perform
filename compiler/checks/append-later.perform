@@ -1,0 +1,10 @@
+# A step after the append is not this tree.
+
+name a value
+  problems
+  "disk failed"
+append
+  "compiler/checks/append-later-out.txt"
+  problems
+hand back a result
+  "no"

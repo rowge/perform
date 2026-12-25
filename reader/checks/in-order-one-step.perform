@@ -1,0 +1,5 @@
+# One step under the block is legal. Decided in D344.
+
+do several in order and stop at the first failure
+  run a command
+    "ffmpeg"

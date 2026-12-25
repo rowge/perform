@@ -1,0 +1,11 @@
+# A different name leaves the path as the letters.
+
+run a command
+  "/bin/echo"
+  "/tmp/zfl-place/other-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_other
+read a file
+  "failure_file_literal"

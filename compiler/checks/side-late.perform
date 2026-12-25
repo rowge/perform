@@ -1,0 +1,6 @@
+# A step that is not a start, then a stop.
+
+hand back a result
+  "left-alone"
+stop a running command
+  "the running command"

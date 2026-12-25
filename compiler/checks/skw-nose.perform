@@ -1,0 +1,9 @@
+# skw-nose
+
+find files by name
+  "compiler/checks/skw-place"
+  "*.txt"
+repeat
+  last
+  search text
+    "red"

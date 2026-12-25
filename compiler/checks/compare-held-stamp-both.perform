@@ -1,0 +1,18 @@
+# Both sides are the name.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+choose
+  compare
+    stamp
+    stamp
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

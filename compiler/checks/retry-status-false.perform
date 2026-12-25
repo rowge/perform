@@ -1,0 +1,16 @@
+# A finished command still lets choose read the status.
+
+retry a step
+  run a command
+    "/bin/false"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "yes"
+  ---
+  fail with a short message
+    "no"

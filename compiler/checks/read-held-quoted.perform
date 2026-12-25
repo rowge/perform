@@ -1,0 +1,7 @@
+# Use the saved one-line path.
+
+name a value
+  place
+  "compiler/checks/read-file.txt"
+read a file
+  place

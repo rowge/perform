@@ -1,0 +1,10 @@
+# A command that has environment, then count, writes the count.
+
+run a command
+  "/bin/sh"
+  "-c"
+  "printf '%s\n' Installed"
+  environment
+    HOME
+count
+  "count of Inst lines"

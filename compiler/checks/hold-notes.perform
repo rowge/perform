@@ -1,0 +1,19 @@
+# A bare name with no ending parks with no extra ending.
+
+watch a path
+  "1"
+  "/tmp/hold-notes-in"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "/tmp/hold-notes-lib"
+    run a command
+      "/bin/sh"
+      "-c"
+      "case \"$1\" in */.notes.incoming) printf 'new\n' > \"$2\" ;; *) exit 1 ;; esac"
+      "sh"
+      this item
+      "the finished file"

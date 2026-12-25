@@ -1,0 +1,5 @@
+# Zero is rejected. No binary is written.
+
+random token
+  "0"
+  "ab"

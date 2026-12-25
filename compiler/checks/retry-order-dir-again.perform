@@ -1,0 +1,25 @@
+# An earlier missing directory runs the block again.
+
+retry a step
+  "2"
+  do several in order and stop at the first failure
+    do several in order and stop at the first failure
+      run a command
+        "/usr/bin/python3"
+        "-c"
+        "import os; p='compiler/checks/retry-order-dir-again-tries'; open(p,'a').write('try\n'); n=open(p).read().count('try'); n>=2 and os.makedirs('compiler/checks/retry-order-dir-again-place')"
+    choose
+      compare
+        command status
+        "0"
+        equal
+      ---
+      nothing
+      ---
+      fail with a short message
+        "no"
+    working directory
+      "compiler/checks/retry-order-dir-again-place"
+    run a command
+      "/usr/bin/touch"
+      "mark"

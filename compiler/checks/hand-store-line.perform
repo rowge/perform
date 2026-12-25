@@ -1,0 +1,16 @@
+# Handing back a stored name writes that line, not the joined block.
+
+name a value
+  problems
+  "disk failed"
+name a value
+  warnings
+  "apt"
+split and join lines
+  warnings
+  problems
+  "tail"
+name a value
+  current
+hand back a result
+  problems

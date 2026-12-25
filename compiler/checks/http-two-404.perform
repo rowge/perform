@@ -1,0 +1,10 @@
+# A missing page still counts as reached. The later request still runs.
+
+HTTP request
+  GET
+  "http://127.0.0.1:18767/missing"
+  "5"
+HTTP request
+  GET
+  "http://127.0.0.1:18767/info"
+  "5"

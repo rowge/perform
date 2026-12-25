@@ -1,0 +1,13 @@
+# The innermost time is some other step. This still writes nothing.
+
+change a time
+  change a time
+    change a time
+      hand back a result
+        "kept"
+      add
+      "1 second"
+    add
+    "1 second"
+  add
+  "1 second"

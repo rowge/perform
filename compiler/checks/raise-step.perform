@@ -1,0 +1,6 @@
+# A step under raise privileges stays rejected.
+
+raise privileges
+  "/no/such/perform-raise"
+  hand back a result
+    "later"

@@ -1,0 +1,24 @@
+# A line of only spaces has no last word.
+
+run a command
+  "/bin/printf"
+  "%s\n"
+  "   "
+choose
+  search text
+    " "
+  ---
+  choose
+    compare
+      "update exit"
+      "0"
+      equal
+    ---
+    hand back a result
+      "ok"
+    ---
+    hand back a result
+      "empty"
+  ---
+  hand back a result
+    "miss"

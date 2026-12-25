@@ -1,0 +1,9 @@
+# A second format line that is not the name is not this tree.
+
+current time
+format a time
+  "%Y"
+name a value
+  stamp
+format a time
+  "%m"

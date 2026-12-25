@@ -1,0 +1,6 @@
+# Hash and then another step. This still writes nothing.
+
+hash
+  "compiler/checks/hash-no-such"
+hand back a result
+  "kept"

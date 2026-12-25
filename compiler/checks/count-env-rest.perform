@@ -1,0 +1,9 @@
+# The named line is HOME. The mark stays. The count is one.
+
+run a command
+  "/usr/bin/printenv"
+  "PERFORM_COUNT_MARK"
+  environment
+    HOME
+count
+  "count of kept lines"

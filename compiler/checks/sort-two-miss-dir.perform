@@ -1,0 +1,11 @@
+# A missing directory stops before the later sort.
+
+find files by name
+  "compiler/checks/sort-two-missing-dir"
+  "*.log"
+sort lines
+  a to z
+read a file
+  "compiler/checks/sort-two-logs/names.txt"
+sort lines
+  z to a

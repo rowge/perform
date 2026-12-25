@@ -1,0 +1,6 @@
+# A missing directory is one failed try.
+
+retry a step
+  write a file
+    "compiler/checks/retry-write-absent/out.txt"
+    "kept line"

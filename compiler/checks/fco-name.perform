@@ -1,0 +1,31 @@
+# A path line that is the name stays those letters.
+
+run a command
+  "/bin/echo"
+  "compiler/checks/fco-place/one-FAIL.txt"
+search text
+  "FAIL"
+  name a value
+    the_other
+read a file
+  the_other
+replace text
+  in place
+  "old"
+  ---
+  "new"
+retry a step as cmd_out
+  run a command
+    "/bin/true"
+choose
+  compare
+    command status
+    "0"
+    equal
+  ---
+  hand back a result
+    "0"
+  ---
+  fail with a short message
+    "tests still failing"
+    cmd_out

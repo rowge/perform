@@ -1,0 +1,12 @@
+# Move each ready file into one folder under a cleaned name.
+
+watch a path
+  "1"
+  "compiler/checks/watch-clean-box"
+  repeat
+    last
+    move, copy, or delete
+      move
+      this item
+      the folder
+      "compiler/checks/watch-clean-dir"

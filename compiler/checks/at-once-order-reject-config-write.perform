@@ -1,0 +1,21 @@
+# One member reads a setting and the write stores one line.
+
+do several at once
+  "1"
+  repeat
+    "one"
+    "two"
+    do several in order and stop at the first failure
+      run a command
+        "/bin/sh"
+        "-c"
+        "if test -f compiler/checks/at-once-order-reject-config-write-file; then rm -f compiler/checks/at-once-order-reject-config-write-file && mkdir compiler/checks/at-once-order-reject-config-write-file; else printf 'port: 8080\n' > compiler/checks/at-once-order-reject-config-write-file; fi"
+      read a config file
+        "compiler/checks/at-once-order-reject-config-write-file"
+        "port"
+      run a command
+        "/bin/echo"
+        "ok"
+write a file
+  "compiler/checks/at-once-order-reject-config-write.txt"
+  last
