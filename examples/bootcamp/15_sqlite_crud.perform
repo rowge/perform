@@ -1,0 +1,50 @@
+# Create, insert, query, update, and delete SQLite rows.
+save a row as first_id
+  "app.db"
+  "items"
+  "name"
+  "alpha"
+save a row as second_id
+  "app.db"
+  "items"
+  "name"
+  "beta"
+find a row as found
+  "app.db"
+  "items"
+  "name"
+  "alpha"
+hand back a result
+  "found:"
+  found
+change a row as changed
+  "app.db"
+  "items"
+  "id"
+  first_id
+  "name"
+  "alpha2"
+hand back a result
+  "changed:"
+  changed
+delete a row
+  "app.db"
+  "items"
+  "name"
+  "beta"
+find a row as gone
+  "app.db"
+  "items"
+  "name"
+  "beta"
+choose
+  compare
+    gone
+    ""
+    equal
+  ---
+  hand back a result
+    "beta deleted"
+  ---
+  fail with a short message
+    "beta still present"

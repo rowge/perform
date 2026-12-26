@@ -1,0 +1,76 @@
+# Argument 1 is a 1-based index N. Print the Nth argument after it.
+# Words equal to "--" are skipped, so "2 -- a -- b" picks b.
+# Missing or out-of-range N exits 1 with a diagnostic.
+program arguments as args
+name a value
+  idx
+  0
+name a value
+  want
+  ""
+name a value
+  pos
+  0
+name a value
+  picked
+  ""
+name a value
+  found
+  ""
+repeat
+  args
+  math
+    idx
+    1
+    add
+  name a value
+    idx
+  choose
+    compare
+      this item
+      "--"
+      equal
+    ---
+    nothing
+    ---
+    choose
+      compare
+        idx
+        1
+        equal
+      ---
+      name a value
+        want
+        this item
+      ---
+      math
+        pos
+        1
+        add
+      name a value
+        pos
+      choose
+        compare
+          pos
+          want
+          equal
+        ---
+        name a value
+          picked
+          this item
+        name a value
+          found
+          "yes"
+        ---
+        nothing
+choose
+  compare
+    found
+    "yes"
+    equal
+  ---
+  hand back a result
+    picked
+  ---
+  fail with a short message
+    "no argument at that index"

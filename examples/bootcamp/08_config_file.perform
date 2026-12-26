@@ -1,0 +1,12 @@
+# Read one key from a flat config file. A missing key or file exits 1.
+choose
+  read a config file as port
+    "app.yaml"
+    "port"
+  --- on success
+  hand back a result
+    "port="
+    port
+  --- on error
+  fail with a short message
+    "app.yaml has no usable port"

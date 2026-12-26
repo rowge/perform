@@ -1,0 +1,16 @@
+# Extract capture group 1 from each line matching user=NAME status=500.
+# Captures are empty in each line mode, so match whole against one line at a time.
+read a file as contents
+  "access.log"
+repeat
+  contents
+  choose
+    match a pattern as hit
+      whole
+      "user=([^ ]+) status=500"
+      this item
+    ---
+    hand back a result
+      hit.1
+    ---
+    nothing

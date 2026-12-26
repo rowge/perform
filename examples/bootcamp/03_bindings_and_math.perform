@@ -1,0 +1,22 @@
+# as saves a new name. The one-line form of name a value replaces an existing name with last. math does arithmetic.
+math
+  7
+  6
+  multiply
+name a value
+  total
+math
+  total
+  8
+  add
+name a value
+  total
+math
+  total
+  2
+  divide
+hand back a result
+  "total="
+  total
+  "half="
+  last

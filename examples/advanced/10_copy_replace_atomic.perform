@@ -1,0 +1,6 @@
+# Replace an existing regular file with the source, atomically.
+move, copy, or delete
+  copy
+  "new.txt"
+  "target.txt"
+  replace

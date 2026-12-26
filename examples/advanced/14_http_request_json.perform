@@ -1,0 +1,36 @@
+# GET argument 1 and parse the JSON body. The first response line is the status line.
+program arguments as args
+keep lines as url
+  from args
+  first
+  1
+HTTP request as resp
+  GET
+  url
+  5
+keep lines as status
+  from resp
+  first
+  1
+hand back a result
+  status
+count as n
+  from resp
+math
+  n
+  1
+  subtract
+name a value
+  body_lines
+keep lines as body
+  from resp
+  last
+  body_lines
+read JSON as doc
+  from body
+get one field as name
+  from doc
+  "name"
+  type string
+hand back a result
+  name

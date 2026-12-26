@@ -1,0 +1,32 @@
+# Read a CSV table, keep rows whose status is ok, and write those rows.
+read a table as rows
+  "in.csv"
+write a table as header
+  columns
+  "out.csv"
+  "name"
+  "status"
+repeat
+  rows
+  read a table as status
+    column
+    "status"
+    this item
+  choose
+    compare
+      status
+      "ok"
+      equal
+    ---
+    read a table as name
+      column
+      "name"
+      this item
+    write a table as written
+      "out.csv"
+      name
+      status
+    hand back a result
+      name
+    ---
+    nothing

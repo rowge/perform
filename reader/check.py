@@ -10,7 +10,8 @@ literal sublanguages, and recursive checked-tree classifiers for detectors.
 import ctypes
 import re
 import sys
-from dataclasses import dataclass, field
+from collections.abc import MutableMapping
+from dataclasses import dataclass, field, replace
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -266,7 +267,7 @@ def validate_search_label(label_text, line_no):
 # Dataflow state (§E3, §F2, §H2)
 # ---------------------------------------------------------------------------
 
-@dataclass
+@dataclass(frozen=True)
 class Binding:
     slot: int
     decl_line: int
@@ -274,6 +275,113 @@ class Binding:
     protected: bool = False
     time_ok: bool = False
     empty_seed: bool = False
+
+
+class Names(MutableMapping):
+    """Persistent hash trie. Clones share nodes; writes copy only one hash path."""
+
+    def __init__(self, root=None, size=0):
+        self.root = root if root is not None else {}
+        self.size = size
+
+    def clone(self):
+        return Names(self.root, self.size)
+
+    @classmethod
+    def from_mapping(cls, mapping):
+        result = cls()
+        for key, value in mapping.items():
+            result[key] = value
+        return result
+
+    def __len__(self):
+        return self.size
+
+    def __getitem__(self, key):
+        node = self.root
+        code = hash(key) & ((1 << 64) - 1)
+        for shift in range(0, 64, 8):
+            node = node[code >> shift & 255]
+        for name, value in node:
+            if name == key:
+                return value
+        raise KeyError(key)
+
+    def __setitem__(self, key, value):
+        code = hash(key) & ((1 << 64) - 1)
+        path = []
+        node = self.root
+        for shift in range(0, 64, 8):
+            index = code >> shift & 255
+            path.append((node, index))
+            node = node.get(index, {})
+        bucket = list(node) if isinstance(node, tuple) else []
+        for i, (name, _) in enumerate(bucket):
+            if name == key:
+                bucket[i] = (key, value)
+                break
+        else:
+            bucket.append((key, value))
+            self.size += 1
+        new_node = tuple(bucket)
+        for parent, index in reversed(path):
+            parent = parent.copy()
+            parent[index] = new_node
+            new_node = parent
+        self.root = new_node
+
+    def __delitem__(self, key):
+        code = hash(key) & ((1 << 64) - 1)
+        path = []
+        node = self.root
+        for shift in range(0, 64, 8):
+            index = code >> shift & 255
+            path.append((node, index))
+            node = node[index]
+        bucket = tuple((name, value) for name, value in node if name != key)
+        if len(bucket) == len(node):
+            raise KeyError(key)
+        new_node = bucket
+        for parent, index in reversed(path):
+            parent = parent.copy()
+            if new_node:
+                parent[index] = new_node
+            else:
+                del parent[index]
+            new_node = parent
+        self.root = new_node
+        self.size -= 1
+
+    def __iter__(self):
+        def walk(node, depth):
+            if depth == 8:
+                for key, _ in node:
+                    yield key
+            else:
+                for child in node.values():
+                    yield from walk(child, depth + 1)
+        return walk(self.root, 0)
+
+    def differing_keys(self, other):
+        """Yield keys under trie nodes that do not share identity with other."""
+        def walk(left, right, depth):
+            if left is right:
+                return
+            left = left if left is not None else ({} if depth < 8 else ())
+            right = right if right is not None else ({} if depth < 8 else ())
+            if depth == 8:
+                yield from (key for key, _ in left)
+                yield from (key for key, _ in right)
+            else:
+                for index in left.keys() | right.keys():
+                    yield from walk(left.get(index), right.get(index), depth + 1)
+
+        return walk(self.root, other.root, 0)
+
+    def __eq__(self, other):
+        if not isinstance(other, MutableMapping) or len(self) != len(other):
+            return False
+        return all(key in other and other[key] == value for key, value in self.items())
 
 
 @dataclass
@@ -305,7 +413,7 @@ class FlowState:
     last_avail: bool = False
     last_kinds: frozenset = frozenset()
     last_time_ok: bool = False
-    names: dict = field(default_factory=dict)  # name -> Binding
+    names: dict = field(default_factory=Names)  # name -> Binding
     member_avail: bool = False
     member_kinds: frozenset = frozenset()
     member_time_ok: bool = False
@@ -320,10 +428,7 @@ class FlowState:
             last_avail=self.last_avail,
             last_kinds=self.last_kinds,
             last_time_ok=self.last_time_ok,
-            names={
-                k: Binding(v.slot, v.decl_line, v.kinds, v.protected, v.time_ok, v.empty_seed)
-                for k, v in self.names.items()
-            },
+            names=self.names.clone() if isinstance(self.names, Names) else Names.from_mapping(self.names),
             member_avail=self.member_avail,
             member_kinds=self.member_kinds,
             member_time_ok=self.member_time_ok,
@@ -413,12 +518,16 @@ def _merge_states(states, slot_alloc, coalesce_same_name=True):
     last_kinds = frozenset().union(*(s.last_kinds for s in live)) if last_avail else frozenset()
     last_time_ok = all(s.last_time_ok for s in live) if last_avail else False
 
-    common_names = set(live[0].names.keys())
-    for s in live[1:]:
-        common_names &= set(s.names.keys())
-
-    merged_names = {}
-    for name in sorted(common_names):
+    name_maps = [s.names if isinstance(s.names, Names) else Names.from_mapping(s.names) for s in live]
+    merged_names = name_maps[0].clone()
+    changed = set()
+    for names in name_maps[1:]:
+        changed.update(merged_names.differing_keys(names))
+    for name in sorted(changed):
+        if not all(name in names for names in name_maps):
+            if name in merged_names:
+                del merged_names[name]
+            continue
         bs = [s.names[name] for s in live]
         slots = {b.slot for b in bs}
         slot = bs[0].slot
@@ -901,7 +1010,7 @@ class Checker:
                 fail(node["line"], "A required stored name is unavailable on some paths. Define it on every path.")
             fail(node["line"], 'A required stored name has not been defined. Save the value with "as" first.')
         b = state.names[raw]
-        b.protected = True
+        state.names[raw] = replace(b, protected=True)
         self.protected_slots.add(b.slot)
         node["slot"] = b.slot
         node["role"] = role
@@ -1483,9 +1592,8 @@ class Checker:
                 if ctx and ctx.get("in_parallel") and raw_name in ctx.get("parallel_outer_names", ()):
                     fail(node["line"], f'cannot update outer name "{raw_name}" inside "do several at once".')
                 existing = out.names[raw_name]
-                existing.kinds = state.last_kinds
-                existing.time_ok = state.last_time_ok
-                existing.empty_seed = False
+                out.names[raw_name] = replace(existing, kinds=state.last_kinds,
+                                              time_ok=state.last_time_ok, empty_seed=False)
                 ch0["slot"] = existing.slot
             else:
                 slot = self.slots.new_slot(raw_name)
@@ -1506,13 +1614,11 @@ class Checker:
                 fail(node["line"], f'cannot update outer name "{raw_name}" inside "do several at once".')
             existing = out.names[raw_name]
             if existing.empty_seed and not is_empty_seed:
-                existing.kinds = val_kinds
-                existing.time_ok = val_time_ok
-                existing.empty_seed = False
+                out.names[raw_name] = replace(existing, kinds=val_kinds,
+                                              time_ok=val_time_ok, empty_seed=False)
             elif not is_empty_seed:
-                existing.kinds = existing.kinds | val_kinds | {"text"}
-                existing.time_ok = False
-                existing.empty_seed = False
+                out.names[raw_name] = replace(existing, kinds=existing.kinds | val_kinds | {"text"},
+                                              time_ok=False, empty_seed=False)
             ch0["slot"] = existing.slot
             node["form"] = "append"
         else:
@@ -1566,17 +1672,14 @@ class Checker:
             existing = out_state.names[raw_name]
             if sn["search_store_form"] == "value":
                 if existing.empty_seed and not is_empty_seed:
-                    existing.kinds = new_kinds
-                    existing.time_ok = val_time_ok
-                    existing.empty_seed = False
+                    out_state.names[raw_name] = replace(existing, kinds=new_kinds,
+                                                        time_ok=val_time_ok, empty_seed=False)
                 elif not is_empty_seed:
-                    existing.kinds = existing.kinds | new_kinds | {"text"}
-                    existing.time_ok = False
-                    existing.empty_seed = False
+                    out_state.names[raw_name] = replace(existing, kinds=existing.kinds | new_kinds | {"text"},
+                                                        time_ok=False, empty_seed=False)
             else:
-                existing.kinds = new_kinds
-                existing.time_ok = False
-                existing.empty_seed = False
+                out_state.names[raw_name] = replace(existing, kinds=new_kinds,
+                                                    time_ok=False, empty_seed=False)
             ch0["slot"] = existing.slot
         else:
             slot = self.slots.new_slot(raw_name)

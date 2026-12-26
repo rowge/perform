@@ -1225,6 +1225,35 @@ static int zip_publish_entries(int source, int dest) {
     return failed ? (incomplete ? -2 : -1) : 0;
 }
 
+/* Publication copies every regular entry, including each extracted hardlink. */
+static int zip_count_extracted(int source, unsigned long long *total) {
+    int copy = openat(source, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    DIR *dir = copy >= 0 ? fdopendir(copy) : NULL;
+    struct dirent *item;
+    int failed = dir == NULL;
+    if (dir == NULL) { if (copy >= 0) close(copy); return -1; }
+    while (!failed) {
+        struct stat st;
+        int child;
+        errno = 0;
+        item = readdir(dir);
+        if (item == NULL) { if (errno) failed = 1; break; }
+        if (name_is_dot(item->d_name)) continue;
+        if (fstatat(source, item->d_name, &st, AT_SYMLINK_NOFOLLOW) != 0) { failed = 1; break; }
+        if (S_ISREG(st.st_mode)) {
+            if (st.st_size < 0 || (unsigned long long)st.st_size > 256ULL * 1024 * 1024 - *total)
+                failed = 1;
+            else *total += (unsigned long long)st.st_size;
+        } else if (S_ISDIR(st.st_mode)) {
+            child = openat(source, item->d_name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            if (child < 0) failed = 1;
+            else { failed = zip_count_extracted(child, total) != 0; close(child); }
+        }
+    }
+    closedir(dir);
+    return failed ? -1 : 0;
+}
+
 static char *resolve_tool_candidate(const char *candidate, int *exe_fd) {
     struct stat path_st, read_st;
     int path_fd = open(candidate, O_PATH | O_CLOEXEC);
@@ -1363,9 +1392,10 @@ int zip_and_unzip(const struct result_line *lines, size_t count, int finish) {
         int missing = 0;
         char *temp = NULL;
         char *absolute_folder = NULL;
+        char *absolute_temp = NULL, *exclude = NULL, *exclude_dest = NULL;
         int temp_fd = -1, temp_origin = -1;
         int code = 1;
-        char *argv[8];
+        char *argv[14];
         if (j1_resolve(archive, J1_CREATE | J1_FOR_WRITE, &missing, &t) != 0) {
             free(folder);
             free(archive);
@@ -1412,19 +1442,61 @@ int zip_and_unzip(const struct result_line *lines, size_t count, int finish) {
         if (private_dir == NULL) pack_failed = 1;
         else {
             sprintf(private_dir, "%s/perform-pack-XXXXXX", tmp_root);
+            sigset_t old_tmask;
+            block_term_sigs(&old_tmask);
             if (mkdtemp(private_dir) == NULL) pack_failed = 1;
-            else private_fd = open(private_dir, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            else {
+                register_active_temp_dir(ACTIVE_DIR_PACK, AT_FDCWD, private_dir);
+                private_fd = open(private_dir, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            }
+            restore_term_sigs(&old_tmask);
             if (private_fd < 0) pack_failed = 1;
         }
         absolute_folder = realpath(folder, NULL);
+        absolute_temp = realpath(temp, NULL);
+        if (absolute_folder != NULL && absolute_temp != NULL) {
+            size_t len = strlen(absolute_folder);
+            const char *relative = NULL;
+            if (len == 1 && absolute_folder[0] == '/')
+                relative = absolute_temp + 1;
+            else if (strncmp(absolute_folder, absolute_temp, len) == 0
+                     && absolute_temp[len] == '/')
+                relative = absolute_temp + len + 1;
+            if (relative != NULL && asprintf(&exclude, "--exclude=./%s", relative) < 0)
+                pack_failed = 1;
+        }
+        if (absolute_folder != NULL && t.exists) {
+            size_t len = strlen(absolute_folder);
+            const char *relative = NULL;
+            if (len == 1 && absolute_folder[0] == '/')
+                relative = t.resolved + 1;
+            else if (strncmp(absolute_folder, t.resolved, len) == 0
+                     && t.resolved[len] == '/')
+                relative = t.resolved + len + 1;
+            if (relative != NULL && asprintf(&exclude_dest, "--exclude=./%s", relative) < 0)
+                pack_failed = 1;
+        }
+        if (absolute_temp == NULL) pack_failed = 1;
+        free(absolute_temp);
         argv[0] = "tar";
         argv[1] = "--force-local";
         argv[2] = "-czf";
         argv[3] = "archive";
         argv[4] = "-C";
         argv[5] = absolute_folder != NULL ? absolute_folder : folder;
-        argv[6] = ".";
-        argv[7] = NULL;
+        int arg = 6;
+        if (exclude != NULL) {
+            argv[arg++] = "--no-wildcards";
+            argv[arg++] = "--anchored";
+            argv[arg++] = exclude;
+        }
+        if (exclude_dest != NULL) {
+            argv[arg++] = "--no-wildcards";
+            argv[arg++] = "--anchored";
+            argv[arg++] = exclude_dest;
+        }
+        argv[arg++] = ".";
+        argv[arg] = NULL;
         if (!pack_failed && (absolute_folder == NULL
             || run_tool_at(private_fd, argv, NULL, &code, 60, NULL) != 0 || code != 0))
             pack_failed = 1;
@@ -1437,12 +1509,20 @@ int zip_and_unzip(const struct result_line *lines, size_t count, int finish) {
             }
         }
         if (packed_fd >= 0) close(packed_fd);
-        if (private_fd >= 0) {
-            (void)unlinkat(private_fd, "archive", 0);
-            close(private_fd);
+        {
+            sigset_t old_tmask;
+            block_term_sigs(&old_tmask);
+            if (private_fd >= 0) {
+                (void)unlinkat(private_fd, "archive", 0);
+                close(private_fd);
+            }
+            if (private_dir != NULL) (void)rmdir(private_dir);
+            clear_active_temp_dir(ACTIVE_DIR_PACK);
+            restore_term_sigs(&old_tmask);
         }
-        if (private_dir != NULL) (void)rmdir(private_dir);
         free(private_dir);
+        free(exclude);
+        free(exclude_dest);
         if (close(temp_fd) != 0) pack_failed = 1;
         if (pack_failed) {
             {
@@ -1643,6 +1723,12 @@ int zip_and_unzip(const struct result_line *lines, size_t count, int finish) {
         }
         if (!failed) {
             source = open(scratch, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+            if (source >= 0) {
+                unsigned long long published_bytes = 0;
+                if (zip_count_extracted(source, &published_bytes) != 0) failed = 1;
+            }
+        }
+        if (!failed) {
             if (source >= 0 && mkdir(folder, 0777) == 0) {
                 folder_created = 1;
                 folder_identity_valid = lstat_eintr(folder, &folder_identity) == 0;
@@ -1978,7 +2064,7 @@ static int sql_query(
                 reported with the operation's "could not run sqlite3" reason). */
 static int sql_query_confirmed_at(
     int dirfd, const char *database, const char *sql, size_t sql_length,
-    struct captured *out, int *missing_table, int require_reap
+    struct captured *out, int *missing_table, int require_reap, int db_fd
 ) {
     static const char ACK[] = "PERFORM_COMMIT_OK";
     char pattern[] = "/tmp/perform-sql-XXXXXX";
@@ -2064,7 +2150,8 @@ static int sql_query_confirmed_at(
             reset_tool_signals();
             (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
             if (setpgid(0, 0) != 0 || dup2(sql_fd, 0) < 0 || dup2(out_pipe[1], 1) < 0
-                || dup2(err_pipe[1], 2) < 0 || (dirfd >= 0 && fchdir(dirfd) != 0))
+                || dup2(err_pipe[1], 2) < 0 || (dirfd >= 0 && fchdir(dirfd) != 0)
+                || (db_fd >= 0 && fcntl(db_fd, F_SETFD, 0) != 0))
                 goto sql_exec_failed;
             close(out_pipe[0]); close(out_pipe[1]);
             close(err_pipe[0]); close(err_pipe[1]);
@@ -2271,7 +2358,55 @@ static int sql_query_confirmed_at(
 
 static int sql_query_confirmed(const char *database, const char *sql, size_t sql_length,
     struct captured *out, int *missing_table, int require_reap) {
-    return sql_query_confirmed_at(-1, database, sql, sql_length, out, missing_table, require_reap);
+    return sql_query_confirmed_at(-1, database, sql, sql_length, out, missing_table, require_reap, -1);
+}
+
+/* Pin the inode that J1 validated across helper startup and sqlite3 open. */
+static int sql_query_confirmed_target(const struct j1_target *t, const char *sql,
+    size_t sql_length, struct captured *out, int *missing_table) {
+    int fd = open(t->resolved, O_RDWR | O_NOFOLLOW | O_CLOEXEC);
+    struct stat st;
+    char path[64];
+    int rc;
+    if (fd < 0 || fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)
+        || st.st_dev != t->dev || st.st_ino != t->ino) {
+        if (fd >= 0) close(fd);
+        captured_init(out);
+        return -2;
+    }
+    snprintf(path, sizeof path, "/proc/%ld/fd/%d", (long)getpid(), fd);
+    /* SQLite resolves the descriptor to a filename for WAL and journal side
+       files. Refuse a renamed target before the first persistent SQL write. */
+    struct byte_buf guarded;
+    static const char begin[] = "BEGIN IMMEDIATE;\n";
+    static const char hex[] = "0123456789ABCDEF";
+    size_t i;
+    buf_init(&guarded);
+    if (sql_length < sizeof begin - 1 || memcmp(sql, begin, sizeof begin - 1) != 0
+        || buf_str(&guarded, begin) != 0
+        || buf_str(&guarded, "CREATE TEMP TABLE perform_path_guard(n INTEGER CHECK(n=1));\n"
+                             "INSERT OR ROLLBACK INTO perform_path_guard SELECT "
+                             "CASE WHEN file = CAST(X'") != 0) {
+        buf_free(&guarded); close(fd); captured_init(out); return -2;
+    }
+    for (i = 0; t->resolved[i] != '\0'; i++) {
+        unsigned char c = (unsigned char)t->resolved[i];
+        if (buf_char(&guarded, hex[c >> 4]) != 0
+            || buf_char(&guarded, hex[c & 15]) != 0) {
+            buf_free(&guarded); close(fd); captured_init(out); return -2;
+        }
+    }
+    if (buf_str(&guarded, "' AS TEXT) THEN 1 ELSE 0 END "
+                          "FROM pragma_database_list WHERE name='main';\n") != 0
+        || buf_add(&guarded, sql + sizeof begin - 1,
+                     sql_length - (sizeof begin - 1)) != 0) {
+        buf_free(&guarded); close(fd); captured_init(out); return -2;
+    }
+    rc = sql_query_confirmed_at(-1, path, guarded.data, guarded.length,
+                                out, missing_table, 0, fd);
+    buf_free(&guarded);
+    close(fd);
+    return rc;
 }
 
 static int strip_newline(struct captured *out) {
@@ -2348,7 +2483,6 @@ void save_a_row(const struct result_line *lines, size_t count, int show) {
     int sib_fd = -1, sib_origin = -1;
     struct stat sib_identity = {0};
     int sib_identity_valid = 0;
-    const char *target_db = NULL;
     int dirfd = -1;
 
     if (lines == NULL || count < 4 || (count % 2) != 0)
@@ -2447,9 +2581,7 @@ void save_a_row(const struct result_line *lines, size_t count, int show) {
         j1_target_free(&t);
         t = locked;
     }
-    if (t.exists) {
-        target_db = t.resolved;
-    } else {
+    if (!t.exists) {
         /* §J1/E3: new database -> prepare complete private sibling, reap, publish with RENAME_NOREPLACE. */
         {
             sigset_t old_tmask;
@@ -2485,13 +2617,11 @@ void save_a_row(const struct result_line *lines, size_t count, int show) {
             free(database);
             reject_fixed("save a row could not save the row\n");
         }
-        target_db = sibling;
     }
-    confirmed = sql_query_confirmed_at(
-        t.exists ? -1 : sib_origin,
-        t.exists ? target_db : strrchr(sibling, '/') + 1,
-        sql.data, sql.length, &out, NULL, !t.exists
-    );
+    confirmed = t.exists
+        ? sql_query_confirmed_target(&t, sql.data, sql.length, &out, NULL)
+        : sql_query_confirmed_at(sib_origin, strrchr(sibling, '/') + 1,
+                                 sql.data, sql.length, &out, NULL, 1, -1);
     buf_free(&sql);
     if (confirmed != 1) {
         free(out.data);
@@ -2973,7 +3103,7 @@ void change_a_row(const struct result_line *lines, size_t count, int show) {
         buf_free(&sql); j1_target_free(&t);
         reject_fixed("change a row could not run sqlite3\n");
     }
-    confirmed = sql_query_confirmed(t.resolved, sql.data, sql.length, &out, &missing_table, 0);
+    confirmed = sql_query_confirmed_target(&t, sql.data, sql.length, &out, &missing_table);
     buf_free(&sql);
     j1_target_free(&t);
     end = out.data != NULL ? strchr(out.data, '\n') : NULL;
@@ -3043,6 +3173,16 @@ void change_a_row(const struct result_line *lines, size_t count, int show) {
     free(out.data);
 }
 
+static int sqlite_hex_line(const char *line) {
+    size_t n = 0;
+    while (line[n] != '\n' && line[n] != '\0') {
+        char c = line[n++];
+        if (!((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F')))
+            return 0;
+    }
+    return line[n] == '\n' && (n & 1) == 0;
+}
+
 void delete_a_row(const struct result_line *lines, size_t count) {
     char *database;
     struct j1_target t;
@@ -3077,7 +3217,7 @@ void delete_a_row(const struct result_line *lines, size_t count) {
         || buf_ident(&sql, &lines[1]) != 0 || buf_str(&sql, " WHERE ") != 0
         || buf_ident(&sql, &lines[2]) != 0 || buf_str(&sql, " = ") != 0
         || buf_sql_text(&sql, &lines[3]) != 0
-        || buf_str(&sql, ";\nSELECT \"id\" FROM ") != 0
+        || buf_str(&sql, ";\nSELECT hex(\"id\") FROM ") != 0
         || buf_ident(&sql, &lines[1]) != 0 || buf_str(&sql, " WHERE ") != 0
         || buf_ident(&sql, &lines[2]) != 0 || buf_str(&sql, " = ") != 0
         || buf_sql_text(&sql, &lines[3]) != 0
@@ -3094,7 +3234,7 @@ void delete_a_row(const struct result_line *lines, size_t count) {
         buf_free(&sql); j1_target_free(&t);
         reject_fixed("delete a row could not run sqlite3\n");
     }
-    confirmed = sql_query_confirmed(t.resolved, sql.data, sql.length, &out, &missing_table, 0);
+    confirmed = sql_query_confirmed_target(&t, sql.data, sql.length, &out, &missing_table);
     buf_free(&sql);
     j1_target_free(&t);
     end = out.data != NULL ? strchr(out.data, '\n') : NULL;
@@ -3121,7 +3261,7 @@ void delete_a_row(const struct result_line *lines, size_t count) {
         return;
     }
     if (confirmed != 1 || end == NULL || matches != 1
-        || !all_digits(end + 1, out.length - (size_t)(end + 1 - out.data) - 1)) {
+        || !sqlite_hex_line(end + 1)) {
         free(out.data);
         reject_fixed("delete a row could not run sqlite3\n");
     }
@@ -3298,14 +3438,14 @@ int resize_an_image(const struct result_line *lines, size_t count, int show, int
             else { image_write_error = 1; close(workfd); workfd = -1; }
         } else image_write_error = 1;
     } else if (temp_origin >= 0) image_write_error = 1;
-    close(temp_fd);
+    if (close(temp_fd) != 0) image_write_error = 1;
     argv[0] = "magick";
     argv[1] = absolute_original;
     argv[2] = "-resize";
     argv[3] = geometry;
     argv[4] = out_leaf;
     argv[5] = NULL;
-    if (workfd >= 0 && absolute_original != NULL
+    if (!image_write_error && workfd >= 0 && absolute_original != NULL
         && run_tool_at(workfd, argv, NULL, &code, 0, NULL) == 0 && code == 0) {
         int scanfd = dup(workfd);
         if (scanfd >= 0) (void)lseek(scanfd, 0, SEEK_SET);
@@ -3341,7 +3481,8 @@ int resize_an_image(const struct result_line *lines, size_t count, int show, int
             } else image_write_error = 1;
         }
     }
-    if (image_fd >= 0) close(image_fd);
+    if (image_fd >= 0 && close(image_fd) != 0)
+        { image_ok = 0; image_write_error = 1; }
     if (work_created && workfd < 0) {
         sigset_t old_tmask;
         block_term_sigs(&old_tmask);
@@ -3657,8 +3798,12 @@ static int http_request_more(
             failed = 1;
             goto done;
         }
-        close(request_fd);
+        int close_rc = close(request_fd);
         request_fd = -1;
+        if (close_rc != 0) {
+            failed = 1;
+            goto done;
+        }
         at_file = malloc(strlen(request_pattern) + 2);
         if (at_file == NULL) {
             failed = 1;
@@ -4102,8 +4247,8 @@ int download_to_a_file(const struct result_line *lines, size_t count, int finish
     }
     char private_leaf[64];
     int private_fd = -1, fd = -1, started = -1, result = 3;
-    struct stat temp_identity, private_identity, downloaded;
-    int private_valid = 0, temp_valid = 0;
+    struct stat temp_identity, private_identity, opened_identity, downloaded;
+    int private_valid = 0, private_created = 0, private_identity_valid = 0, temp_valid = 0;
     const off_t max_download = (off_t)256 * 1024 * 1024;
     {
         sigset_t old_tmask;
@@ -4116,7 +4261,7 @@ int download_to_a_file(const struct result_line *lines, size_t count, int finish
     }
     if (fstat(temp_fd, &temp_identity) != 0) goto done;
     temp_valid = 1;
-    close(temp_fd); temp_fd = -1;
+    { int close_result = close(temp_fd); temp_fd = -1; if (close_result != 0) goto done; }
     /* curl opens its output by name. Keep that name inside a private directory;
        the sibling temp file reserves the final name for atomic publication. */
     {
@@ -4127,21 +4272,31 @@ int download_to_a_file(const struct result_line *lines, size_t count, int finish
             restore_term_sigs(&old_tmask);
             goto done;
         }
+        private_created = 1;
+        register_active_temp_dir(ACTIVE_DIR_MAIL, temp_origin, private_leaf);
+        if (fstatat(temp_origin, private_leaf, &private_identity, AT_SYMLINK_NOFOLLOW) == 0)
+            private_identity_valid = 1;
         private_fd = openat(temp_origin, private_leaf, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-        if (private_fd < 0 || fstat(private_fd, &private_identity) != 0) {
+        if (private_fd < 0 || fstat(private_fd, &opened_identity) != 0) {
+            restore_term_sigs(&old_tmask);
+            goto done;
+        }
+        if (private_identity_valid && (opened_identity.st_dev != private_identity.st_dev
+            || opened_identity.st_ino != private_identity.st_ino)) {
             restore_term_sigs(&old_tmask);
             goto done;
         }
         /* Never run curl in a directory swapped into the shared parent. */
-        if (private_identity.st_uid != geteuid()
-            || (private_identity.st_mode & 0777) != 0700) {
+        if (opened_identity.st_uid != geteuid()
+            || (opened_identity.st_mode & 0777) != 0700) {
             restore_term_sigs(&old_tmask);
             goto done;
         }
+        private_identity = opened_identity;
+        private_identity_valid = 1;
         private_valid = 1;
         /* Steps run serially in this process; the mail directory slot is idle.
            The signal handler removes this directory and its partial body. */
-        register_active_temp_dir(ACTIVE_DIR_MAIL, temp_origin, private_leaf);
         restore_term_sigs(&old_tmask);
     }
     argv[0] = "curl";
@@ -4164,7 +4319,8 @@ int download_to_a_file(const struct result_line *lines, size_t count, int finish
     argv[17] = NULL;
     started = run_tool_at(private_fd, argv, &http_status, &code, stall, "body");
     if (started != 0 || code != 0 || http_status.failed || http_status.length != 3
-        || http_status.data == NULL || memcmp(http_status.data, "200", 3) != 0) {
+        || http_status.data == NULL || (memcmp(http_status.data, "200", 3) != 0
+        && memcmp(http_status.data, "204", 3) != 0)) {
         result = started == -2 ? 2 : 1;
         goto done;
     }
@@ -4175,7 +4331,7 @@ int download_to_a_file(const struct result_line *lines, size_t count, int finish
         goto done;
     }
     if (fchmod(fd, t.mode) != 0 || fsync(fd) != 0) goto done;
-    close(fd); fd = -1;
+    { int close_result = close(fd); fd = -1; if (close_result != 0) goto done; }
     if (renameat(private_fd, "body", temp_origin, strrchr(temp, '/') + 1) != 0)
         goto done;
     temp_identity = downloaded;
@@ -4190,11 +4346,14 @@ done:
         sigset_t old_tmask;
         block_term_sigs(&old_tmask);
         if (private_fd >= 0) (void)unlinkat(private_fd, "body", 0);
-        if (private_valid) {
+        if (private_valid || (private_created && started == -1)) {
             struct stat current;
             if (fstatat(temp_origin, private_leaf, &current, AT_SYMLINK_NOFOLLOW) == 0
-                && current.st_dev == private_identity.st_dev
-                && current.st_ino == private_identity.st_ino)
+                && current.st_uid == geteuid() && S_ISDIR(current.st_mode)
+                && (private_identity_valid
+                    ? (current.st_dev == private_identity.st_dev
+                       && current.st_ino == private_identity.st_ino)
+                    : ((current.st_mode & 0777) == 0700)))
                 (void)unlinkat(temp_origin, private_leaf, AT_REMOVEDIR);
         }
         clear_active_temp_dir(ACTIVE_DIR_MAIL);
@@ -4394,46 +4553,132 @@ static void free_path_seen(struct path_seen *seen, size_t count) {
     free(seen);
 }
 
-static int path_seen_index(
-    const struct path_seen *seen, size_t count,
-    const char *name, size_t length
-) {
-    size_t index;
-    for (index = 0; index < count; index++) {
-        if (
-            seen[index].length == length
-            && memcmp(seen[index].name, name, length) == 0
-        )
-            return (int)index;
+struct path_index {
+    size_t *slots;
+    size_t capacity;
+    uint64_t key[2];
+};
+
+static uint64_t path_rot(uint64_t value, int bits) {
+    return (value << bits) | (value >> (64 - bits));
+}
+
+static void path_sip_round(uint64_t *a, uint64_t *b, uint64_t *c, uint64_t *d) {
+    *a += *b; *b = path_rot(*b, 13); *b ^= *a; *a = path_rot(*a, 32);
+    *c += *d; *d = path_rot(*d, 16); *d ^= *c;
+    *a += *d; *d = path_rot(*d, 21); *d ^= *a;
+    *c += *b; *b = path_rot(*b, 17); *b ^= *c; *c = path_rot(*c, 32);
+}
+
+static uint64_t path_hash(const struct path_index *table, const char *name, size_t length) {
+    uint64_t a = table->key[0] ^ UINT64_C(0x736f6d6570736575);
+    uint64_t b = table->key[1] ^ UINT64_C(0x646f72616e646f6d);
+    uint64_t c = table->key[0] ^ UINT64_C(0x6c7967656e657261);
+    uint64_t d = table->key[1] ^ UINT64_C(0x7465646279746573);
+    size_t at = 0;
+    uint64_t tail = (uint64_t)length << 56;
+    while (length - at >= 8) {
+        uint64_t word = 0;
+        int i;
+        for (i = 0; i < 8; i++) word |= (uint64_t)(unsigned char)name[at + i] << (8 * i);
+        d ^= word;
+        path_sip_round(&a, &b, &c, &d); path_sip_round(&a, &b, &c, &d);
+        a ^= word;
+        at += 8;
     }
-    return -1;
+    for (size_t i = 0; at + i < length; i++)
+        tail |= (uint64_t)(unsigned char)name[at + i] << (8 * i);
+    d ^= tail;
+    path_sip_round(&a, &b, &c, &d); path_sip_round(&a, &b, &c, &d);
+    a ^= tail; c ^= 0xff;
+    path_sip_round(&a, &b, &c, &d); path_sip_round(&a, &b, &c, &d);
+    path_sip_round(&a, &b, &c, &d); path_sip_round(&a, &b, &c, &d);
+    return a ^ b ^ c ^ d;
+}
+
+static int path_index_grow(struct path_index *table, const struct path_seen *seen,
+                           size_t count) {
+    size_t capacity = table->capacity ? table->capacity : 8;
+    size_t *slots;
+    do {
+        if (capacity > SIZE_MAX / 2 || capacity > SIZE_MAX / (2 * sizeof *slots))
+            return -1;
+        capacity *= 2;
+    } while (count + 1 >= capacity / 2);
+    slots = calloc(capacity, sizeof *slots);
+    if (slots == NULL) return -1;
+    for (size_t i = 0; i < count; i++) {
+        size_t slot = path_hash(table, seen[i].name, seen[i].length) & (capacity - 1);
+        while (slots[slot]) slot = (slot + 1) & (capacity - 1);
+        slots[slot] = i + 1;
+    }
+    free(table->slots);
+    table->slots = slots;
+    table->capacity = capacity;
+    return 0;
+}
+
+static size_t path_index_slot(const struct path_index *table,
+                              const struct path_seen *seen, const char *name, size_t length) {
+    size_t slot = path_hash(table, name, length) & (table->capacity - 1);
+    while (table->slots[slot]) {
+        const struct path_seen *row = &seen[table->slots[slot] - 1];
+        if (row->length == length && memcmp(row->name, name, length) == 0) break;
+        slot = (slot + 1) & (table->capacity - 1);
+    }
+    return slot;
+}
+
+static int path_index_key(struct path_index *table) {
+    unsigned char *bytes = (unsigned char *)table->key;
+    size_t got = 0;
+    while (got < sizeof table->key) {
+        ssize_t n = getrandom(bytes + got, sizeof table->key - got, 0);
+        if (n > 0) got += (size_t)n;
+        else if (n < 0 && errno == EINTR) continue;
+        else break;
+    }
+    if (got < sizeof table->key) {
+        int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
+        if (fd >= 0) {
+            while (got < sizeof table->key) {
+                ssize_t n = read(fd, bytes + got, sizeof table->key - got);
+                if (n > 0) got += (size_t)n;
+                else if (n < 0 && errno == EINTR) continue;
+                else break;
+            }
+            close(fd);
+        }
+    }
+    return got == sizeof table->key ? 0 : -1;
 }
 
 static void drop_unseen_files(struct path_seen *seen, size_t *count) {
-    size_t index = 0;
-    while (index < *count) {
-        if (!seen[index].seen) {
-            size_t after = *count - index - 1;
-            free(seen[index].name);
-            if (after > 0)
-                memmove(
-                    seen + index, seen + index + 1, after * sizeof *seen
-                );
-            *count -= 1;
-            continue;
+    size_t write = 0;
+    for (size_t read = 0; read < *count; read++) {
+        if (!seen[read].seen) free(seen[read].name);
+        else {
+            if (write != read) seen[write] = seen[read];
+            write++;
         }
-        index++;
     }
+    *count = write;
 }
 
 static int note_ready_file(
     struct path_seen **seen, size_t *count,
+    struct path_index *table,
     const char *name, size_t length, const struct stat *info,
     int baseline_pass, int *ready
 ) {
-    int index = path_seen_index(*seen, *count, name, length);
+    size_t slot;
+    int index;
     struct path_seen *row;
     char *copy;
+    if ((*count + 1) * 2 >= table->capacity
+        && path_index_grow(table, *seen, *count) != 0) return -1;
+    slot = path_index_slot(table, *seen, name, length);
+    index = table->slots[slot] ? (int)table->slots[slot] - 1 : -1;
     if (index >= 0) {
         row = &(*seen)[index];
         row->seen = 1;
@@ -4487,6 +4732,7 @@ static int note_ready_file(
     row->baseline = baseline_pass ? 1 : 0;
     row->seen = 1;
     row->just = 0;
+    table->slots[slot] = *count + 1;
     *count += 1;
     return 0;
 }
@@ -4496,8 +4742,18 @@ static int scan_ready_dir(
     struct path_seen **seen, size_t *count,
     int baseline_pass, int *ready
 ) {
+    struct path_index table = {0};
+    int scan_error = 0;
     size_t index;
     size_t folder_length = strlen(folder);
+    if (path_index_key(&table) != 0) return -1;
+    while ((*count + 1) * 2 >= table.capacity) {
+        if (path_index_grow(&table, *seen, *count) != 0) return -1;
+    }
+    for (index = 0; index < *count; index++) {
+        size_t slot = path_index_slot(&table, *seen, (*seen)[index].name, (*seen)[index].length);
+        table.slots[slot] = index + 1;
+    }
     if (!baseline_pass) {
         for (index = 0; index < *count; index++) {
             (*seen)[index].seen = 0;
@@ -4513,7 +4769,7 @@ static int scan_ready_dir(
         entry = readdir(dir);
         if (entry == NULL) {
             if (errno != 0)
-                return -1;
+                { scan_error = 1; break; }
             break;
         }
         name = entry->d_name;
@@ -4523,8 +4779,7 @@ static int scan_ready_dir(
         )
             continue;
         full = join_folder(folder, folder_length, name);
-        if (full == NULL)
-            return -1;
+        if (full == NULL) { scan_error = 1; break; }
         if (lstat(full, &info) != 0 || !S_ISREG(info.st_mode)) {
             free(full);
             continue;
@@ -4532,12 +4787,14 @@ static int scan_ready_dir(
         free(full);
         if (
             note_ready_file(
-                seen, count, name, strlen(name), &info,
+                seen, count, &table, name, strlen(name), &info,
                 baseline_pass, ready
             ) != 0
         )
-            return -1;
+            { scan_error = 1; break; }
     }
+    free(table.slots);
+    if (scan_error) return -1;
     if (!baseline_pass)
         drop_unseen_files(*seen, count);
     return 0;
@@ -4870,7 +5127,12 @@ int send_mail(const struct result_line *lines, size_t count) {
         close(config_fd);
         goto encrypt_fail;
     }
-    close(config_fd);
+    {
+        int close_result = close(config_fd);
+        config_fd = -1;
+        if (close_result != 0)
+            goto encrypt_fail;
+    }
     buf_init(&message);
     if (buf_str(&message, "From: ") != 0
         || buf_add(&message, sender, sender_length) != 0
@@ -4892,7 +5154,12 @@ int send_mail(const struct result_line *lines, size_t count) {
         close(message_fd);
         goto encrypt_fail;
     }
-    close(message_fd);
+    {
+        int close_result = close(message_fd);
+        message_fd = -1;
+        if (close_result != 0)
+            goto encrypt_fail;
+    }
     buf_init(&url);
     if (lines[0].length >= 7 && memcmp(lines[0].text, "smtp://", 7) == 0) {
         if (buf_add(&url, lines[0].text, lines[0].length) != 0)

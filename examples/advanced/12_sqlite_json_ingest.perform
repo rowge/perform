@@ -1,0 +1,28 @@
+# Read JSON Lines, require a string name, insert each record, then query one back.
+read JSON as records
+  lines
+  "in.jsonl"
+repeat
+  records
+  get one field as name
+    from this item
+    "name"
+    type string
+  get one field as code
+    from this item
+    "code"
+    type string
+  save a row as inserted
+    "app.db"
+    "items"
+    "name"
+    name
+    "code"
+    code
+find a row as found
+  "app.db"
+  "items"
+  "code"
+  "c2"
+hand back a result
+  found

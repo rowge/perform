@@ -1,0 +1,11 @@
+# Pack a folder, unpack it to a new folder, and list the restored folder.
+zip and unzip
+  zip
+  "payload"
+  "payload.tgz"
+zip and unzip
+  unzip
+  "restored"
+  "payload.tgz"
+list a directory
+  "restored"

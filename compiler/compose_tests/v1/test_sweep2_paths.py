@@ -48,6 +48,7 @@ int mkdir(const char *p, mode_t m) {
 }
 int mkdirat(int d,const char *p,mode_t m) {
   static int (*real)(int,const char*,mode_t); if(!real) real=dlsym(RTLD_NEXT,"mkdirat"); int r=real(d,p,m);
+  if(!fired && r==0 && !strncmp(p,".perform-dir-",13) && !strcmp(mode(),"copy_dir")) {mark();syscall(SYS_symlinkat,"outside",d,"dst");}
   if(!fired && r==0 && !strcmp(p,"dst") && !strcmp(mode(),"copy_dir")) {mark();syscall(SYS_renameat,d,p,AT_FDCWD,"held");syscall(SYS_symlinkat,"outside",d,p);}
   return r;
 }

@@ -1,0 +1,15 @@
+# Repeat over the lines of items.txt. Keep lines containing "ok" and prefix them.
+read a file as rows
+  "items.txt"
+repeat
+  rows
+  choose
+    search text
+      from this item
+      "ok"
+    ---
+    hand back a result
+      "kept:"
+      this item
+    ---
+    nothing

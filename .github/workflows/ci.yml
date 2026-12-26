@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang python3 gcc tar sqlite3 curl
+      - name: Check specification
+        run: python3 compiler/spec_check.py
+      - name: Check CP3 cases
+        run: python3 compiler/cp3_check.py
+      - name: Run v1.1 regression tests
+        run: python3 -m unittest discover -s compiler/compose_tests/v1 -p 'test_v11_*.py'
+      - name: Run path race tests
+        run: |
+          python3 -m unittest discover -s compiler/compose_tests/v1 -p 'test_sweep2_paths.py'
+          python3 -m unittest discover -s compiler/compose_tests/v1 -p 'test_paths_toctou.py'
+          python3 -m unittest discover -s compiler/compose_tests/v1 -p 'test_sweep3_s4.py'

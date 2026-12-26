@@ -1,0 +1,13 @@
+# Read JSON, require a string field, and write the document atomically.
+read JSON as doc
+  "in.json"
+get one field as name
+  from doc
+  "name"
+  type string
+write JSON
+  from doc
+  "out.json"
+  mode "0600"
+hand back a result
+  name

@@ -1,0 +1,13 @@
+# First program argument and the argument count.
+program arguments as args
+count as argc
+  from args
+keep lines as first_arg
+  from args
+  first
+  1
+hand back a result
+  "count="
+  argc
+  "first="
+  first_arg

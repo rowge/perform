@@ -1,0 +1,16 @@
+# Write three independent files concurrently, then read them back in name order.
+do several at once
+  3
+  repeat
+    "a.txt"
+    "b.txt"
+    "c.txt"
+    write a file
+      this item
+      this item
+read a file
+  "a.txt"
+read a file
+  "b.txt"
+read a file
+  "c.txt"

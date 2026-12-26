@@ -517,14 +517,42 @@ int command_status_holds(
 static int line_contains(
     const char *line, size_t line_length, const char *needle, size_t needle_length
 ) {
+    if (needle_length == 0)
+        return 1;
     if (needle_length > line_length)
         return 0;
-    size_t last = line_length - needle_length;
-    for (size_t start = 0; start <= last; start++) {
-        if (memcmp(line + start, needle, needle_length) == 0)
-            return 1;
+    size_t small_prefix[256];
+    size_t *prefix = small_prefix;
+    if (needle_length > sizeof small_prefix / sizeof *small_prefix) {
+        if (needle_length > (size_t)-1 / sizeof *prefix)
+            abort();
+        prefix = malloc(needle_length * sizeof *prefix);
+        if (prefix == NULL)
+            abort();
     }
-    return 0;
+    prefix[0] = 0;
+    for (size_t index = 1, matched = 0; index < needle_length; index++) {
+        while (matched && needle[index] != needle[matched])
+            matched = prefix[matched - 1];
+        if (needle[index] == needle[matched])
+            matched++;
+        prefix[index] = matched;
+    }
+    size_t matched = 0;
+    int found = 0;
+    for (size_t index = 0; index < line_length; index++) {
+        while (matched && line[index] != needle[matched])
+            matched = prefix[matched - 1];
+        if (line[index] == needle[matched])
+            matched++;
+        if (matched == needle_length) {
+            found = 1;
+            break;
+        }
+    }
+    if (prefix != small_prefix)
+        free(prefix);
+    return found;
 }
 
 /* Piece 432. The last word is split on spaces. No word is empty. */
@@ -1430,6 +1458,24 @@ static size_t find_block(
     return (size_t)-1;
 }
 
+static size_t find_block_linear(
+    const char *file, size_t file_length, size_t start,
+    const char *block, size_t block_length, const size_t *prefix
+) {
+    if (block_length == 0 || start > file_length || block_length > file_length - start)
+        return (size_t)-1;
+    size_t matched = 0;
+    for (size_t index = start; index < file_length; index++) {
+        while (matched && file[index] != block[matched])
+            matched = prefix[matched - 1];
+        if (file[index] == block[matched])
+            matched++;
+        if (matched == block_length)
+            return index + 1 - block_length;
+    }
+    return (size_t)-1;
+}
+
 static void reject_replace(void) {
     static const char prefix[] = "replace text could not write the file ";
     const char *path = kept_path == NULL ? "" : kept_path;
@@ -1492,13 +1538,33 @@ static int replace_bytes(
     const char *file, size_t file_length, char **out, size_t *length
 ) {
     char *block = NULL, *replacement = NULL;
+    size_t *prefix = NULL;
     size_t block_length = 0, replacement_length = 0;
     size_t pos = 0, capacity = 0;
     int failed = join_lines(lines, old_count, &block, &block_length) != 0
         || !block_length
         || join_lines(lines + old_count, count - old_count, &replacement, &replacement_length) != 0;
+    if (!failed) {
+        if (block_length > (size_t)-1 / sizeof *prefix)
+            failed = 1;
+        else {
+            prefix = malloc(block_length * sizeof *prefix);
+            if (prefix == NULL)
+                failed = 1;
+        }
+    }
+    if (!failed) {
+        prefix[0] = 0;
+        for (size_t index = 1, matched = 0; index < block_length; index++) {
+            while (matched && block[index] != block[matched])
+                matched = prefix[matched - 1];
+            if (block[index] == block[matched])
+                matched++;
+            prefix[index] = matched;
+        }
+    }
     while (!failed && pos < file_length) {
-        size_t found = find_block(file, file_length, pos, block, block_length);
+        size_t found = find_block_linear(file, file_length, pos, block, block_length, prefix);
         if (found == (size_t)-1) {
             failed = append_out(out, length, &capacity, file + pos, file_length - pos);
             break;
@@ -1511,6 +1577,7 @@ static int replace_bytes(
     }
     free(block);
     free(replacement);
+    free(prefix);
     return failed;
 }
 

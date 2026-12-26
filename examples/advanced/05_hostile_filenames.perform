@@ -1,0 +1,13 @@
+# Copy every program argument as a filename. No shell parses spaces, -rf, quotes, * or ?.
+program arguments as names
+repeat
+  names
+  join path as dest
+    "copies"
+    this item
+  move, copy, or delete
+    copy
+    this item
+    dest
+  hand back a result
+    this item

@@ -1,0 +1,8 @@
+# Write in.json to out.json only if it is valid JSON. Invalid input exits 1
+# and leaves an existing out.json byte-identical.
+read a file as contents
+  "in.json"
+write JSON
+  from contents
+  "out.json"
+  mode "0600"

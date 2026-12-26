@@ -79,7 +79,8 @@ static void remove_empty_dir_if_same(int parent, const char *name, const struct 
         unlinkat(parent, name, AT_REMOVEDIR);
 }
 
-static int remove_tree_at(int parent, const char *name, const struct stat *expected) {
+static int remove_tree_at(int parent, const char *name, const struct stat *expected,
+                          int copied, int *removed_any) {
     struct stat info;
     DIR *dir;
     int fd;
@@ -91,7 +92,9 @@ static int remove_tree_at(int parent, const char *name, const struct stat *expec
     if (!S_ISDIR(info.st_mode)) {
         if (fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW) != 0
             || !same_entry(&info, expected)) { errno = ESTALE; return -1; }
-        return unlinkat(parent, name, 0);
+        int result = unlinkat(parent, name, 0);
+        if (result == 0 && removed_any != NULL) *removed_any = 1;
+        return result;
     }
     fd = openat(parent, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
     if (fd < 0)
@@ -99,6 +102,10 @@ static int remove_tree_at(int parent, const char *name, const struct stat *expec
     if (fstat(fd, &info) != 0 || !same_entry(&info, expected)) {
         close(fd);
         errno = ESTALE;
+        return -1;
+    }
+    if (copied && fchmod(fd, info.st_mode | S_IWUSR | S_IXUSR) != 0) {
+        close(fd);
         return -1;
     }
     dir = fdopendir(fd);
@@ -114,7 +121,9 @@ static int remove_tree_at(int parent, const char *name, const struct stat *expec
         entry = readdir(dir);
         if (entry == NULL) {
             if (errno != 0) {
+                int saved_errno = errno;
                 closedir(dir);
+                errno = saved_errno;
                 return -1;
             }
             break;
@@ -125,12 +134,16 @@ static int remove_tree_at(int parent, const char *name, const struct stat *expec
             closedir(dir); errno = ESTALE; return -1;
         }
         if (fstatat(dirfd(dir), entry->d_name, &child, AT_SYMLINK_NOFOLLOW) != 0) {
+            int saved_errno = errno;
             closedir(dir);
+            errno = saved_errno;
             return -1;
         }
-        failed = remove_tree_at(dirfd(dir), entry->d_name, &child);
+        failed = remove_tree_at(dirfd(dir), entry->d_name, &child, copied, removed_any);
         if (failed != 0) {
+            int saved_errno = errno;
             closedir(dir);
+            errno = saved_errno;
             return -1;
         }
     }
@@ -142,14 +155,16 @@ static int remove_tree_at(int parent, const char *name, const struct stat *expec
     }
     if (fstatat(parent, name, &info, AT_SYMLINK_NOFOLLOW) != 0
         || !same_entry(&info, expected)) { errno = ESTALE; return -1; }
-    return unlinkat(parent, name, AT_REMOVEDIR);
+    int result = unlinkat(parent, name, AT_REMOVEDIR);
+    if (result == 0 && removed_any != NULL) *removed_any = 1;
+    return result;
 }
 
 static int remove_tree(const char *path) {
     struct stat info;
     if (lstat(path, &info) != 0)
         return -1;
-    return remove_tree_at(AT_FDCWD, path, &info);
+    return remove_tree_at(AT_FDCWD, path, &info, 0, NULL);
 }
 
 static int copy_link(int parent, const char *name, int dest, const char *to, const struct stat *info) {
@@ -201,65 +216,55 @@ static int copy_link(int parent, const char *name, int dest, const char *to, con
 }
 
 static int copy_regular(int parent, const char *name, int dest, const char *to, const struct stat *info) {
-    int in;
-    int out;
+    int in = -1, out = -1, ok = -1, staged = 0;
     struct stat opened, created;
-    char buffer[8192];
+    char buffer[8192], temp[80];
     struct timespec times[2];
+    sigset_t old_mask;
     in = openat(parent, name, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
-    if (in < 0)
-        return -1;
+    if (in < 0) goto done;
     if (fstat(in, &opened) != 0 || !S_ISREG(opened.st_mode)
-        || !same_entry(&opened, info)) {
-        close(in);
-        errno = ESTALE;
-        return -1;
+        || !same_entry(&opened, info)) { errno = ESTALE; goto done; }
+    /* Keep creation and registration indivisible to termination signals. */
+    block_term_sigs(&old_mask);
+    for (int attempt = 0; attempt < 100; attempt++) {
+        snprintf(temp, sizeof temp, ".perform-copy-%ld-%d", (long)getpid(), attempt);
+        out = openat(dest, temp, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+        if (out >= 0 || errno != EEXIST) break;
     }
-    out = openat(dest, to, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
-    if (out < 0) {
-        close(in);
-        return -1;
+    if (out >= 0) {
+        staged = 1;
+        register_active_temp_file(ACTIVE_TEMP_COPY, dest, temp);
     }
-    if (fstat(out, &created) != 0) { close(in); close(out); return -1; }
+    restore_term_sigs(&old_mask);
+    if (out < 0) goto done;
+    if (fstat(out, &created) != 0) goto done;
     for (;;) {
         ssize_t got = read(in, buffer, sizeof buffer);
-        if (got < 0) {
-            if (errno == EINTR)
-                continue;
-            close(in);
-            close(out);
-            if (entry_unchanged(dest, to, &created, 1)) unlinkat(dest, to, 0);
-            return -1;
-        }
-        if (got == 0)
-            break;
-        if (write_all(out, buffer, (size_t)got) != 0) {
-            close(in);
-            close(out);
-            if (entry_unchanged(dest, to, &created, 1)) unlinkat(dest, to, 0);
-            return -1;
-        }
+        if (got < 0 && errno == EINTR) continue;
+        if (got < 0) goto done;
+        if (got == 0) break;
+        if (write_all(out, buffer, (size_t)got) != 0) goto done;
     }
-    if (fchmod(out, info->st_mode & 07777) != 0) {
-        close(in);
-        close(out);
-        if (entry_unchanged(dest, to, &created, 1)) unlinkat(dest, to, 0);
-        return -1;
-    }
+    if (fchmod(out, info->st_mode & 07777) != 0) goto done;
     times[0] = info->st_atim;
     times[1] = info->st_mtim;
-    if (futimens(out, times) != 0) {
-        close(in);
-        close(out);
-        if (entry_unchanged(dest, to, &created, 1)) unlinkat(dest, to, 0);
-        return -1;
+    if (futimens(out, times) != 0) goto done;
+    if (close(out) != 0) { out = -1; goto done; }
+    out = -1;
+    if (!entry_unchanged(dest, temp, &created, 1)) { errno = ESTALE; goto done; }
+    if (renameat2(dest, temp, dest, to, RENAME_NOREPLACE) != 0) goto done;
+    ok = 0;
+done:
+    if (in >= 0) close(in);
+    if (out >= 0) close(out);
+    if (staged) {
+        block_term_sigs(&old_mask);
+        clear_active_temp_file(ACTIVE_TEMP_COPY);
+        if (ok != 0) unlinkat(dest, temp, 0);
+        restore_term_sigs(&old_mask);
     }
-    close(in);
-    if (close(out) != 0) {
-        if (entry_unchanged(dest, to, &created, 1)) unlinkat(dest, to, 0);
-        return -1;
-    }
-    return 0;
+    return ok;
 }
 
 static int copy_path_at(int parent, const char *name, int dest, const char *to);
@@ -342,100 +347,70 @@ static int directory_is_descendant(int dest, const struct stat *source) {
 }
 
 static int copy_directory(int parent, const char *name, int dest, const char *to, const struct stat *info) {
-    DIR *dir;
-    struct stat opened, created, placeholder;
+    DIR *dir = NULL;
+    struct stat opened, created;
     char temp[80];
-    int fd, target;
+    int fd, target = -1, made = 0, registered = 0, created_valid = 0, ok = -1;
+    sigset_t old_mask;
     if ((dest == AT_FDCWD && is_same_or_descendant(to, info))
         || (dest != AT_FDCWD && directory_is_descendant(dest, info))) {
         errno = EINVAL;
         return -1;
     }
     fd = openat(parent, name, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-    if (fd < 0)
-        return -1;
+    if (fd < 0) return -1;
     if (fstat(fd, &opened) != 0 || !same_entry(&opened, info)) {
-        close(fd);
-        errno = ESTALE;
-        return -1;
+        close(fd); errno = ESTALE; return -1;
     }
     dir = fdopendir(fd);
-    if (dir == NULL) {
-        close(fd);
-        return -1;
+    if (dir == NULL) { close(fd); return -1; }
+    if (fstatat(dest, to, &created, AT_SYMLINK_NOFOLLOW) == 0) {
+        errno = EEXIST; goto done;
     }
-    /* Reserve the public name, but populate a private directory. */
-    if (mkdirat(dest, to, 0700) != 0) {
-        closedir(dir);
-        return -1;
-    }
-    if (fstatat(dest, to, &placeholder, AT_SYMLINK_NOFOLLOW) != 0
-        || !S_ISDIR(placeholder.st_mode)) { closedir(dir); return -1; }
-    /* Open the reserved name once so a swap of it is detected before staging. */
-    {
-        int reserved = openat(dest, to, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-        struct stat seen;
-        if (reserved < 0 || fstat(reserved, &seen) != 0 || !same_entry(&seen, &placeholder)) {
-            if (reserved >= 0) close(reserved);
-            closedir(dir);
-            remove_empty_dir_if_same(dest, to, &placeholder);
-            errno = ESTALE;
-            return -1;
-        }
-        close(reserved);
-    }
-    int made = 0;
+    if (errno != ENOENT) goto done;
+    block_term_sigs(&old_mask);
     for (int attempt = 0; attempt < 100; attempt++) {
         snprintf(temp, sizeof temp, ".perform-dir-%ld-%d", (long)getpid(), attempt);
         if (mkdirat(dest, temp, 0700) == 0) { made = 1; break; }
         if (errno != EEXIST) break;
     }
-    if (!made) { closedir(dir); remove_empty_dir_if_same(dest, to, &placeholder); return -1; }
+    if (made && !active_temp_dirs[ACTIVE_DIR_COPY].active) {
+        register_active_temp_dir(ACTIVE_DIR_COPY, dest, temp);
+        registered = 1;
+    }
+    restore_term_sigs(&old_mask);
+    if (!made) goto done;
+    if (fstatat(dest, temp, &created, AT_SYMLINK_NOFOLLOW) != 0) goto done;
+    created_valid = 1;
     target = openat(dest, temp, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
-    if (target < 0) { closedir(dir); unlinkat(dest, temp, AT_REMOVEDIR); remove_empty_dir_if_same(dest, to, &placeholder); return -1; }
-    if (fstat(target, &created) != 0) { close(target); closedir(dir); unlinkat(dest, temp, AT_REMOVEDIR); remove_empty_dir_if_same(dest, to, &placeholder); return -1; }
+    if (target < 0 || fstat(target, &opened) != 0
+        || !same_entry(&opened, &created)) { errno = ESTALE; goto done; }
     for (;;) {
         struct dirent *entry;
-        int failed;
         errno = 0;
         entry = readdir(dir);
-        if (entry == NULL) {
-            if (errno != 0) {
-                close(target);
-                closedir(dir);
-                remove_tree_at(dest, temp, &created);
-                remove_empty_dir_if_same(dest, to, &placeholder);
-                return -1;
-            }
-            break;
+        if (entry == NULL) { if (errno != 0) goto done; break; }
+        if (name_is_dot(entry->d_name)) continue;
+        if (copy_path_at(dirfd(dir), entry->d_name, target, entry->d_name) != 0) goto done;
+    }
+    if (fchmod(target, info->st_mode & 07777) != 0) goto done;
+    if (close(target) != 0) { target = -1; goto done; }
+    target = -1;
+    if (renameat2(dest, temp, dest, to, RENAME_NOREPLACE) != 0) goto done;
+    ok = 0;
+done:
+    if (target >= 0) close(target);
+    if (dir != NULL) closedir(dir);
+    if (made) {
+        block_term_sigs(&old_mask);
+        if (registered) clear_active_temp_dir(ACTIVE_DIR_COPY);
+        if (ok != 0) {
+            if (created_valid) remove_tree_at(dest, temp, &created, 1, NULL);
+            else unlinkat(dest, temp, AT_REMOVEDIR);
         }
-        if (name_is_dot(entry->d_name))
-            continue;
-        failed = copy_path_at(dirfd(dir), entry->d_name, target, entry->d_name);
-        if (failed != 0) {
-            close(target);
-            closedir(dir);
-            remove_tree_at(dest, temp, &created);
-            remove_empty_dir_if_same(dest, to, &placeholder);
-            return -1;
-        }
+        restore_term_sigs(&old_mask);
     }
-    closedir(dir);
-    if (fchmod(target, info->st_mode & 07777) != 0) {
-        close(target);
-        remove_tree_at(dest, temp, &created);
-        remove_empty_dir_if_same(dest, to, &placeholder);
-        return -1;
-    }
-    close(target);
-    if (!entry_unchanged(dest, to, &placeholder, 1)
-        || unlinkat(dest, to, AT_REMOVEDIR) != 0
-        || renameat2(dest, temp, dest, to, RENAME_NOREPLACE) != 0) {
-        remove_tree_at(dest, temp, &created);
-        remove_empty_dir_if_same(dest, to, &placeholder);
-        return -1;
-    }
-    return 0;
+    return ok;
 }
 
 static int copy_path_at(int parent, const char *name, int dest, const char *to) {
@@ -452,7 +427,8 @@ static int copy_path_at(int parent, const char *name, int dest, const char *to) 
 }
 
 static int move_path(int source, const char *from, int dest, const char *to) {
-    struct stat original, current;
+    struct stat original, current, copied;
+    int removed_any = 0;
     if (fstatat(source, from, &original, AT_SYMLINK_NOFOLLOW) != 0) return -1;
     if (!entry_unchanged(source, from, &original, 1)) return -1;
     if (renameat2(source, from, dest, to, RENAME_NOREPLACE) == 0)
@@ -466,9 +442,17 @@ static int move_path(int source, const char *from, int dest, const char *to) {
         return -1;
     if (copy_path_at(source, from, dest, to) != 0)
         return -1;
-    if (fstatat(source, from, &current, AT_SYMLINK_NOFOLLOW) != 0 || !same_entry(&original, &current)
-        || remove_tree_at(source, from, &original) != 0)
+    if (fstatat(dest, to, &copied, AT_SYMLINK_NOFOLLOW) != 0)
         return -1;
+    if (fstatat(source, from, &current, AT_SYMLINK_NOFOLLOW) != 0 || !same_entry(&original, &current)
+        || remove_tree_at(source, from, &original, 0, &removed_any) != 0) {
+        int saved_errno = errno;
+        if (!removed_any && fstatat(dest, to, &current, AT_SYMLINK_NOFOLLOW) == 0
+            && same_entry(&current, &copied))
+            remove_tree_at(dest, to, &copied, 1, NULL);
+        errno = saved_errno;
+        return -1;
+    }
     return 0;
 }
 
@@ -477,17 +461,24 @@ static int copy_replace_regular(int source, const char *from, int dest, const ch
                                 const struct stat *expected, const struct stat *old, int existed) {
     char temp[80];
     char buffer[8192];
-    int in = -1, out = -1, ok = -1, created = 0;
+    int in = -1, out = -1, ok = -1, created = 0, registered = 0;
     struct stat opened, staged;
+    sigset_t old_mask;
     in = openat(source, from, O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW);
     if (in < 0) goto done;
     if (fstat(in, &opened) != 0 || !S_ISREG(opened.st_mode)
         || !same_entry(&opened, expected)) { errno = ESTALE; goto done; }
+    block_term_sigs(&old_mask);
     for (int attempt = 0; attempt < 100; attempt++) {
         snprintf(temp, sizeof temp, ".perform-copy-%ld-%d", (long)getpid(), attempt);
         out = openat(dest, temp, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
         if (out >= 0 || errno != EEXIST) break;
     }
+    if (out >= 0) {
+        register_active_temp_file(ACTIVE_TEMP_COPY, dest, temp);
+        registered = 1;
+    }
+    restore_term_sigs(&old_mask);
     if (out < 0) goto done;
     if (fstat(out, &staged) != 0) goto done;
     created = 1;
@@ -504,12 +495,24 @@ static int copy_replace_regular(int source, const char *from, int dest, const ch
     /* A directory cannot be replaced by a regular file on POSIX. */
     if (!entry_unchanged(dest, temp, &staged, 1)
         || !entry_unchanged(dest, to, old, existed)) { errno = ESTALE; goto done; }
-    if (renameat(dest, temp, dest, to) != 0) goto done;
+    block_term_sigs(&old_mask);
+    if (renameat(dest, temp, dest, to) != 0) {
+        restore_term_sigs(&old_mask);
+        goto done;
+    }
+    clear_active_temp_file(ACTIVE_TEMP_COPY);
+    registered = 0;
+    restore_term_sigs(&old_mask);
     ok = 0;
 done:
     if (in >= 0) close(in);
     if (out >= 0) close(out);
-    if (ok != 0 && created && entry_unchanged(dest, temp, &staged, 1)) unlinkat(dest, temp, 0);
+    if (registered) {
+        block_term_sigs(&old_mask);
+        clear_active_temp_file(ACTIVE_TEMP_COPY);
+        if (ok != 0 && created && entry_unchanged(dest, temp, &staged, 1)) unlinkat(dest, temp, 0);
+        restore_term_sigs(&old_mask);
+    }
     return ok;
 }
 
@@ -536,7 +539,7 @@ void move_copy_or_delete(const struct result_line *lines, size_t count) {
             final_link_entry(from);
         if (from != NULL) source = path_parent(from, &from_name);
         if (source < 0 || fstatat(source, from_name, &info, AT_SYMLINK_NOFOLLOW) != 0
-            || remove_tree_at(source, from_name, &info) != 0) {
+            || remove_tree_at(source, from_name, &info, 0, NULL) != 0) {
             if (source >= 0) close(source);
             free(from_name);
             free(from);

@@ -1,0 +1,17 @@
+# A regex miss is an empty result. The false path fails instead of exiting 0.
+program arguments as args
+keep lines as word
+  from args
+  first
+  1
+choose
+  match a pattern
+    whole
+    "[a-z]+"
+    word
+  ---
+  hand back a result
+    "valid"
+  ---
+  fail with a short message
+    "word must be lowercase letters"

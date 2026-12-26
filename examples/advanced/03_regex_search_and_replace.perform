@@ -1,0 +1,33 @@
+# search keeps matching lines. Anchored whole checks one value.
+# replace text is literal, so replace the exact text that the regex matched.
+read a file as contents
+  "access.log"
+match a pattern as hits
+  search
+  "status=500"
+  contents
+  each line
+hand back a result
+  hits
+match a pattern as hit
+  search
+  "status=[0-9]+"
+  contents
+replace text as updated
+  from contents
+  hit
+  ---
+  "status=done"
+hand back a result
+  updated
+choose
+  match a pattern
+    whole
+    "^user=amy status=500$"
+    "user=amy status=500"
+  ---
+  hand back a result
+    "anchored match"
+  ---
+  fail with a short message
+    "anchored match failed"

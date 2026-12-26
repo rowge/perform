@@ -1,0 +1,19 @@
+# Pack payload into an archive outside it, unpack, and verify one file.
+zip and unzip
+  zip
+  "payload"
+  "outside/payload.tgz"
+zip and unzip
+  unzip
+  "restored"
+  "outside/payload.tgz"
+choose
+  same file contents
+    "payload/data.txt"
+    "restored/data.txt"
+  ---
+  hand back a result
+    "archive verified"
+  ---
+  fail with a short message
+    "archive mismatch"

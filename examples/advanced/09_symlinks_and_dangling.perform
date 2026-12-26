@@ -1,0 +1,5 @@
+# Copy a directory, keeping symlinks and dangling symlinks. An existing destination fails.
+move, copy, or delete
+  copy
+  "tree"
+  "tree-copy"

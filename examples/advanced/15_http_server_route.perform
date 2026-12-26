@@ -1,0 +1,12 @@
+# Listen on 127.0.0.1 at the port in argument 1. GET /health returns JSON.
+program arguments as args
+keep lines as port
+  from args
+  first
+  1
+listen for HTTP
+  port
+  GET
+  "/health"
+  hand back a result
+    "{\"ok\": true}"

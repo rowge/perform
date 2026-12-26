@@ -27,83 +27,95 @@ static void reject_table_write(void) {
 
 /* Return a borrowed span unless a quoted field needs decoding.
    In that case the caller frees *decoded after consuming the span. */
+static int table_next_cell(
+    const char *text, size_t length, size_t *cursor,
+    const char **cell, size_t *cell_length, char **decoded
+) {
+    size_t at = *cursor;
+    *decoded = NULL;
+    if (text == NULL || at > length)
+        return 0;
+    size_t start;
+    size_t end;
+    int escaped = 0;
+    if (at < length && text[at] == '"') {
+        at += 1;
+        start = at;
+        while (at < length) {
+            if (text[at] == '"' && at + 1 < length && text[at + 1] == '"') {
+                escaped = 1;
+                at += 2;
+                continue;
+            }
+            if (text[at] == '"' && (at + 1 == length || text[at + 1] == ','))
+                break;
+            at += 1;
+        }
+        end = at;
+        if (at < length && text[at] == '"')
+            at += 1;
+    } else {
+        start = at;
+        while (at < length && text[at] != ',')
+            at += 1;
+        end = at;
+    }
+    *cell = text + start;
+    *cell_length = end - start;
+    if (escaped) {
+        size_t used = 0;
+        char *buf = malloc(end - start);
+        if (buf == NULL)
+            reject_table_write();
+        for (size_t i = start; i < end; i++) {
+            buf[used++] = text[i];
+            if (text[i] == '"' && i + 1 < end && text[i + 1] == '"')
+                i++;
+        }
+        *cell = *decoded = buf;
+        *cell_length = used;
+    }
+    *cursor = at < length && text[at] == ',' ? at + 1 : length + 1;
+    return 1;
+}
+
 static int table_cell(
     const char *text, size_t length, size_t wanted,
     const char **cell, size_t *cell_length, char **decoded
 ) {
-    size_t at = 0;
-    size_t index = 0;
-    *decoded = NULL;
-    if (text == NULL)
-        return 0;
-    for (;;) {
-        size_t start;
-        size_t end;
-        int escaped = 0;
-        if (at < length && text[at] == '"') {
-            at += 1;
-            start = at;
-            while (at < length) {
-                if (text[at] == '"' && at + 1 < length && text[at + 1] == '"') {
-                    escaped = 1;
-                    at += 2;
-                    continue;
-                }
-                if (text[at] == '"' && (at + 1 == length || text[at + 1] == ','))
-                    break;
-                at += 1;
-            }
-            end = at;
-            if (at < length && text[at] == '"')
-                at += 1;
-        } else {
-            start = at;
-            while (at < length && text[at] != ',')
-                at += 1;
-            end = at;
-        }
-        if (index == wanted) {
-            *cell = text + start;
-            *cell_length = end - start;
-            if (escaped) {
-                size_t used = 0;
-                char *buf = malloc(end - start);
-                if (buf == NULL)
-                    reject_table_write();
-                for (size_t i = start; i < end; i++) {
-                    buf[used++] = text[i];
-                    if (text[i] == '"' && i + 1 < end && text[i + 1] == '"')
-                        i++;
-                }
-                *cell = *decoded = buf;
-                *cell_length = used;
-            }
+    size_t cursor = 0;
+    for (size_t index = 0; index <= wanted; index++) {
+        if (!table_next_cell(text, length, &cursor, cell, cell_length, decoded))
+            return 0;
+        if (index == wanted)
             return 1;
-        }
-        if (at >= length || text[at] != ',')
-            return 0;
-        at += 1;
-        index += 1;
-        if (at == length) {
-            if (index == wanted) {
-                *cell = text + at;
-                *cell_length = 0;
-                return 1;
-            }
-            return 0;
-        }
+        free(*decoded);
     }
+    return 0;
 }
 
 static char *kept_table_header;
 static size_t kept_table_header_len;
+static size_t kept_table_header_id;
+static size_t next_table_header_id;
+static size_t fresh_table_header_id(void) {
+    if (next_table_header_id == SIZE_MAX)
+        abort();
+    return ++next_table_header_id;
+}
 static char *staged_table_header;
 static size_t staged_table_header_len;
+static size_t staged_table_header_id;
+static size_t named_header_cache_id;
+static char *named_name_cache;
+static size_t named_name_cache_len;
+static size_t named_index_cache;
 
 static void drop_staged_table_header(void) {
     free(staged_table_header);
     staged_table_header = NULL;
     staged_table_header_len = 0;
+    staged_table_header_id = 0;
 }
 
 static void commit_staged_table_header(void) {
@@ -112,8 +124,10 @@ static void commit_staged_table_header(void) {
     free(kept_table_header);
     kept_table_header = staged_table_header;
     kept_table_header_len = staged_table_header_len;
+    kept_table_header_id = staged_table_header_id;
     staged_table_header = NULL;
     staged_table_header_len = 0;
+    staged_table_header_id = 0;
 }
 
 /* The column form: the cell of this row under this column name.
@@ -123,22 +137,42 @@ int read_table_named_cell(
     const char **cell, size_t *cell_len, char **decoded
 ) {
     size_t index = 0;
+    size_t cursor = 0;
     *decoded = NULL;
     *cell = "";
     *cell_len = 0;
     if (kept_table_header == NULL || row == NULL)
         return 0;
+    if (named_name_cache != NULL && named_header_cache_id == kept_table_header_id
+        && named_name_cache_len == name_len
+        && (name_len == 0 || memcmp(named_name_cache, name, name_len) == 0)) {
+        if (named_index_cache != SIZE_MAX
+            && !table_cell(row, row_len, named_index_cache, cell, cell_len, decoded)) {
+            *cell = "";
+            *cell_len = 0;
+        }
+        return 0;
+    }
+    free(named_name_cache);
+    named_name_cache = malloc(name_len + 1);
+    if (named_name_cache == NULL)
+        reject_table_write();
+    memcpy(named_name_cache, name, name_len);
+    named_header_cache_id = kept_table_header_id;
+    named_name_cache_len = name_len;
+    named_index_cache = SIZE_MAX;
     for (;;) {
         const char *head = NULL;
         size_t head_len = 0;
         char *key;
-        if (!table_cell(
-                kept_table_header, kept_table_header_len, index, &head, &head_len, &key
+        if (!table_next_cell(
+                kept_table_header, kept_table_header_len, &cursor, &head, &head_len, &key
             ))
             return 0;
         if (head_len == name_len
             && (name_len == 0 || memcmp(head, name, name_len) == 0)) {
             free(key);
+            named_index_cache = index;
             if (!table_cell(row, row_len, index, cell, cell_len, decoded)) {
                 *cell = "";
                 *cell_len = 0;
@@ -248,13 +282,14 @@ static int read_table_column(
         if (row_length > 0) {
             if (!saw_names) {
                 size_t index = 0;
+                size_t cursor = 0;
                 saw_names = 1;
                 for (;;) {
                     const char *cell = NULL;
                     size_t cell_length = 0;
                     char *key;
-                    if (!table_cell(
-                            data + start, row_length, index, &cell, &cell_length, &key
+                    if (!table_next_cell(
+                            data + start, row_length, &cursor, &cell, &cell_length, &key
                         ))
                         break;
                     if (cell_length == name_length
@@ -325,6 +360,7 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
     size_t row_slots = 0;
     char *pending_header = NULL;
     size_t pending_header_len = 0;
+    size_t pending_header_id = 0;
 
     if (finish == 3)
         return read_table_column(lines, count, finish);
@@ -378,6 +414,7 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
                 memcpy(pending_header, data + start, row_length);
                 pending_header[row_length] = '\0';
                 pending_header_len = row_length;
+                pending_header_id = fresh_table_header_id();
             } else if (count == 1 && finish != 2) {
                 if (write_all(1, data + start, row_length) != 0
                     || write_all(1, "\n", 1) != 0) {
@@ -433,6 +470,7 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
         free(kept_table_header);
         kept_table_header = pending_header;
         kept_table_header_len = pending_header_len;
+        kept_table_header_id = pending_header_id;
         free(rows);
         free(data);
         return 0;
@@ -444,10 +482,12 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
             drop_staged_table_header();
             staged_table_header = pending_header;
             staged_table_header_len = pending_header_len;
+            staged_table_header_id = pending_header_id;
         } else {
             free(kept_table_header);
             kept_table_header = pending_header;
             kept_table_header_len = pending_header_len;
+            kept_table_header_id = pending_header_id;
         }
         free(rows);
         free(data);
@@ -457,6 +497,7 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
         free(kept_table_header);
         kept_table_header = pending_header;
         kept_table_header_len = pending_header_len;
+        kept_table_header_id = pending_header_id;
         free(rows);
         free(data);
         hand_back_a_result(NULL, 0, 0);
@@ -500,6 +541,7 @@ int read_a_table(const struct result_line *lines, size_t count, int finish) {
         free(kept_table_header);
         kept_table_header = pending_header;
         kept_table_header_len = pending_header_len;
+        kept_table_header_id = pending_header_id;
         hand_back_a_result(prepared, prepared_count, 0);
         return 0;
     }

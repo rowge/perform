@@ -451,55 +451,115 @@ struct perform_linux_dirent64 {
     char d_name[];
 };
 
-static void rm_tree_at_sig_safe(int dirfd, int depth) {
+static void rm_tree_at_sig_safe(int dirfd) {
     char buf[4096];
-    int pass;
-    if (depth > 64)
+    struct stat root, child;
+    int fd;
+    if (fstat(dirfd, &root) != 0)
         return;
-    (void)fchmod(dirfd, 0700);
-    for (pass = 0; pass < 64; pass++) {
-        int removed_any = 0;
-        for (;;) {
-            long nread = syscall(SYS_getdents64, dirfd, buf, sizeof buf);
-            long pos;
-            if (nread < 0 && errno == EINTR)
-                continue;
-            if (nread <= 0)
-                break;
+    fd = openat(dirfd, ".", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (fd < 0)
+        return;
+    while (fchmod(fd, 0700) < 0 && errno == EINTR) {}
+    for (;;) {
+        long nread, pos;
+        int descended = 0;
+        do {
+            nread = syscall(SYS_getdents64, fd, buf, sizeof buf);
+        } while (nread < 0 && errno == EINTR);
+        if (nread > 0) {
             for (pos = 0; pos < nread; ) {
                 struct perform_linux_dirent64 *d =
                     (struct perform_linux_dirent64 *)(buf + pos);
-                int is_dir = 0;
+                int is_dir = d->d_type == DT_DIR;
                 pos += d->d_reclen;
                 if (d->d_name[0] == '.' && (d->d_name[1] == '\0'
                     || (d->d_name[1] == '.' && d->d_name[2] == '\0')))
                     continue;
-                if (d->d_type == DT_DIR) {
-                    is_dir = 1;
-                } else if (d->d_type == DT_UNKNOWN) {
+                if (d->d_type == DT_UNKNOWN) {
                     struct stat st;
-                    if (fstatat(dirfd, d->d_name, &st, AT_SYMLINK_NOFOLLOW) == 0
-                        && S_ISDIR(st.st_mode))
-                        is_dir = 1;
+                    int result;
+                    do {
+                        result = fstatat(fd, d->d_name, &st, AT_SYMLINK_NOFOLLOW);
+                    } while (result < 0 && errno == EINTR);
+                    is_dir = result == 0 && S_ISDIR(st.st_mode);
                 }
                 if (is_dir) {
-                    int subfd = openat(dirfd, d->d_name,
+                    int subfd;
+                    do {
+                        subfd = openat(fd, d->d_name,
                                        O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+                    } while (subfd < 0 && errno == EINTR);
                     if (subfd >= 0) {
-                        rm_tree_at_sig_safe(subfd, depth + 1);
+                        /* Resume after this entry when we return from the child. */
+                        if (lseek(fd, d->d_off, SEEK_SET) >= 0) {
+                            close(fd);
+                            fd = subfd;
+                            descended = 1;
+                            break;
+                        }
                         close(subfd);
                     }
-                    if (unlinkat(dirfd, d->d_name, AT_REMOVEDIR) == 0)
-                        removed_any = 1;
+                    while (unlinkat(fd, d->d_name, AT_REMOVEDIR) < 0
+                           && errno == EINTR) {}
                 } else {
-                    if (unlinkat(dirfd, d->d_name, 0) == 0)
-                        removed_any = 1;
+                    while (unlinkat(fd, d->d_name, 0) < 0 && errno == EINTR) {}
                 }
             }
+            if (descended) {
+                while (fchmod(fd, 0700) < 0 && errno == EINTR) {}
+                continue;
+            }
+            continue;
         }
-        if (!removed_any || lseek(dirfd, 0, SEEK_SET) != 0)
+        if (fstat(fd, &child) != 0
+            || (child.st_dev == root.st_dev && child.st_ino == root.st_ino))
             break;
+        {
+            int parent;
+            int found = 0;
+            do {
+                parent = openat(fd, "..", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            } while (parent < 0 && errno == EINTR);
+            if (parent < 0)
+                break;
+            for (;;) {
+                do {
+                    nread = syscall(SYS_getdents64, parent, buf, sizeof buf);
+                } while (nread < 0 && errno == EINTR);
+                if (nread <= 0)
+                    break;
+                for (pos = 0; pos < nread; ) {
+                    struct perform_linux_dirent64 *d =
+                        (struct perform_linux_dirent64 *)(buf + pos);
+                    struct stat st;
+                    int result;
+                    pos += d->d_reclen;
+                    if (d->d_name[0] == '.' && (d->d_name[1] == '\0'
+                        || (d->d_name[1] == '.' && d->d_name[2] == '\0')))
+                        continue;
+                    do {
+                        result = fstatat(parent, d->d_name, &st, AT_SYMLINK_NOFOLLOW);
+                    } while (result < 0 && errno == EINTR);
+                    if (result == 0 && st.st_dev == child.st_dev
+                        && st.st_ino == child.st_ino) {
+                        while (unlinkat(parent, d->d_name, AT_REMOVEDIR) < 0
+                               && errno == EINTR) {}
+                        /* The parent scan continues after this child even on failure. */
+                        found = lseek(parent, d->d_off, SEEK_SET) >= 0;
+                        break;
+                    }
+                }
+                if (found)
+                    break;
+            }
+            close(fd);
+            fd = parent;
+            if (!found)
+                break;
+        }
     }
+    close(fd);
 }
 
 static int parse_proc_stat_ppid_pgrp(
@@ -1027,7 +1087,7 @@ static void on_term_signal(int sig) {
             int subfd = openat(dfd, active_temp_dirs[ti].name,
                                O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
             if (subfd >= 0) {
-                rm_tree_at_sig_safe(subfd, 0);
+                rm_tree_at_sig_safe(subfd);
                 close(subfd);
             }
             (void)unlinkat(dfd, active_temp_dirs[ti].name, AT_REMOVEDIR);
@@ -2109,6 +2169,7 @@ int raise_privileges(const struct result_line *lines, size_t count) {
     pid_t pid = -1;
     int status = 0;
     pid_t waited = -1;
+    sigset_t term_mask, old_term_mask;
     size_t index;
     int code;
     kept_status[0] = '\0';
@@ -2146,20 +2207,32 @@ int raise_privileges(const struct result_line *lines, size_t count) {
         goto failed;
     if (pipe(err_pipe) != 0)
         goto failed;
+    prepare_running_command();
+    sigemptyset(&term_mask);
+    sigaddset(&term_mask, SIGTERM);
+    sigaddset(&term_mask, SIGINT);
+    sigaddset(&term_mask, SIGHUP);
+    sigaddset(&term_mask, SIGQUIT);
+    (void)sigprocmask(SIG_BLOCK, &term_mask, &old_term_mask);
     pid = fork();
-    if (pid < 0)
+    if (pid < 0) {
+        (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
         goto failed;
+    }
     if (pid == 0) {
+        (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
         if (dup2(out_pipe[1], 1) < 0 || dup2(err_pipe[1], 2) < 0)
             _exit(127);
-        close(out_pipe[0]);
-        close(out_pipe[1]);
-        close(err_pipe[0]);
-        close(err_pipe[1]);
+        if (out_pipe[0] != 1 && out_pipe[0] != 2) close(out_pipe[0]);
+        if (out_pipe[1] != 1 && out_pipe[1] != 2) close(out_pipe[1]);
+        if (err_pipe[0] != 1 && err_pipe[0] != 2) close(err_pipe[0]);
+        if (err_pipe[1] != 1 && err_pipe[1] != 2) close(err_pipe[1]);
         signal(SIGPIPE, SIG_DFL);
         execvp(argv[0], argv);
         _exit(127);
     }
+    active_cmd_pid = (sig_atomic_t)pid;
+    (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
     close(out_pipe[1]);
     out_pipe[1] = -1;
     close(err_pipe[1]);
@@ -2232,7 +2305,11 @@ int raise_privileges(const struct result_line *lines, size_t count) {
     } while (waited < 0 && errno == EINTR);
     if (waited < 0)
         goto failed;
+    (void)sigprocmask(SIG_BLOCK, &term_mask, &old_term_mask);
+    if (active_cmd_pid == (sig_atomic_t)pid)
+        active_cmd_pid = 0;
     pid = -1;
+    (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
     free_argv(argv, count + 1);
     argv = NULL;
     if (!WIFEXITED(status)) {
@@ -2291,10 +2368,14 @@ failed:
     if (pid > 0) {
         int leftover = 0;
         pid_t waited_fail;
-        kill(pid, SIGKILL);
+        (void)sigprocmask(SIG_BLOCK, &term_mask, &old_term_mask);
+        if (active_cmd_pid == (sig_atomic_t)pid)
+            active_cmd_pid = 0;
+        kill_cmd_tree_sig_safe(pid);
         do {
             waited_fail = waitpid(pid, &leftover, 0);
         } while (waited_fail < 0 && errno == EINTR);
+        (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
     }
     free_argv(argv, count + 1);
     free(out.data);
@@ -2786,16 +2867,49 @@ static int run_fetch_at_fd(
     } else {
         int child = 0;
         pid_t waited;
-        do {
-            waited = waitpid(pid, &child, 0);
-        } while (waited < 0 && errno == EINTR);
+        if (limit_seconds > 0) {
+            for (;;) {
+                int wait_ms;
+                waited = waitpid(pid, &child, WNOHANG);
+                if (waited == pid)
+                    break;
+                if (waited < 0) {
+                    if (errno == EINTR)
+                        continue;
+                    break;
+                }
+                if (stall_path != NULL && stall_grew(dirfd, stall_path, &stall_seen, &stall_mtime)) {
+                    if (fetch_deadline(&deadline, limit_seconds) != 0) {
+                        timed_out = 1;
+                        break;
+                    }
+                }
+                wait_ms = fetch_remaining_ms(&deadline);
+                if (wait_ms <= 0) {
+                    timed_out = 1;
+                    break;
+                }
+                if (wait_ms > 20)
+                    wait_ms = 20;
+                if (poll(NULL, 0, wait_ms) < 0 && errno != EINTR) {
+                    timed_out = 1;
+                    break;
+                }
+            }
+        } else {
+            do {
+                waited = waitpid(pid, &child, 0);
+            } while (waited < 0 && errno == EINTR);
+        }
+        if (timed_out)
+            stop_fetch_group(pid);
         if (code != NULL) {
-            if (waited == pid && WIFEXITED(child))
+            if (!timed_out && waited == pid && WIFEXITED(child))
                 *code = WEXITSTATUS(child);
             else
                 *code = 1;
         }
-        if (limit_seconds > 0)
+        if (limit_seconds > 0 && !timed_out)
             drain_fetch_group(pid);
     }
     if (active_fetch_pgid == (sig_atomic_t)pid)

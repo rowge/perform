@@ -1,0 +1,10 @@
+# Download argument 1 to download.bin. HTTP 404 and 302 exit 1 and keep the old file.
+program arguments as args
+keep lines as url
+  from args
+  first
+  1
+download to a file
+  url
+  "download.bin"
+  5

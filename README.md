@@ -2,9 +2,13 @@
 
 Perform is a programming language designed for AI coding agents to write and people to read. Each step starts with a complete English operation name. Indentation shows which inputs and steps belong together. The compiler turns the listing into a native executable.
 
+If Perform is useful to you, please [star the repo on GitHub](https://github.com/rowge/perform).
+
 > **Launch write-up:** [Perform v1: Compiled Bash for AI Agents—Without the Shell](https://perform-v1-compiled-bash-for-ai-agents-sprd.pages.grok.bot/) — why I built Perform, blind tests across 5 frontier models, and how v1 was hardened.
 
 [Agent reference](AGENT-REFERENCE.md) · [Worked examples](#worked-examples-for-perform) · [Cookbook](#cookbook)
+
+> **AI agents:** before writing Perform, read [examples/AGENT-BOOTCAMP.md](examples/AGENT-BOOTCAMP.md) (16 core recipes) and [examples/AGENT-ADVANCED.md](examples/AGENT-ADVANCED.md) (20 tricky patterns and traps). Start there; there is no need to crawl the repository for instructions.
 
 ## When to use Perform
 

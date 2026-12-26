@@ -1,0 +1,15 @@
+# Read JSON Lines and write them back in lines mode.
+read JSON as records
+  lines
+  "in.jsonl"
+write JSON as saved
+  from records
+  lines
+  "out.jsonl"
+repeat
+  records
+  get one field
+    from this item
+    "name"
+  hand back a result
+    last

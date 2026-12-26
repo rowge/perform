@@ -1,0 +1,29 @@
+# Read url and sha256 from deploy.yaml, download, verify the digest, then replace current.bin.
+read a config file as url
+  "deploy.yaml"
+  "url"
+read a config file as want
+  "deploy.yaml"
+  "sha256"
+download to a file
+  url
+  "staged.bin"
+  5
+hash as got
+  "staged.bin"
+choose
+  compare
+    got
+    want
+    equal
+  ---
+  move, copy, or delete
+    copy
+    "staged.bin"
+    "current.bin"
+    replace
+  hand back a result
+    "deployed"
+  ---
+  fail with a short message
+    "checksum mismatch"

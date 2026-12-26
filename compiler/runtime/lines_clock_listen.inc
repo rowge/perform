@@ -3,30 +3,112 @@ struct block_line {
     size_t length;
     size_t index;
     long long number;
+    int numeric;
+    int reverse;
+    size_t group;
 };
 
-static int block_line_before(
-    const struct block_line *next, const struct block_line *earlier,
-    int numeric, int reverse
-) {
+static int compare_block_lines(const void *left, const void *right) {
+    const struct block_line *a = left, *b = right;
     int order;
-    if (numeric) {
-        if (next->number < earlier->number)
-            order = -1;
-        else if (next->number > earlier->number)
-            order = 1;
-        else
-            order = 0;
-    } else {
-        order = order_bytes(
-            next->text, next->length, earlier->text, earlier->length
-        );
+    if (a->numeric)
+        order = a->number < b->number ? -1 : a->number > b->number ? 1 : 0;
+    else
+        order = order_bytes(a->text, a->length, b->text, b->length);
+    if (order != 0)
+        return a->reverse ? -order : order;
+    return a->index < b->index ? -1 : a->index > b->index ? 1 : 0;
+}
+
+static uint64_t block_rot(uint64_t x, unsigned n) {
+    return (x << n) | (x >> (64 - n));
+}
+
+#define BLOCK_ROUND do { \
+    v0 += v1; v1 = block_rot(v1, 13); v1 ^= v0; v0 = block_rot(v0, 32); \
+    v2 += v3; v3 = block_rot(v3, 16); v3 ^= v2; \
+    v0 += v3; v3 = block_rot(v3, 21); v3 ^= v0; \
+    v2 += v1; v1 = block_rot(v1, 17); v1 ^= v2; v2 = block_rot(v2, 32); \
+} while (0)
+
+static uint64_t block_hash(const char *text, size_t length, const uint64_t key[2]) {
+    uint64_t v0 = UINT64_C(0x736f6d6570736575) ^ key[0];
+    uint64_t v1 = UINT64_C(0x646f72616e646f6d) ^ key[1];
+    uint64_t v2 = UINT64_C(0x6c7967656e657261) ^ key[0];
+    uint64_t v3 = UINT64_C(0x7465646279746573) ^ key[1];
+    size_t i = 0;
+    while (length - i >= 8) {
+        uint64_t m = 0;
+        for (unsigned j = 0; j < 8; j++) m |= (uint64_t)(unsigned char)text[i+j] << (8*j);
+        v3 ^= m; BLOCK_ROUND; BLOCK_ROUND; v0 ^= m;
+        i += 8;
     }
-    if (order == 0)
-        return 0;
-    if (reverse)
-        order = -order;
-    return order < 0;
+    uint64_t last = (uint64_t)length << 56;
+    for (unsigned j = 0; i < length; i++, j++)
+        last |= (uint64_t)(unsigned char)text[i] << (8*j);
+    v3 ^= last; BLOCK_ROUND; BLOCK_ROUND; v0 ^= last;
+    v2 ^= 255; BLOCK_ROUND; BLOCK_ROUND; BLOCK_ROUND; BLOCK_ROUND;
+    return v0 ^ v1 ^ v2 ^ v3;
+}
+#undef BLOCK_ROUND
+
+static void block_hash_key(uint64_t key[2]) {
+    size_t done = 0;
+    while (done < 16) {
+        ssize_t n = syscall(SYS_getrandom, (char *)key + done, 16 - done, 0);
+        if (n > 0) { done += (size_t)n; continue; }
+        if (n < 0 && errno == EINTR) continue;
+        break;
+    }
+    if (done != 16) {
+        struct timespec now;
+        clock_gettime(CLOCK_MONOTONIC, &now);
+        uint64_t seed = (uint64_t)getpid() ^ (uint64_t)now.tv_sec
+            ^ ((uint64_t)now.tv_nsec << 32) ^ (uintptr_t)key
+            ^ (uintptr_t)&block_hash_key;
+        for (unsigned i = 0; i < 2; i++) {
+            seed += UINT64_C(0x9e3779b97f4a7c15);
+            uint64_t x = seed;
+            x = (x ^ (x >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
+            x = (x ^ (x >> 27)) * UINT64_C(0x94d049bb133111eb);
+            key[i] = x ^ (x >> 31);
+        }
+    }
+}
+
+static size_t *block_slots(size_t count, size_t *capacity, const char *error) {
+    size_t cap = 2;
+    size_t *slots;
+    if (count > (size_t)-1 / 2)
+        reject_fixed(error);
+    while (cap < count * 2) {
+        if (cap > (size_t)-1 / 2)
+            reject_fixed(error);
+        cap *= 2;
+    }
+    if (cap > (size_t)-1 / sizeof *slots)
+        reject_fixed(error);
+    slots = calloc(cap, sizeof *slots);
+    if (slots == NULL)
+        reject_fixed(error);
+    *capacity = cap;
+    return slots;
+}
+
+static size_t *block_slot(size_t *slots, size_t capacity,
+                          const struct block_line *rows, size_t index,
+                          const uint64_t key[2]) {
+    size_t at = (size_t)block_hash(rows[index].text, rows[index].length, key)
+                & (capacity - 1);
+    while (slots[at] != 0) {
+        const struct block_line *prior = &rows[slots[at] - 1];
+        if (rows[index].length == prior->length
+            && (prior->length == 0 || memcmp(rows[index].text, prior->text,
+                                             prior->length) == 0))
+            break;
+        at = (at + 1) & (capacity - 1);
+    }
+    return &slots[at];
 }
 
 /* A line break ends a line. A final line break does not add an empty line. */
@@ -98,16 +180,11 @@ void sort_lines(const struct result_line *lines, size_t count) {
             ))
             numeric = 0;
     }
-    for (index = 1; index < line_count; index++) {
-        struct block_line item = rows[index];
-        size_t place = index;
-        while (place > 0
-            && block_line_before(&item, &rows[place - 1], numeric, reverse)) {
-            rows[place] = rows[place - 1];
-            place--;
-        }
-        rows[place] = item;
+    for (index = 0; index < line_count; index++) {
+        rows[index].numeric = numeric;
+        rows[index].reverse = reverse;
     }
+    qsort(rows, line_count, sizeof *rows, compare_block_lines);
     for (index = 0; index < line_count; index++) {
         if ((rows[index].length > 0
                 && write_all(1, rows[index].text, rows[index].length) != 0)
@@ -137,20 +214,16 @@ void drop_repeated_lines(const struct result_line *lines, size_t count) {
     if (rows == NULL)
         reject_fixed("drop repeated lines could not write the lines\n");
     fill_block_lines(data, length, rows, line_count);
+    size_t capacity;
+    uint64_t key[2];
+    block_hash_key(key);
+    size_t *slots = block_slots(line_count, &capacity,
+        "drop repeated lines could not write the lines\n");
     for (index = 0; index < line_count; index++) {
-        size_t earlier;
-        int seen = 0;
-        for (earlier = 0; earlier < index; earlier++) {
-            if (order_bytes(
-                    rows[index].text, rows[index].length,
-                    rows[earlier].text, rows[earlier].length
-                ) == 0) {
-                seen = 1;
-                break;
-            }
-        }
-        if (seen)
+        size_t *slot = block_slot(slots, capacity, rows, index, key);
+        if (*slot != 0)
             continue;
+        *slot = index + 1;
         if ((rows[index].length > 0
                 && write_all(1, rows[index].text, rows[index].length) != 0)
             || write_all(1, "\n", 1) != 0) {
@@ -158,19 +231,22 @@ void drop_repeated_lines(const struct result_line *lines, size_t count) {
             reject_fixed("drop repeated lines could not write the lines\n");
         }
     }
+    free(slots);
     free(rows);
 }
 
 static int find_delim(
     const char *text, size_t length, size_t from,
-    const char *delim, size_t delim_len, size_t *at
+    const char *delim, size_t delim_len, const size_t *prefix, size_t *at
 ) {
-    size_t index;
     if (delim_len == 0 || from > length || delim_len > length - from)
         return 0;
-    for (index = from; index + delim_len <= length; index++) {
-        if (memcmp(text + index, delim, delim_len) == 0) {
-            *at = index;
+    size_t matched = 0;
+    for (size_t i = from; i < length; i++) {
+        while (matched && text[i] != delim[matched]) matched = prefix[matched - 1];
+        if (text[i] == delim[matched]) matched++;
+        if (matched == delim_len) {
+            *at = i + 1 - delim_len;
             return 1;
         }
     }
@@ -218,18 +294,31 @@ static void nth_field(
     }
     {
         size_t start = 0;
+        if (delim_len > (size_t)-1 / sizeof(size_t))
+            reject_fixed("take a field could not write the lines\n");
+        size_t *prefix = malloc(delim_len * sizeof *prefix);
+        if (prefix == NULL) reject_fixed("take a field could not write the lines\n");
+        prefix[0] = 0;
+        for (size_t i = 1, matched = 0; i < delim_len; i++) {
+            while (matched && delim[i] != delim[matched]) matched = prefix[matched - 1];
+            if (delim[i] == delim[matched]) matched++;
+            prefix[i] = matched;
+        }
         for (;;) {
             size_t at = 0;
-            int found = find_delim(text, length, start, delim, delim_len, &at);
+            int found = find_delim(text, length, start, delim, delim_len, prefix, &at);
             size_t end = found ? at : length;
             seen++;
             if (seen == number) {
                 *out = text + start;
                 *out_len = end - start;
+                free(prefix);
                 return;
             }
-            if (!found)
+            if (!found) {
+                free(prefix);
                 return;
+            }
             start = at + delim_len;
         }
     }
@@ -418,26 +507,25 @@ void count_each_group(const struct result_line *lines, size_t count) {
             reject_fixed("count each group could not write the lines\n");
         }
         group_count = 0;
+        size_t capacity;
+        uint64_t key[2];
+    block_hash_key(key);
+    size_t *slots = block_slots(line_count, &capacity,
+            "count each group could not write the lines\n");
         for (index = 0; index < line_count; index++) {
-            size_t earlier;
-            int seen = 0;
-            for (earlier = 0; earlier < group_count; earlier++) {
-                size_t row = groups[earlier].row;
-                if (order_bytes(
-                        rows[index].text, rows[index].length,
-                        rows[row].text, rows[row].length
-                    ) == 0) {
-                    groups[earlier].times += 1;
-                    seen = 1;
-                    break;
-                }
+            size_t *slot = block_slot(slots, capacity, rows, index, key);
+            if (*slot != 0) {
+                /* Slots refer to input rows; group positions follow first-seen order. */
+                groups[rows[*slot - 1].group].times += 1;
+            } else {
+                *slot = index + 1;
+                rows[index].group = group_count;
+                groups[group_count].row = index;
+                groups[group_count].times = 1;
+                group_count += 1;
             }
-            if (seen)
-                continue;
-            groups[group_count].row = index;
-            groups[group_count].times = 1;
-            group_count += 1;
         }
+        free(slots);
         if (group_count != 0 && count > (size_t)-1 / group_count) {
             free(groups);
             free(rows);
@@ -496,20 +584,16 @@ void count_each_group(const struct result_line *lines, size_t count) {
     if (rows == NULL)
         reject_fixed("count each group could not write the lines\n");
     fill_block_lines(data, length, rows, line_count);
+    size_t capacity;
+    uint64_t key[2];
+    block_hash_key(key);
+    size_t *slots = block_slots(line_count, &capacity,
+        "count each group could not write the lines\n");
     for (index = 0; index < line_count; index++) {
-        size_t earlier;
-        int seen = 0;
-        for (earlier = 0; earlier < index; earlier++) {
-            if (order_bytes(
-                    rows[index].text, rows[index].length,
-                    rows[earlier].text, rows[earlier].length
-                ) == 0) {
-                seen = 1;
-                break;
-            }
-        }
-        if (seen)
+        size_t *slot = block_slot(slots, capacity, rows, index, key);
+        if (*slot != 0)
             continue;
+        *slot = index + 1;
         if ((rows[index].length > 0
                 && write_all(1, rows[index].text, rows[index].length) != 0)
             || write_all(1, "\n", 1) != 0) {
@@ -517,6 +601,7 @@ void count_each_group(const struct result_line *lines, size_t count) {
             reject_fixed("count each group could not write the lines\n");
         }
     }
+    free(slots);
     free(rows);
 }
 

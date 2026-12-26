@@ -1,0 +1,10 @@
+# Atomic write with mode 0600, append one line, then read the file back.
+write a file
+  "notes.txt"
+  "alpha"
+  mode "0600"
+append
+  "notes.txt"
+  "beta"
+read a file
+  "notes.txt"

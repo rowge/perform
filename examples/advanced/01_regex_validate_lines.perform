@@ -1,0 +1,33 @@
+# Every non-empty line of access.log must match the whole-line POSIX ERE.
+# Blank lines are ignored. Any malformed line exits 1.
+read a file as contents
+  "access.log"
+repeat as bad
+  contents
+  choose
+    compare
+      this item
+      ""
+      equal
+    ---
+    nothing
+    ---
+    choose
+      match a pattern
+        whole
+        "user=[^ ]+ status=[0-9]+"
+        this item
+      ---
+      nothing
+      ---
+      split and join lines
+        this item
+        ""
+choose
+  bad
+  ---
+  fail with a short message
+    "Invalid access.log line"
+  ---
+  hand back a result
+    "all lines valid"

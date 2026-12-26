@@ -20,7 +20,8 @@ enum {
     ACTIVE_TEMP_HTTP_REQ = 5,
     ACTIVE_TEMP_CAP = 6,
     ACTIVE_TEMP_STAGE = 7,
-    ACTIVE_TEMP_FILE_COUNT = 8
+    ACTIVE_TEMP_COPY = 8,
+    ACTIVE_TEMP_FILE_COUNT = 9
 };
 struct active_temp_file_slot {
     volatile sig_atomic_t fd;
@@ -30,14 +31,16 @@ struct active_temp_file_slot {
 static struct active_temp_file_slot active_temp_files[ACTIVE_TEMP_FILE_COUNT] = {
     { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" },
     { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" },
-    { -1, 0, "" }, { -1, 0, "" }
+    { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" }
 };
 
 enum {
     ACTIVE_DIR_IMG = 0,
     ACTIVE_DIR_UNZIP = 1,
     ACTIVE_DIR_MAIL = 2,
-    ACTIVE_TEMP_DIR_COUNT = 3
+    ACTIVE_DIR_COPY = 3,
+    ACTIVE_DIR_PACK = 4,
+    ACTIVE_TEMP_DIR_COUNT = 5
 };
 struct active_temp_dir_slot {
     volatile sig_atomic_t fd;
@@ -45,7 +48,7 @@ struct active_temp_dir_slot {
     char name[PATH_MAX];
 };
 static struct active_temp_dir_slot active_temp_dirs[ACTIVE_TEMP_DIR_COUNT] = {
-    { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" }
+    { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" }, { -1, 0, "" }
 };
 
 static void register_active_temp_file(int slot, int dirfd, const char *path_or_leaf) {
@@ -2095,7 +2098,7 @@ int run_a_command(
                 (void)sigprocmask(SIG_SETMASK, &old_term_mask, NULL);
                 if (dup2(out_write, 1) < 0)
                     _exit(127);
-                close(out_write);
+                if (out_write != 1) close(out_write);
                 if (env_count > 0 && (
                     env_names == NULL || apply_environment(env_names, env_count) != 0
                 )) {

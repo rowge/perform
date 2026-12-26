@@ -25,6 +25,7 @@ Include the Perform version, the listing or steps that trigger the problem, the 
 - **HTTP.** `listen for HTTP` binds to the local loopback address only. Requests and replies have time limits. Outgoing requests pass addresses and headers to the helper as separate arguments.
 - **ZIP.** Archive extraction checks entry names and refuses entries that would escape the destination folder, and it guards against archives that change while they are being extracted.
 - **SQLite.** Row operations use bound parameters rather than building SQL from text, and updates check the row they act on.
+- SQLite’s stock VFS derives journal/WAL paths from a filename, so an uncooperative process can still race commit by renaming the database or its side files after the in-transaction filename check.
 - **Secrets.** `compare a secret` compares digests in full and does not print either value. Mail passwords are kept out of command lines. Random values come from the operating system's random source.
 
 If you find a case where one of these guarantees does not hold, please report it as described above.

@@ -77,16 +77,19 @@ class DownloadSecurity(test_d.StageDTestBase):
         self.addCleanup(server.shutdown)
         return f"http://127.0.0.1:{server.server_port}"
 
-    def test_http_200_only_and_preserve_prior(self):
+    def test_http_200_and_204_preserve_prior_on_partial(self):
         if self.real_curl is None:
             self.skipTest("curl is not installed")
         base = self.server()
-        for status in (206, 204):
+        for status in (206,):
             with self.subTest(status=status):
                 self.dest.write_bytes(b"PRIOR")
                 result = self.run_download(f"{base}/{status}")
                 self.assertNotEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(self.dest.read_bytes(), b"PRIOR")
+        result = self.run_download(f"{base}/204")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.dest.read_bytes(), b"")
         result = self.run_download(f"{base}/200")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.dest.read_bytes(), b"FRESH")

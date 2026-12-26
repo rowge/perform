@@ -1,0 +1,25 @@
+# Copy one binary file exactly, including NUL bytes.
+# parts.lst names more files. Joining them with name a value inserts one LF
+# between two pieces when the earlier piece does not already end in LF.
+read a file as blob
+  "blob.bin"
+write a file
+  exact bytes
+  "copy.bin"
+  blob
+name a value
+  joined
+  ""
+read a file as paths
+  "parts.lst"
+repeat
+  paths
+  read a file as part
+    this item
+  name a value
+    joined
+    part
+write a file
+  exact bytes
+  "joined.bin"
+  joined

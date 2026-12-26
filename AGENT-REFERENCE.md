@@ -1,3 +1,5 @@
+AI agents: before writing Perform, read examples/AGENT-BOOTCAMP.md (16 core recipes) and examples/AGENT-ADVANCED.md (20 tricky patterns and traps).
+
 perform check job.perform
 perform run job.perform -- input.txt
 perform help "same file contents"

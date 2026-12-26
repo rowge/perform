@@ -83,6 +83,21 @@ enum flow_kind {
     FLOW_SECONDS = 2
 };
 
+struct csv_header_ref {
+    size_t refs;
+    char bytes[];
+};
+
+static struct csv_header_ref *csv_header_new(const char *text, size_t len) {
+    struct csv_header_ref *ref = malloc(sizeof *ref + len + 1);
+    if (ref == NULL)
+        compose_oom();
+    ref->refs = 1;
+    memcpy(ref->bytes, text, len);
+    ref->bytes[len] = 0;
+    return ref;
+}
+
 struct flow_value {
     char *bytes;
     size_t len;
@@ -97,7 +112,9 @@ struct flow_value {
     char *raw_json_bytes;
     size_t raw_json_len;
     char *csv_header;
+    struct csv_header_ref *csv_header_ref;
     size_t csv_header_len;
+    size_t csv_header_id;
     char *cap_groups[3];
     size_t cap_lens[3];
     int cap_present;
@@ -830,7 +847,12 @@ static void flow_free(struct flow_value *value) {
     free(value->display);
     free(value->path);
     free(value->raw_json_bytes);
-    free(value->csv_header);
+    if (value->csv_header_ref != NULL) {
+        if (--value->csv_header_ref->refs == 0)
+            free(value->csv_header_ref);
+    } else {
+        free(value->csv_header);
+    }
     for (i = 0; i < 3; i++)
         free(value->cap_groups[i]);
     free(value->zone);
@@ -862,6 +884,7 @@ static void flow_copy_into(struct flow_value *dst, const struct flow_value *src)
     dst->raw_json = src->raw_json;
     dst->raw_json_len = src->raw_json_len;
     dst->csv_header_len = src->csv_header_len;
+    dst->csv_header_id = src->csv_header_id;
     dst->cap_present = src->cap_present;
     dst->zone_len = src->zone_len;
     dst->watched_ctx = src->watched_ctx;
@@ -875,8 +898,14 @@ static void flow_copy_into(struct flow_value *dst, const struct flow_value *src)
         dst->path = dup_buf_owned(src->path, src->path_len);
     if (src->raw_json_bytes != NULL)
         dst->raw_json_bytes = dup_buf_owned(src->raw_json_bytes, src->raw_json_len);
-    if (src->csv_header != NULL)
-        dst->csv_header = dup_buf_owned(src->csv_header, src->csv_header_len);
+    if (src->csv_header_ref != NULL) {
+        dst->csv_header_ref = src->csv_header_ref;
+        dst->csv_header_ref->refs++;
+        dst->csv_header = dst->csv_header_ref->bytes;
+    } else if (src->csv_header != NULL) {
+        dst->csv_header_ref = csv_header_new(src->csv_header, src->csv_header_len);
+        dst->csv_header = dst->csv_header_ref->bytes;
+    }
     for (i = 0; i < 3; i++) {
         dst->cap_lens[i] = src->cap_lens[i];
         if (src->cap_groups[i] != NULL)
@@ -2850,8 +2879,12 @@ static void do_choose(const struct cnode *step, int last, const struct step_cont
             } else {
                 compose_field_raw = 0;
             }
-            if (flow.csv_header != NULL)
-                restore_opt(&kept_table_header, &kept_table_header_len, flow.csv_header, flow.csv_header_len);
+            if (flow.csv_header != NULL) {
+                if (kept_table_header == NULL || kept_table_header_id != flow.csv_header_id) {
+                    restore_opt(&kept_table_header, &kept_table_header_len, flow.csv_header, flow.csv_header_len);
+                    kept_table_header_id = flow.csv_header_id;
+                }
+            }
             if (nested_diag_path != NULL) {
                 free(flow.path);
                 flow.path = nested_diag_path;
@@ -3073,8 +3106,12 @@ static void do_repeat(const struct cnode *step, int last, const struct step_cont
             } else {
                 compose_field_raw = 0;
             }
-            if (member_val.csv_header != NULL)
-                restore_opt(&kept_table_header, &kept_table_header_len, member_val.csv_header, member_val.csv_header_len);
+            if (member_val.csv_header != NULL) {
+                if (kept_table_header == NULL || kept_table_header_id != member_val.csv_header_id) {
+                    restore_opt(&kept_table_header, &kept_table_header_len, member_val.csv_header, member_val.csv_header_len);
+                    kept_table_header_id = member_val.csv_header_id;
+                }
+            }
             file_source.live = 0;
             if (watch_changed_member) {
                 free(watch_moved_file);
@@ -3603,6 +3640,10 @@ static void write_parts(const struct cnode *step, int append_mode) {
     flow_produce_empty();
 }
 
+static int compare_names(const void *left, const void *right) {
+    return strcmp(*(char *const *)left, *(char *const *)right);
+}
+
 static void do_list(const struct cnode *step) {
     struct result_line *lines = NULL;
     size_t count = 0;
@@ -3646,6 +3687,8 @@ static void do_list(const struct cnode *step) {
             errno = EINVAL;
             break;
         }
+        if (found == (size_t)-1 || found + 1 > (size_t)-1 / sizeof *names)
+            compose_oom();
         grown = realloc(names, (found + 1) * sizeof *names);
         if (grown == NULL)
             compose_oom();
@@ -3668,15 +3711,7 @@ static void do_list(const struct cnode *step) {
     }
     closedir(dir);
     free(folder);
-    for (index = 1; index < found; index++) {
-        char *item = names[index];
-        size_t place = index;
-        while (place > 0 && strcmp(item, names[place - 1]) < 0) {
-            names[place] = names[place - 1];
-            place--;
-        }
-        names[place] = item;
-    }
+    qsort(names, found, sizeof *names, compare_names);
     for (index = 0; index < found; index++) {
         add_bytes(&out, &out_len, names[index], strlen(names[index]));
         add_bytes(&out, &out_len, "\n", 1);
@@ -3785,9 +3820,22 @@ static void do_search(const struct cnode *step, const struct step_context *ctx,
     flow_free(&pre_search);
 }
 
+static size_t *line_delim_prefix(const char *delim, size_t length) {
+    if (length == 0 || length > (size_t)-1 / sizeof(size_t)) compose_oom();
+    size_t *prefix = malloc(length * sizeof *prefix);
+    if (prefix == NULL) compose_oom();
+    prefix[0] = 0;
+    for (size_t i = 1, matched = 0; i < length; i++) {
+        while (matched && delim[i] != delim[matched]) matched = prefix[matched - 1];
+        if (delim[i] == delim[matched]) matched++;
+        prefix[i] = matched;
+    }
+    return prefix;
+}
+
 static int extract_sort_field(
     const char *row, size_t row_len,
-    int use_spaces, const char *delim, size_t delim_len,
+    int use_spaces, const char *delim, size_t delim_len, const size_t *prefix,
     long long wanted_field,
     const char **out_text, size_t *out_len
 ) {
@@ -3818,13 +3866,8 @@ static int extract_sort_field(
     for (;;) {
         size_t start = pos;
         size_t found = row_len;
-        size_t k;
-        for (k = pos; k + delim_len <= row_len; k++) {
-            if (memcmp(row + k, delim, delim_len) == 0) {
-                found = k;
-                break;
-            }
-        }
+        size_t match = find_block_linear(row, row_len, pos, delim, delim_len, prefix);
+        if (match != (size_t)-1) found = match;
         if (field == wanted_field) {
             *out_text = row + start;
             *out_len = found - start;
@@ -3847,6 +3890,26 @@ static int valid_delimiter(const char *text, size_t *len) {
     return *len && !memchr(text, '\n', *len) && !memchr(text, '\0', *len);
 }
 
+struct composed_sort_entry {
+    struct span row;
+    long long number;
+    size_t orig;
+    int numeric;
+    int reverse;
+};
+
+static int compare_composed_sort(const void *left, const void *right) {
+    const struct composed_sort_entry *a = left, *b = right;
+    int order;
+    if (a->numeric)
+        order = a->number < b->number ? -1 : a->number > b->number ? 1 : 0;
+    else
+        order = order_bytes(a->row.text, a->row.length, b->row.text, b->row.length);
+    if (order != 0)
+        return a->reverse ? -order : order;
+    return a->orig < b->orig ? -1 : a->orig > b->orig ? 1 : 0;
+}
+
 static void do_sort(const struct cnode *step) {
     struct result_line *lines = NULL;
     size_t count = 0;
@@ -3862,9 +3925,11 @@ static void do_sort(const struct cnode *step) {
     long long field_num = 0;
     int numeric = 1;
     long long *numbers;
+    struct composed_sort_entry *entries;
     char *out = NULL;
     size_t out_len = 0;
     uint8_t form = step->op_form;
+    size_t *field_prefix = NULL;
 
     if (collect_step_lines(step, &lines, &count) != 0 || count < 1) {
         free_collected(lines, count);
@@ -3906,6 +3971,7 @@ static void do_sort(const struct cnode *step) {
         compose_refuse(step);
     }
 
+    if (has_field && !use_spaces) field_prefix = line_delim_prefix(delim, delim_len);
     row_count = split_lines(flow_bytes == NULL ? "" : flow_bytes, flow_len, &rows);
     numbers = calloc(row_count == 0 ? 1 : row_count, sizeof *numbers);
     if (numbers == NULL) {
@@ -3920,7 +3986,7 @@ static void do_sort(const struct cnode *step) {
         if (has_field) {
             ok = extract_sort_field(
                 rows[index].text, rows[index].length,
-                use_spaces, delim, delim_len, field_num,
+                use_spaces, delim, delim_len, field_prefix, field_num,
                 &key, &key_len
             );
         }
@@ -3943,6 +4009,7 @@ static void do_sort(const struct cnode *step) {
                 }
                 free(rows);
                 free(numbers);
+                free(field_prefix);
                 free_collected(lines, count);
                 if (n < 0 || (size_t)n >= sizeof msg)
                     compose_oom();
@@ -3952,35 +4019,27 @@ static void do_sort(const struct cnode *step) {
             numeric = 0;
         }
     }
-    for (index = 1; index < row_count; index++) {
-        struct span item = rows[index];
-        long long number = numbers[index];
-        size_t place = index;
-        while (place > 0) {
-            int order;
-            if (numeric)
-                order = number < numbers[place - 1] ? -1 : number > numbers[place - 1] ? 1 : 0;
-            else
-                order = order_bytes(
-                    item.text, item.length, rows[place - 1].text, rows[place - 1].length
-                );
-            if (reverse)
-                order = -order;
-            if (order >= 0)
-                break;
-            rows[place] = rows[place - 1];
-            numbers[place] = numbers[place - 1];
-            place--;
-        }
-        rows[place] = item;
-        numbers[place] = number;
-    }
+    if (row_count > (size_t)-1 / sizeof *entries)
+        compose_oom();
+    entries = malloc((row_count == 0 ? 1 : row_count) * sizeof *entries);
+    if (entries == NULL)
+        compose_oom();
     for (index = 0; index < row_count; index++) {
-        add_bytes(&out, &out_len, rows[index].text, rows[index].length);
+        entries[index].row = rows[index];
+        entries[index].number = numbers[index];
+        entries[index].orig = index;
+        entries[index].numeric = numeric;
+        entries[index].reverse = reverse;
+    }
+    qsort(entries, row_count, sizeof *entries, compare_composed_sort);
+    for (index = 0; index < row_count; index++) {
+        add_bytes(&out, &out_len, entries[index].row.text, entries[index].row.length);
         add_bytes(&out, &out_len, "\n", 1);
     }
+    free(entries);
     free(rows);
     free(numbers);
+    free(field_prefix);
     set_flow(out == NULL ? "" : out, out_len);
     free(out);
     remember_flow("the sorted lines");
@@ -4101,12 +4160,26 @@ static void do_split(const struct cnode *step) {
             fail_step("split and join lines could not use delimiter", "", 0);
             return;
         } else {
+            size_t *prefix = NULL;
+            if (delim_len > (size_t)-1 / sizeof *prefix
+                || (prefix = malloc(delim_len * sizeof *prefix)) == NULL) {
+                free(block);
+                free(delim);
+                compose_oom();
+            }
+            prefix[0] = 0;
+            for (size_t i = 1, matched = 0; i < delim_len; i++) {
+                while (matched && delim[i] != delim[matched])
+                    matched = prefix[matched - 1];
+                if (delim[i] == delim[matched])
+                    matched++;
+                prefix[i] = matched;
+            }
             while (at <= block_len) {
-                size_t end = at;
-                while (end + delim_len <= block_len
-                    && memcmp(block + end, delim, delim_len) != 0)
-                    end++;
-                if (end + delim_len > block_len)
+                size_t end = find_block_linear(
+                    block, block_len, at, delim, delim_len, prefix
+                );
+                if (end == (size_t)-1)
                     end = block_len;
                 add_bytes(&out, &out_len, block + at, end - at);
                 add_bytes(&out, &out_len, "\n", 1);
@@ -4114,6 +4187,7 @@ static void do_split(const struct cnode *step) {
                     break;
                 at = end + delim_len;
             }
+            free(prefix);
         }
         free(block);
         free(delim);
@@ -4579,6 +4653,7 @@ static void do_take(const struct cnode *step) {
     char *out = NULL;
     size_t out_len = 0;
     int spaces;
+    size_t *prefix = NULL;
     if (collect_step_lines(step, &lines, &count) != 0 || count != 2)
         compose_refuse(step);
     spaces = step->kids[0].tag == P906_TAG_FIXED;
@@ -4592,15 +4667,17 @@ static void do_take(const struct cnode *step) {
         fail_step("take a field could not use positive number", "", 0);
         return;
     }
+    if (!spaces) prefix = line_delim_prefix(lines[0].text, lines[0].length);
     row_count = split_lines(flow_bytes, flow_len, &rows);
     for (index = 0; index < row_count; index++) {
         const char *cell;
         size_t len;
         if (extract_sort_field(rows[index].text, rows[index].length, spaces,
-                               lines[0].text, lines[0].length, field, &cell, &len))
+                               lines[0].text, lines[0].length, prefix, field, &cell, &len))
             add_bytes(&out, &out_len, cell, len);
         add_bytes(&out, &out_len, "\n", 1);
     }
+    free(prefix);
     free_collected(lines, count);
     free(rows);
     set_flow(out == NULL ? "" : out, out_len);
@@ -4609,7 +4686,7 @@ static void do_take(const struct cnode *step) {
 }
 
 static size_t row_fields(const char *row, size_t len, int spaces,
-                         const char *delim, size_t delim_len) {
+                         const char *delim, size_t delim_len, const size_t *prefix) {
     size_t count = 0, pos = 0;
     if (spaces) {
         while (pos < len) {
@@ -4620,11 +4697,11 @@ static size_t row_fields(const char *row, size_t len, int spaces,
         }
     } else {
         count = 1;
-        while (pos + delim_len <= len) {
-            if (memcmp(row + pos, delim, delim_len) == 0) {
-                count++;
-                pos += delim_len;
-            } else pos++;
+        while (pos < len) {
+            size_t found = find_block_linear(row, len, pos, delim, delim_len, prefix);
+            if (found == (size_t)-1) break;
+            count++;
+            pos = found + delim_len;
         }
     }
     return count;
@@ -4648,6 +4725,7 @@ static void do_keep(const struct cnode *step) {
         int spaces;
         const char *delim;
         size_t delim_len;
+        size_t *prefix = NULL;
         const char *value = NULL;
         size_t value_len = 0;
         if (count != (step->op_form == 2 ? 4u : 3u)) compose_refuse(step);
@@ -4669,9 +4747,11 @@ static void do_keep(const struct cnode *step) {
             value_len = lines[3].length;
             strip_one_nl(&value, &value_len);
         }
+        if (!spaces) prefix = line_delim_prefix(delim, delim_len);
         row_count = split_lines(flow_bytes == NULL ? "" : flow_bytes, flow_len, &rows);
         if (step->op_form == 3 && row_count == 0) {
             free(rows);
+            free(prefix);
             free_collected(lines, count);
             fail_step("keep lines expected input row 1", "", 0);
             return;
@@ -4679,10 +4759,11 @@ static void do_keep(const struct cnode *step) {
         for (index = 0; index < row_count; index++) {
             if (step->op_form == 3) {
                 if (rows[index].length == 0 || row_fields(rows[index].text, rows[index].length,
-                        spaces, delim, delim_len) != (size_t)field) {
+                        spaces, delim, delim_len, prefix) != (size_t)field) {
                     char msg[96];
                     snprintf(msg, sizeof msg, "keep lines expected %lld fields in input row %zu", field, index + 1);
                     free(rows);
+                    free(prefix);
                     free_collected(lines, count);
                     fail_step(msg, "", 0);
                     return;
@@ -4691,7 +4772,7 @@ static void do_keep(const struct cnode *step) {
                 const char *got;
                 size_t got_len;
                 if (!extract_sort_field(rows[index].text, rows[index].length,
-                        spaces, delim, delim_len, field, &got, &got_len)
+                        spaces, delim, delim_len, prefix, field, &got, &got_len)
                     || got_len != value_len || memcmp(got, value, got_len) != 0)
                     continue;
             }
@@ -4699,6 +4780,7 @@ static void do_keep(const struct cnode *step) {
             add_bytes(&out, &out_len, "\n", 1);
         }
         free(rows);
+        free(prefix);
         set_flow(out == NULL ? "" : out, out_len);
         free(out);
         remember_flow("the kept lines");
@@ -4741,6 +4823,44 @@ static void do_keep(const struct cnode *step) {
     free_collected(lines, count);
 }
 
+static uint64_t composed_line_hash(const char *text, size_t length,
+                                   const uint64_t key[2]) {
+    return block_hash(text, length, key);
+}
+
+static size_t *composed_line_slots(size_t count, size_t *capacity) {
+    size_t cap = 2;
+    if (count > (size_t)-1 / 2)
+        compose_oom();
+    while (cap < count * 2) {
+        if (cap > (size_t)-1 / 2)
+            compose_oom();
+        cap *= 2;
+    }
+    if (cap > (size_t)-1 / sizeof(size_t))
+        compose_oom();
+    *capacity = cap;
+    size_t *slots = calloc(cap, sizeof *slots);
+    if (slots == NULL)
+        compose_oom();
+    return slots;
+}
+
+static size_t *composed_line_slot(size_t *slots, size_t capacity,
+                                  const struct span *rows, size_t index, const uint64_t key[2]) {
+    size_t at = (size_t)composed_line_hash(rows[index].text, rows[index].length, key)
+                & (capacity - 1);
+    while (slots[at] != 0) {
+        const struct span *prior = &rows[slots[at] - 1];
+        if (rows[index].length == prior->length
+            && (prior->length == 0 || memcmp(rows[index].text, prior->text,
+                                             prior->length) == 0))
+            break;
+        at = (at + 1) & (capacity - 1);
+    }
+    return &slots[at];
+}
+
 static void do_drop(const struct cnode *step) {
     struct span *rows = NULL;
     size_t row_count;
@@ -4749,22 +4869,19 @@ static void do_drop(const struct cnode *step) {
     size_t out_len = 0;
     (void)step;
     row_count = split_lines(flow_bytes == NULL ? "" : flow_bytes, flow_len, &rows);
+    size_t capacity;
+    uint64_t key[2];
+    block_hash_key(key);
+    size_t *slots = composed_line_slots(row_count, &capacity);
     for (index = 0; index < row_count; index++) {
-        size_t earlier;
-        int seen = 0;
-        for (earlier = 0; earlier < index; earlier++) {
-            if (rows[index].length == rows[earlier].length
-                && (rows[index].length == 0
-                    || memcmp(rows[index].text, rows[earlier].text, rows[index].length) == 0)) {
-                seen = 1;
-                break;
-            }
-        }
-        if (seen)
+        size_t *slot = composed_line_slot(slots, capacity, rows, index, key);
+        if (*slot != 0)
             continue;
+        *slot = index + 1;
         add_bytes(&out, &out_len, rows[index].text, rows[index].length);
         add_bytes(&out, &out_len, "\n", 1);
     }
+    free(slots);
     free(rows);
     set_flow(out == NULL ? "" : out, out_len);
     free(out);
@@ -4781,27 +4898,27 @@ static void do_groups(const struct cnode *step) {
     size_t out_len = 0;
     (void)step;
     row_count = split_lines(flow_bytes == NULL ? "" : flow_bytes, flow_len, &rows);
+    if (row_count > (size_t)-1 / sizeof *counts || row_count > (size_t)-1 / sizeof *used)
+        compose_oom();
     counts = calloc(row_count == 0 ? 1 : row_count, sizeof *counts);
     used = calloc(row_count == 0 ? 1 : row_count, sizeof *used);
     if (counts == NULL || used == NULL)
         compose_oom();
+    size_t capacity;
+    uint64_t key[2];
+    block_hash_key(key);
+    size_t *slots = composed_line_slots(row_count, &capacity);
     for (index = 0; index < row_count; index++) {
-        size_t earlier;
-        int found = 0;
-        for (earlier = 0; earlier < index; earlier++) {
-            if (rows[index].length == rows[earlier].length
-                && (rows[index].length == 0
-                    || memcmp(rows[index].text, rows[earlier].text, rows[index].length) == 0)) {
-                counts[earlier]++;
-                found = 1;
-                break;
-            }
-        }
-        if (!found) {
+        size_t *slot = composed_line_slot(slots, capacity, rows, index, key);
+        if (*slot != 0) {
+            counts[*slot - 1]++;
+        } else {
+            *slot = index + 1;
             counts[index] = 1;
             used[index] = 1;
         }
     }
+    free(slots);
     for (index = 0; index < row_count; index++) {
         char digits[32];
         int wrote;
@@ -5354,6 +5471,7 @@ struct runtime_snap {
     int page_new_ready;
     char *table_header;
     size_t table_header_len;
+    size_t table_header_id;
     char *kept_block;
     size_t kept_block_len;
     char *kept_file;
@@ -5429,6 +5547,7 @@ static void runtime_snap_save(struct runtime_snap *s) {
     dup_opt(&s->page_new, &s->page_new_len, page_new_text, page_new_text_len);
     s->page_new_ready = page_new_ready;
     dup_opt(&s->table_header, &s->table_header_len, kept_table_header, kept_table_header_len);
+    s->table_header_id = kept_table_header_id;
     dup_opt(&s->kept_block, &s->kept_block_len, kept_block, kept_block_length);
     dup_opt(&s->kept_file, &s->kept_file_len, kept_file, kept_file_length);
     dup_opt(&s->kept_output, &s->kept_output_len, kept_output, kept_output_length);
@@ -5508,6 +5627,7 @@ static void runtime_snap_restore(const struct runtime_snap *s, int keep_controls
     restore_opt(&page_new_text, &page_new_text_len, s->page_new, s->page_new_len);
     page_new_ready = s->page_new_ready;
     restore_opt(&kept_table_header, &kept_table_header_len, s->table_header, s->table_header_len);
+    kept_table_header_id = s->table_header_id;
     restore_opt(&kept_block, &kept_block_length, s->kept_block, s->kept_block_len);
     restore_opt(&kept_file, &kept_file_length, s->kept_file, s->kept_file_len);
     restore_opt(&kept_output, &kept_output_length, s->kept_output, s->kept_output_len);
@@ -5796,8 +5916,16 @@ static size_t repeat_members(const struct cnode *step, struct flow_value **out, 
                 m->kind = FLOW_TEXT;
                 m->bytes = dup_buf_owned(data, len);
                 if (v.csv_header) {
-                    m->csv_header = dup_buf_owned(v.csv_header, v.csv_header_len);
+                    m->csv_header_ref = v.csv_header_ref;
+                    if (m->csv_header_ref != NULL) {
+                        m->csv_header_ref->refs++;
+                        m->csv_header = m->csv_header_ref->bytes;
+                    } else {
+                        m->csv_header_ref = csv_header_new(v.csv_header, v.csv_header_len);
+                        m->csv_header = m->csv_header_ref->bytes;
+                    }
                     m->csv_header_len = v.csv_header_len;
+                    m->csv_header_id = v.csv_header_id;
                 }
                 if (v.raw_json) {
                     m->raw_json = 1;
@@ -5959,8 +6087,12 @@ static void member_child(
         } else {
             compose_field_raw = 0;
         }
-        if (member_val.csv_header != NULL)
-            restore_opt(&kept_table_header, &kept_table_header_len, member_val.csv_header, member_val.csv_header_len);
+        if (member_val.csv_header != NULL) {
+            if (kept_table_header == NULL || kept_table_header_id != member_val.csv_header_id) {
+                restore_opt(&kept_table_header, &kept_table_header_len, member_val.csv_header, member_val.csv_header_len);
+                kept_table_header_id = member_val.csv_header_id;
+            }
+        }
         pass_input = 1;
         file_source.live = 0;
         flow_self_printed = 0;
@@ -6938,21 +7070,15 @@ static void ready_batch(
         char **grown;
         if (!seen[index].just)
             continue;
+        if (found == (size_t)-1 || found + 1 > (size_t)-1 / sizeof *names)
+            compose_oom();
         grown = realloc(names, (found + 1) * sizeof *names);
         if (grown == NULL)
             compose_oom();
         names = grown;
         names[found++] = seen[index].name;
     }
-    for (index = 1; index < found; index++) {
-        char *item = names[index];
-        size_t place = index;
-        while (place > 0 && strcmp(item, names[place - 1]) < 0) {
-            names[place] = names[place - 1];
-            place--;
-        }
-        names[place] = item;
-    }
+    qsort(names, found, sizeof *names, compare_names);
     for (index = 0; index < found; index++) {
         add_bytes(out, out_len, names[index], strlen(names[index]));
         add_bytes(out, out_len, "\n", 1);
@@ -8264,8 +8390,10 @@ static void table_result(char *bytes, size_t len) {
         if (!size)
             continue;
         if (!flow.csv_header) {
-            flow.csv_header = dup_buf_owned(row, size);
+            flow.csv_header_ref = csv_header_new(row, size);
+            flow.csv_header = flow.csv_header_ref->bytes;
             flow.csv_header_len = size;
+            flow.csv_header_id = fresh_table_header_id();
         } else {
             flow.member_items[flow.member_count] = dup_buf_owned(row, size);
             flow.member_lens[flow.member_count++] = size;
@@ -8296,12 +8424,14 @@ static void leaf_capture(const struct cnode *step, int kind) {
             const struct cnode *row_kid = nth_text_kid(step, 2);
             char *saved_hdr = kept_table_header;
             size_t saved_hdr_len = kept_table_header_len;
+            size_t saved_hdr_id = kept_table_header_id;
             struct flow_value row_val = {0};
             int rnl = 0;
             if (row_kid != NULL)
                 resolve_value_kid(row_kid, &row_val, &rnl, NULL);
             kept_table_header = row_val.csv_header;
             kept_table_header_len = row_val.csv_header_len;
+            kept_table_header_id = row_val.csv_header_id;
             read_table_named_cell(
                 row, row_len,
                 lines[1].text == NULL ? "" : lines[1].text,
@@ -8310,6 +8440,7 @@ static void leaf_capture(const struct cnode *step, int kind) {
             );
             kept_table_header = saved_hdr;
             kept_table_header_len = saved_hdr_len;
+            kept_table_header_id = saved_hdr_id;
             flow_free(&row_val);
         }
         if (cell_len == 0)
@@ -8502,9 +8633,15 @@ static void leaf_capture(const struct cnode *step, int kind) {
     if (kind == 34 && count == 1) {
         commit_staged_table_header();
         if (kept_table_header != NULL) {
-            free(flow.csv_header);
-            flow.csv_header = dup_buf_owned(kept_table_header, kept_table_header_len);
+            if (flow.csv_header_ref != NULL) {
+                if (--flow.csv_header_ref->refs == 0) free(flow.csv_header_ref);
+            } else {
+                free(flow.csv_header);
+            }
+            flow.csv_header_ref = csv_header_new(kept_table_header, kept_table_header_len);
+            flow.csv_header = flow.csv_header_ref->bytes;
             flow.csv_header_len = kept_table_header_len;
+            flow.csv_header_id = kept_table_header_id;
         }
     }
     if (kind == 57 && count == 0 && compose_argc >= 2 && compose_argv != NULL) {
@@ -9008,17 +9145,14 @@ static void do_same_file_contents(const struct cnode *step) {
         failed = 1;
         goto done;
     }
-    if (st1.st_size != st2.st_size) {
-        equal = 0;
-    } else {
+    {
         unsigned char b1[65536];
         unsigned char b2[65536];
-        off_t remaining = st1.st_size;
-        while (remaining > 0) {
-            size_t want = remaining > (off_t)sizeof b1 ? sizeof b1 : (size_t)remaining;
+        off_t compared = 0;
+        for (;;) {
             size_t g1 = 0, g2 = 0;
-            while (g1 < want) {
-                ssize_t n = read(fd1, b1 + g1, want - g1);
+            while (g1 < sizeof b1) {
+                ssize_t n = read(fd1, b1 + g1, sizeof b1 - g1);
                 if (n < 0) {
                     if (errno == EINTR) continue;
                     fail_step("same file contents could not read ", p1, r1_len);
@@ -9026,14 +9160,17 @@ static void do_same_file_contents(const struct cnode *step) {
                     goto done;
                 }
                 if (n == 0) {
-                    fail_step("same file contents detected a change in ", p1, r1_len);
-                    failed = 1;
-                    goto done;
+                    if (compared + (off_t)g1 < st1.st_size) {
+                        fail_step("same file contents detected a change in ", p1, r1_len);
+                        failed = 1;
+                        goto done;
+                    }
+                    break;
                 }
                 g1 += (size_t)n;
             }
-            while (g2 < want) {
-                ssize_t n = read(fd2, b2 + g2, want - g2);
+            while (g2 < sizeof b2) {
+                ssize_t n = read(fd2, b2 + g2, sizeof b2 - g2);
                 if (n < 0) {
                     if (errno == EINTR) continue;
                     fail_step("same file contents could not read ", p2, r2_len);
@@ -9041,17 +9178,21 @@ static void do_same_file_contents(const struct cnode *step) {
                     goto done;
                 }
                 if (n == 0) {
-                    fail_step("same file contents detected a change in ", p2, r2_len);
-                    failed = 1;
-                    goto done;
+                    if (compared + (off_t)g2 < st2.st_size) {
+                        fail_step("same file contents detected a change in ", p2, r2_len);
+                        failed = 1;
+                        goto done;
+                    }
+                    break;
                 }
                 g2 += (size_t)n;
             }
-            if (memcmp(b1, b2, want) != 0) {
+            if (g1 != g2 || memcmp(b1, b2, g1) != 0) {
                 equal = 0;
                 break;
             }
-            remaining -= (off_t)want;
+            if (g1 == 0) break;
+            compared += (off_t)g1;
         }
     }
     if (sfc_recheck(p1, r1_len, fd1, &st1, separate, 0) != 0
@@ -9380,8 +9521,12 @@ static void run_step_inner(const struct cnode *step, int last,
             restore_opt(&kept_block, &kept_block_length, flow.bytes, flow.len);
             compose_field_raw = 0;
         }
-        if (flow.csv_header != NULL)
-            restore_opt(&kept_table_header, &kept_table_header_len, flow.csv_header, flow.csv_header_len);
+        if (flow.csv_header != NULL) {
+            if (kept_table_header == NULL || kept_table_header_id != flow.csv_header_id) {
+                restore_opt(&kept_table_header, &kept_table_header_len, flow.csv_header, flow.csv_header_len);
+                kept_table_header_id = flow.csv_header_id;
+            }
+        }
         if (flow.kind == FLOW_SECONDS) {
             long long secs = 0;
             if (whole_number_text(flow.bytes == NULL ? "" : flow.bytes, flow.len, &secs)) {

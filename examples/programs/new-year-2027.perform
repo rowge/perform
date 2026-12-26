@@ -1,0 +1,424 @@
+# Live New Year 2027 countdown clock.
+# Without --clock, on a graphical display, open a small terminal window
+# running this program with --clock. Otherwise tick in this terminal.
+
+program arguments
+  "--clock"
+  yes or no as clockmode
+
+# Local midnight at the start of 2027, as epoch seconds.
+run a command as target
+  "/usr/bin/date"
+  "-d"
+  "2027-01-01 00:00:00"
+  "+%s"
+
+# Pop out a terminal window unless --clock was given or no display is set.
+name a value
+  popped
+  ""
+name a value
+  gui
+  ""
+choose
+  clockmode
+  ---
+  nothing
+  ---
+  retry a step
+    1
+    quiet failure
+    run a command
+      "/usr/bin/printenv"
+      "DISPLAY"
+  choose
+    command status
+    ---
+    name a value
+      gui
+      "yes"
+    ---
+    retry a step
+      1
+      quiet failure
+      run a command
+        "/usr/bin/printenv"
+        "WAYLAND_DISPLAY"
+    choose
+      command status
+      ---
+      name a value
+        gui
+        "yes"
+      ---
+      nothing
+  choose
+    gui
+    ---
+    run a command as selfpath
+      "/bin/sh"
+      "-c"
+      "/usr/bin/readlink -f /proc/$PPID/exe | /usr/bin/tr -d '\n'"
+    retry a step
+      1
+      quiet failure
+      run a command
+        "/usr/bin/test"
+        "-x"
+        "/usr/bin/konsole"
+    choose
+      command status
+      ---
+      start a command and leave it running
+        "/usr/bin/setsid"
+        "-f"
+        "/usr/bin/konsole"
+        "--separate"
+        "-p"
+        "TerminalColumns=58"
+        "-p"
+        "TerminalRows=15"
+        "--qwindowtitle"
+        "New Year 2027"
+        "-e"
+        selfpath
+        "--clock"
+      name a value
+        popped
+        "yes"
+      ---
+      retry a step
+        1
+        quiet failure
+        run a command
+          "/usr/bin/test"
+          "-x"
+          "/usr/bin/ptyxis"
+      choose
+        command status
+        ---
+        start a command and leave it running
+          "/usr/bin/setsid"
+          "-f"
+          "/usr/bin/ptyxis"
+          "--new-window"
+          "--"
+          selfpath
+          "--clock"
+        name a value
+          popped
+          "yes"
+        ---
+        retry a step
+          1
+          quiet failure
+          run a command
+            "/usr/bin/test"
+            "-x"
+            "/usr/bin/gnome-terminal"
+        choose
+          command status
+          ---
+          start a command and leave it running
+            "/usr/bin/setsid"
+            "-f"
+            "/usr/bin/gnome-terminal"
+            "--geometry=58x15"
+            "--"
+            selfpath
+            "--clock"
+          name a value
+            popped
+            "yes"
+          ---
+          retry a step
+            1
+            quiet failure
+            run a command
+              "/usr/bin/test"
+              "-x"
+              "/usr/bin/kitty"
+          choose
+            command status
+            ---
+            start a command and leave it running
+              "/usr/bin/setsid"
+              "-f"
+              "/usr/bin/kitty"
+              selfpath
+              "--clock"
+            name a value
+              popped
+              "yes"
+            ---
+            retry a step
+              1
+              quiet failure
+              run a command
+                "/usr/bin/test"
+                "-x"
+                "/usr/bin/alacritty"
+            choose
+              command status
+              ---
+              start a command and leave it running
+                "/usr/bin/setsid"
+                "-f"
+                "/usr/bin/alacritty"
+                "-e"
+                selfpath
+                "--clock"
+              name a value
+                popped
+                "yes"
+              ---
+              retry a step
+                1
+                quiet failure
+                run a command
+                  "/usr/bin/test"
+                  "-x"
+                  "/usr/bin/xterm"
+              choose
+                command status
+                ---
+                start a command and leave it running
+                  "/usr/bin/setsid"
+                  "-f"
+                  "/usr/bin/xterm"
+                  "-geometry"
+                  "58x15"
+                  "-e"
+                  selfpath
+                  "--clock"
+                name a value
+                  popped
+                  "yes"
+                ---
+                nothing
+    ---
+    nothing
+
+choose
+  compare
+    popped
+    "yes"
+    equal
+  ---
+  nothing
+  ---
+  hand back a result
+    "[2J[H[?25l"
+  clock
+    every 1 second
+    current time as now
+    math as rem
+      target
+      now
+      subtract
+    choose
+      compare
+        rem
+        0
+        less than or equal
+      ---
+      hand back a result
+        "[H[2J"
+        ""
+        "[1;33m  ╔══════════════════════════════════════════════════╗[0m"
+        "[1;33m  ║[0m                                                  [1;33m║[0m"
+        "[1;33m  ║[0m      [1;35m★  H A P P Y   N E W   Y E A R   ★[0m        [1;33m║[0m"
+        "[1;33m  ║[0m                  [1;36m2 0 2 7 ![0m                     [1;33m║[0m"
+        "[1;33m  ║[0m                                                  [1;33m║[0m"
+        "[1;33m  ╚══════════════════════════════════════════════════╝[0m"
+      ---
+      math as days
+        rem
+        86400
+        divide
+      math as rest
+        rem
+        86400
+        modulo
+      math as hours
+        rest
+        3600
+        divide
+      math as rest2
+        rest
+        3600
+        modulo
+      math as mins
+        rest2
+        60
+        divide
+      math as secs
+        rest2
+        60
+        modulo
+      name a value
+        ddp
+        days
+      choose
+        compare
+          days
+          100
+          less than
+        ---
+        replace text
+          from "0§"
+          "§"
+          ---
+          ddp
+        name a value
+          ddp
+        ---
+        nothing
+      choose
+        compare
+          days
+          10
+          less than
+        ---
+        replace text
+          from "0§"
+          "§"
+          ---
+          days
+        name a value
+          ddp
+        ---
+        nothing
+      name a value
+        hhp
+        hours
+      choose
+        compare
+          hours
+          10
+          less than
+        ---
+        replace text
+          from "0§"
+          "§"
+          ---
+          hours
+        name a value
+          hhp
+        ---
+        nothing
+      name a value
+        mmp
+        mins
+      choose
+        compare
+          mins
+          10
+          less than
+        ---
+        replace text
+          from "0§"
+          "§"
+          ---
+          mins
+        name a value
+          mmp
+        ---
+        nothing
+      name a value
+        ssp
+        secs
+      choose
+        compare
+          secs
+          10
+          less than
+        ---
+        replace text
+          from "0§"
+          "§"
+          ---
+          secs
+        name a value
+          ssp
+        ---
+        nothing
+      math as blink
+        secs
+        2
+        modulo
+      choose
+        compare
+          blink
+          0
+          equal
+        ---
+        name a value
+          spark
+          "[1;33m✦[0m"
+        ---
+        name a value
+          spark
+          "[1;36m✧[0m"
+      run a command as stamp
+        "/usr/bin/date"
+        "+%a %b %d, %Y  %I:%M:%S %p %Z"
+      replace text
+        from "DD DAYS    │    HH : MM : SS"
+        "DD"
+        ---
+        ddp
+      replace text
+        from last
+        "HH"
+        ---
+        hhp
+      replace text
+        from last
+        "MM"
+        ---
+        mmp
+      replace text
+        from last
+        "SS"
+        ---
+        ssp
+      name a value
+        digits
+      replace text as header
+        from "SPARK  COUNTDOWN TO 2027  SPARK"
+        "SPARK"
+        ---
+        spark
+      replace text as headline
+        from "[1;34m  ║[0m            HEADER               [1;34m║[0m"
+        "HEADER"
+        ---
+        header
+      replace text as digitline
+        from "[1;34m  ║[0m   [1;36m║[0m     [1;97mDIGITS    [0m     [1;36m║[0m   [1;34m║[0m"
+        "DIGITS"
+        ---
+        digits
+      replace text as stampline
+        from "[1;34m  ║[0m        [0;37mSTAMP[0m         [1;34m║[0m"
+        "STAMP"
+        ---
+        stamp
+      hand back a result
+        "[H"
+        ""
+        "[1;34m  ╔══════════════════════════════════════════════════╗[0m"
+        "[1;34m  ║[0m                                                  [1;34m║[0m"
+        headline
+        "[1;34m  ║[0m                                                  [1;34m║[0m"
+        "[1;34m  ║[0m   [1;36m╔══════════════════════════════════════════╗[0m   [1;34m║[0m"
+        "[1;34m  ║[0m   [1;36m║[0m                                          [1;36m║[0m   [1;34m║[0m"
+        digitline
+        "[1;34m  ║[0m   [1;36m║[0m                                          [1;36m║[0m   [1;34m║[0m"
+        "[1;34m  ║[0m   [1;36m╚══════════════════════════════════════════╝[0m   [1;34m║[0m"
+        "[1;34m  ║[0m                                                  [1;34m║[0m"
+        stampline
+        "[1;34m  ║[0m            [2;37mPress Ctrl+C to close[0m              [1;34m   ║[0m"
+        "[1;34m  ║[0m                                                  [1;34m║[0m"
+        "[1;34m  ╚══════════════════════════════════════════════════╝[0m"

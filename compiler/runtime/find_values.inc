@@ -690,10 +690,24 @@ void split_and_join_lines(
         reject_split_write();
     const char *delimiter = lines[block_count].text;
     size_t delimiter_length = lines[block_count].length;
+    size_t *prefix = NULL;
+    if (delimiter_length > (size_t)-1 / sizeof *prefix
+        || (prefix = malloc(delimiter_length * sizeof *prefix)) == NULL) {
+        free(block);
+        reject_split_write();
+    }
+    prefix[0] = 0;
+    for (size_t index = 1, matched = 0; index < delimiter_length; index++) {
+        while (matched && delimiter[index] != delimiter[matched])
+            matched = prefix[matched - 1];
+        if (delimiter[index] == delimiter[matched])
+            matched++;
+        prefix[index] = matched;
+    }
     size_t pos = 0;
     for (;;) {
-        size_t found = find_block(
-            block, block_length, pos, delimiter, delimiter_length
+        size_t found = find_block_linear(
+            block, block_length, pos, delimiter, delimiter_length, prefix
         );
         if (found == (size_t)-1) {
             write_piece(block + pos, block_length - pos);
@@ -702,6 +716,7 @@ void split_and_join_lines(
         write_piece(block + pos, found - pos);
         pos = found + delimiter_length;
     }
+    free(prefix);
     free(block);
 }
 
@@ -1736,6 +1751,7 @@ int random_token(const struct result_line *lines, size_t count, int finish) {
     long long how_many;
     size_t letters = 0;
     size_t offset = 0;
+    size_t *positions = NULL;
     char *out;
     size_t used = 0;
     size_t draw_index;
@@ -1772,20 +1788,35 @@ int random_token(const struct result_line *lines, size_t count, int finish) {
     }
     if (letters == 0)
         return reject_token(count_text, count_length, finish);
+    if (letters != alphabet_length) {
+        size_t index = 0;
+        if (letters > (size_t)-1 / sizeof *positions)
+            return reject_token(count_text, count_length, finish);
+        positions = malloc(letters * sizeof *positions);
+        if (positions == NULL)
+            return reject_token(count_text, count_length, finish);
+        for (offset = 0; offset < alphabet_length; index++) {
+            positions[index] = offset;
+            offset += (size_t)utf8_size(alphabet + offset, alphabet_length - offset);
+        }
+    }
     out = malloc((size_t)how_many * 4);
-    if (out == NULL)
+    if (out == NULL) {
+        free(positions);
         return reject_token(count_text, count_length, finish);
+    }
     for (draw_index = 0; draw_index < (size_t)how_many; draw_index++) {
         unsigned long long span =
             (~(unsigned long long)0 / letters) * letters;
         unsigned long long draw;
         size_t chosen;
-        size_t cursor = 0;
-        int size = 1;
+        size_t cursor;
+        int size;
         for (;;) {
             unsigned char bytes[8];
             int index;
             if (fill_random(bytes, sizeof bytes) != 0) {
+                free(positions);
                 free(out);
                 return reject_token(count_text, count_length, finish);
             }
@@ -1796,16 +1827,12 @@ int random_token(const struct result_line *lines, size_t count, int finish) {
                 break;
         }
         chosen = (size_t)(draw % letters);
-        cursor = 0;
-        while (chosen > 0) {
-            size = utf8_size(alphabet + cursor, alphabet_length - cursor);
-            cursor += (size_t)size;
-            chosen--;
-        }
+        cursor = positions == NULL ? chosen : positions[chosen];
         size = utf8_size(alphabet + cursor, alphabet_length - cursor);
         memcpy(out + used, alphabet + cursor, (size_t)size);
         used += (size_t)size;
     }
+    free(positions);
     /* Piece 358. Finish 2 keeps the later command's line.
        The token stays off the screen and is not kept. */
     if (finish == 2) {

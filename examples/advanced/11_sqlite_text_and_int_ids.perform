@@ -1,0 +1,51 @@
+# Look up rows by integer id and by a text key. A missing row is reported, not silent.
+find a row as by_id
+  "app.db"
+  "items"
+  "id"
+  "1"
+choose
+  compare
+    by_id
+    ""
+    equal
+  ---
+  fail with a short message
+    "id 1 missing"
+  ---
+  hand back a result
+    "by id:"
+    by_id
+find a row as by_code
+  "app.db"
+  "items"
+  "code"
+  "txt-9"
+choose
+  compare
+    by_code
+    ""
+    equal
+  ---
+  fail with a short message
+    "code txt-9 missing"
+  ---
+  hand back a result
+    "by code:"
+    by_code
+find a row as missing
+  "app.db"
+  "items"
+  "code"
+  "no-such-code"
+choose
+  compare
+    missing
+    ""
+    equal
+  ---
+  hand back a result
+    "missing row handled"
+  ---
+  fail with a short message
+    "unexpected row"

@@ -1,0 +1,36 @@
+# Read input and output paths from config, keep records whose status is ok, write JSON Lines mode 0600.
+# Kept records are accumulated with name a value, which adds no extra LF after a record that ends in LF.
+read a config file as input
+  "pipeline.yaml"
+  "input"
+read a config file as output
+  "pipeline.yaml"
+  "output"
+read JSON as records
+  lines
+  input
+name a value
+  kept
+  ""
+repeat
+  records
+  get one field as status
+    from this item
+    "status"
+    type string
+  choose
+    compare
+      status
+      "ok"
+      equal
+    ---
+    name a value
+      kept
+      this item
+    ---
+    nothing
+write JSON
+  from kept
+  lines
+  output
+  mode "0600"

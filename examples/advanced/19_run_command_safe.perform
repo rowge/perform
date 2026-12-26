@@ -1,0 +1,30 @@
+# The one external-tool example. Each argument is passed separately, so no shell splits it.
+# Only the first program argument is passed to wc. A value saved by keep lines keeps its
+# line LF, so the argument is taken as this item inside repeat.
+program arguments as args
+name a value
+  idx
+  0
+repeat
+  args
+  math
+    idx
+    1
+    add
+  name a value
+    idx
+  choose
+    compare
+      idx
+      1
+      equal
+    ---
+    run a command
+      "/usr/bin/wc"
+      "-c"
+      "--"
+      this item
+    hand back a result
+      last
+    ---
+    nothing

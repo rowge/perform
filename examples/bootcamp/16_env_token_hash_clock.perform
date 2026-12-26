@@ -1,0 +1,26 @@
+# Environment bytes, a random token, its SHA-256, and the current UTC year.
+# /proc/self/environ is NUL-separated, so it is copied with exact bytes.
+read a file as env
+  "/proc/self/environ"
+write a file
+  exact bytes
+  "environ.bin"
+  env
+random token as token
+  16
+  "abcdef0123456789"
+write a file
+  "token.txt"
+  token
+  mode "0600"
+hash as digest
+  "token.txt"
+current time as now
+format a time as year
+  from now
+  "%Y"
+hand back a result
+  "sha256="
+  digest
+  "year="
+  year

@@ -1,0 +1,36 @@
+# compare works on strings and on whole numbers. Each choose path yields a value.
+program arguments as args
+keep lines as word
+  from args
+  first
+  1
+choose
+  compare
+    word
+    "go"
+    equal
+  ---
+  split and join lines
+    "word=go"
+    ""
+  ---
+  split and join lines
+    "word=other"
+    ""
+hand back a result
+  last
+choose
+  compare
+    word
+    10
+    greater than
+  ---
+  split and join lines
+    "number=big"
+    ""
+  ---
+  split and join lines
+    "number=small"
+    ""
+hand back a result
+  last

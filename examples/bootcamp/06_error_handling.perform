@@ -1,0 +1,13 @@
+# A missing input exits 1 with a custom diagnostic. A present input is printed.
+choose
+  read a file as contents
+    "input.txt"
+  --- on success
+  hand back a result
+    contents
+  --- on missing
+  fail with a short message
+    "input.txt is missing"
+  --- on error
+  fail with a short message
+    "input.txt could not be read"

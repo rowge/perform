@@ -1,0 +1,23 @@
+# Copy a directory, move the copy, then delete the moved directory.
+move, copy, or delete
+  copy
+  "src"
+  "src-copy"
+move, copy, or delete
+  move
+  "src-copy"
+  "src-moved"
+list a directory
+  "src-moved"
+move, copy, or delete
+  delete
+  "src-moved"
+choose
+  file exists
+    "src/a.txt"
+  ---
+  hand back a result
+    "source kept"
+  ---
+  fail with a short message
+    "source lost"

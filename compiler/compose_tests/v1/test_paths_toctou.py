@@ -18,6 +18,7 @@ HOOK = r'''
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 #include <dirent.h>
@@ -32,6 +33,18 @@ static void swap(const char *path) {
         syscall(SYS_renameat, AT_FDCWD, want, AT_FDCWD, "held");
         syscall(SYS_symlinkat, outside, AT_FDCWD, want);
     }
+}
+int mkdirat(int dir, const char *path, mode_t mode) {
+    static int (*real_mkdirat)(int, const char *, mode_t);
+    if (!real_mkdirat) real_mkdirat = dlsym(RTLD_NEXT, "mkdirat");
+    int result = real_mkdirat(dir, path, mode);
+    const char *want = getenv("SWAP_PATH");
+    if (result == 0 && !swapped && want && strcmp(want, "dest") == 0
+        && strncmp(path, ".perform-dir-", 13) == 0) {
+        syscall(SYS_mkdirat, AT_FDCWD, want, 0700);
+        swap(want);
+    }
+    return result;
 }
 int open(const char *path, int flags, ...) {
     static int (*real_open)(const char *, int, ...);
