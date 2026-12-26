@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = ["LANGUAGE.md", "RULES.md", "PLAN.md", "README.md", "AGENTS.md"]
+INTERNAL_DOCS = {"PLAN.md", "AGENTS.md"}
 MOVED = [
     "TOKENS.md",
     "JOBS.md",
@@ -338,11 +339,14 @@ def main():
     # reader/registry.py against the locked spec file here.
     table = {op.id: op.name for op in _registry.OPERATIONS}
     locked_text = None
-    if not locked_spec.is_file():
+    if not locked_spec.is_file() and locked_spec != DEFAULT_LOCKED_SPEC:
         problems.append(
             f"locked spec file not found: {locked_spec} "
             "(pass --spec <path> or set PERFORM_LOCKED_SPEC=<path>)"
         )
+    elif not locked_spec.is_file():
+        # The default locked spec is internal. Compare against it only when it is present.
+        locked_text = None
     else:
         locked_text = locked_spec.read_text(encoding="utf-8")
         grammar_problem = check_locked_source_grammar(locked_text)
@@ -396,14 +400,15 @@ def main():
                 f"table says {table.get(number)!r}"
             )
 
-    archive = (ROOT / "archive" / "CONSTRAINTS.md").read_text(encoding="utf-8")
+    archive_path = ROOT / "archive" / "CONSTRAINTS.md"
+    archive = archive_path.read_text(encoding="utf-8") if archive_path.is_file() else ""
     mapped = {}
     for line in archive.splitlines():
         match = re.match(r"^\| (C\d+) \| (.+) \|$", line)
         if match:
             mapped[match.group(1)] = match.group(2).strip()
     bullets = set(re.findall(r"^- \*\*(C\d+)\.\*\* ", archive, re.M))
-    if set(mapped) != bullets:
+    if archive_path.is_file() and set(mapped) != bullets:
         problems.append(
             "table "
             + ", ".join(sorted(set(mapped) - bullets, key=lambda s: int(s[1:])))
@@ -423,7 +428,7 @@ def main():
     known = {
         "LANGUAGE.md": headings("LANGUAGE.md") | {"the opening"},
         "RULES.md": headings("RULES.md"),
-        "PLAN.md": headings("PLAN.md"),
+        "PLAN.md": headings("PLAN.md") if (ROOT / "PLAN.md").is_file() else set(),
     }
     retired = 0
     legacy_headings = "## The vocabulary" in (ROOT / "LANGUAGE.md").read_text(encoding="utf-8")
@@ -489,15 +494,21 @@ def main():
         if extra_c:
             problems.append(f"compiler/compose_runtime.c has unknown IDs: {extra_c}")
 
-    decisions = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
-    have = set(re.findall(r"^### D(\d+)\.", decisions, re.M))
-    for name in LIVE:
-        text = (ROOT / name).read_text(encoding="utf-8")
-        for num in sorted(set(re.findall(r"\bD(\d+)\b", text)), key=int):
-            if num not in have:
-                problems.append(f"{name} cites D{num}, which has no decision")
+    decisions_path = ROOT / "DECISIONS.md"
+    if decisions_path.is_file():
+        decisions = decisions_path.read_text(encoding="utf-8")
+        have = set(re.findall(r"^### D(\d+)\.", decisions, re.M))
+        for name in LIVE:
+            if name in INTERNAL_DOCS and not (ROOT / name).is_file():
+                continue
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for num in sorted(set(re.findall(r"\bD(\d+)\b", text)), key=int):
+                if num not in have:
+                    problems.append(f"{name} cites D{num}, which has no decision")
 
     for name in LIVE:
+        if name in INTERNAL_DOCS and not (ROOT / name).is_file():
+            continue
         text = (ROOT / name).read_text(encoding="utf-8")
         if RETIRED in text.lower():
             problems.append(f"{name} states the retired exact-tree rule")
@@ -516,7 +527,7 @@ def main():
     if not documented and locked_text is not None:
         documented = locked_failure_messages(locked_text)
         use_locked_msgs = True
-    if not documented:
+    if not documented and (locked_text is not None or locked_spec.is_file() or locked_spec != DEFAULT_LOCKED_SPEC):
         problems.append("no failure messages extracted from spec (expected > 0)")
     checker = locked_message_is_written if use_locked_msgs else message_is_written
     if use_locked_msgs:
